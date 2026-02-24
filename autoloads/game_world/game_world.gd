@@ -20,6 +20,15 @@ func set_look_mode(look: bool) -> void:
 signal portal_traversal_started(mirror_world: bool)
 signal portal_traversal_finished(mirror_world: bool)
 
+var bus_index: int
+var reverb_effect: AudioEffectReverb
+
+func _ready() -> void:
+	# Find the index of the bus named "SFX"
+	bus_index = AudioServer.get_bus_index("SFX")
+	# Get the effect (index 0 if it's the first effect in the list)
+	reverb_effect = AudioServer.get_bus_effect(bus_index, 0)
+
 func start_portal_traversal():
 	if _portal_traversal_in_progress:
 		print("Portal traversal already in progress. Ignoring new traversal start.")
@@ -57,6 +66,8 @@ func set_background_music_player(music: Node):
 
 
 func _process(_delta: float) -> void:
+	reverb_effect.wet = 0.4 if _in_mirror_world else 0.1
+
 	if !(_player and _active_portal):
 		# if !_player:
 		# 	print("game_world.gd: No player set.")

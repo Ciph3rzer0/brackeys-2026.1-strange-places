@@ -8,7 +8,7 @@ const BLEND_BUS_PREFIX : String = "Blend"
 @onready var dark_world: AudioStreamPlayer = $BackgroundMusicDarkWorld
 @onready var dark_world_max_volume_db: float = dark_world.volume_db
 
-const SILENT_DB := -40.0
+const SILENT_DB := -80.0
 
 @export var parent_volume_bus: StringName = &"_BlendMusic"
 
@@ -23,7 +23,7 @@ const SILENT_DB := -40.0
 func _ready() -> void:
 	GameWorld.set_background_music_player(self)
 	_assign_parent_volume_bus()
-	print("Main World:", main_world, " | Dark World:", dark_world)
+	#print("Main World:", main_world, " | Dark World:", dark_world)
 	_apply_track_fade()
 
 

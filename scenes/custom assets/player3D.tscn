@@ -137,11 +137,13 @@ draw_pass_1 = SubResource("SphereMesh_vpbss")
 unique_name_in_owner = true
 stream = ExtResource("3_6m184")
 volume_db = 1.0
+bus = &"SFX"
 
 [node name="JumpSound" type="AudioStreamPlayer3D" parent="." unique_id=375322991]
 unique_name_in_owner = true
 stream = ExtResource("4_4i7us")
 volume_db = 1.0
+bus = &"SFX"
 
 [node name="GlideSound" type="AudioStreamPlayer3D" parent="." unique_id=517695904]
 unique_name_in_owner = true
