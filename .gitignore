@@ -21,3 +21,5 @@ addons/script-ide/*
 
 *.dll
 web/
+
+/WebBuild
