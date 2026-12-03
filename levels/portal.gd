@@ -14,9 +14,13 @@ var _last_collision_enabled: bool = true
 @onready var _portal_screen_fade_anim_player = %PortalScreenFadeAnimationPlayer
 
 @export var start_closed: bool = true
+@export var rearm_timer: float = 1.0
 
 var open_continuously: bool = false
 var open_continuously_progress: float = 0.0
+
+var _awaiting_rearm := false
+var _rearming := false
 
 func open() -> void:
 	open_continuously = true
@@ -102,7 +106,7 @@ func _on_player_detect_f_body_entered(_body: Node3D) -> void:
 func _on_player_detect_f_body_exited(_body: Node3D) -> void:
 	# print("Player exited front portal area.")
 	_front_portal_contact = false
-	if _back_portal_contact:
+	if not _awaiting_rearm and _back_portal_contact:
 		print("Player should be teleported now! (Entered F, then B)")
 		_teleport_player()
 
@@ -115,12 +119,14 @@ func _on_player_detect_b_body_entered(_body: Node3D) -> void:
 func _on_player_detect_b_body_exited(_body: Node3D) -> void:
 	# print("Player exited back portal area.")
 	_back_portal_contact = false
-	if _front_portal_contact:
+	if not _awaiting_rearm and _front_portal_contact:
 		print("Player should be teleported now! (Entered B, then F)")
 		_teleport_player()
 
 
 func _teleport_player() -> void:
+	_awaiting_rearm = true
+	
 	GameWorld.start_portal_traversal()
 	# Store original PortalScreenFade transform
 	if _portal_screen_fade:
@@ -138,3 +144,23 @@ func _on_portal_expansion_finished() -> void:
 	if _portal_screen_fade:
 		_portal_screen_fade.position = _original_fade_position
 		_portal_screen_fade.rotation = _original_fade_rotation
+	
+	_portal_screen_fade_anim_player.play(&"rearm")
+	_portal_screen_fade_anim_player.seek(0, true)
+	_portal_screen_fade_anim_player.stop(false)
+
+func _on_rearm_zone_body_exited(body: Node3D) -> void:
+	if not body.is_in_group("Player"): return
+	if not _awaiting_rearm or _rearming: return
+	_rearming = true
+	
+	await get_tree().create_timer(rearm_timer).timeout
+	_portal_screen_fade_anim_player.play(&"rearm")
+	if not is_inside_tree(): return
+
+	await _portal_screen_fade_anim_player.animation_finished
+	if not is_inside_tree(): return
+	
+	_awaiting_rearm = false
+	_rearming = false
+	_portal_screen_fade_anim_player.play(&"RESET")
