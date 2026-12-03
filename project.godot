@@ -13,7 +13,7 @@ config_version=5
 config/name="Refraction's Edge"
 config/version="1.0.0"
 run/main_scene="uid://bk80fxrac0p3i"
-config/features=PackedStringArray("4.6")
+config/features=PackedStringArray("4.7")
 config/icon="res://icon.png"
 
 [audio]
