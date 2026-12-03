@@ -1,0 +1,21 @@
+{
+	"cSpell.ignoreRegExpList": [
+		"uid://[a-z0-9]+"
+	],
+	"cSpell.ignorePaths": [
+		// "**/*.tscn",
+		"**/*.tres",
+		"**/*.import",
+		".godot/**"
+	],
+	"cSpell.words": [
+		"autoloads",
+		"Ciph3rzer0",
+		"deadzone",
+		"import_etc2_astc",
+		"maaacks",
+		"Sokoban",
+		"tscn",
+		"WASD"
+	]
+}
