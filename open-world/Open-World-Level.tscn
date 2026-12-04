@@ -19,7 +19,6 @@
 [ext_resource type="Texture2D" uid="uid://byb2mqjor2di8" path="res://assets/cathedral/cathedral_vjxmchvo_1K_Normal.jpg" id="15_scb53"]
 [ext_resource type="PackedScene" uid="uid://bakjadi6reff5" path="res://wall.tscn" id="16_1csix"]
 [ext_resource type="PackedScene" uid="uid://ft3r0pn8pdcw" path="res://cabin.tscn" id="18_cbib2"]
-[ext_resource type="Shader" uid="uid://40obawwwvxcu" path="res://levels/portal_canvas_shader_no_depth.gdshader" id="20_b8xkx"]
 [ext_resource type="Shader" uid="uid://cscpy5rh3x7x4" path="res://levels/portal_canvas_shader.gdshader" id="21_7wmbq"]
 [ext_resource type="PackedScene" uid="uid://cntgyoidl5p00" path="res://assets/cathedral/cathedral.glb" id="22_g3cd4"]
 [ext_resource type="Shader" uid="uid://scd375l1dffi" path="res://levels/vortex_shader.gdshader" id="22_myi7u"]
@@ -143,15 +142,6 @@ shadow_mesh = SubResource("ArrayMesh_kqq3a")
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ys7cj"]
 data = PackedVector3Array(-26.881903, -1, 4.226983, -26.881903, 1, -7.0932097, -26.881903, 1, 4.226983, -26.881903, -1, 4.226983, -26.881903, -1, -7.0932097, -26.881903, 1, -7.0932097, -26.881903, -1, -7.0932097, 190.97495, 1, -7.0932097, -26.881903, 1, -7.0932097, -26.881903, -1, -7.0932097, 190.97495, -1, -7.0932097, 190.97495, 1, -7.0932097, 190.97495, -1, -7.0932097, 190.97495, 1, 4.226983, 190.97495, 1, -7.0932097, 190.97495, -1, -7.0932097, 190.97495, -1, 4.226983, 190.97495, 1, 4.226983, 190.97495, -1, 4.226983, -26.881903, 1, 4.226983, 190.97495, 1, 4.226983, 190.97495, -1, 4.226983, -26.881903, -1, 4.226983, -26.881903, 1, 4.226983, -26.881903, -1, -7.0932097, 190.97495, -1, 4.226983, 190.97495, -1, -7.0932097, -26.881903, -1, -7.0932097, -26.881903, -1, 4.226983, 190.97495, -1, 4.226983, 190.97495, 1, -7.0932097, -26.881903, 1, 4.226983, -26.881903, 1, -7.0932097, 190.97495, 1, -7.0932097, 190.97495, 1, 4.226983, -26.881903, 1, 4.226983)
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_b8xkx"]
-viewport_path = NodePath("/root/DarkWorldView")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7wmbq"]
-resource_local_to_scene = true
-render_priority = 127
-shader = ExtResource("20_b8xkx")
-shader_parameter/mirror_texture = SubResource("ViewportTexture_b8xkx")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_myi7u"]
 viewport_path = NodePath("/root/DarkWorldView")
@@ -1004,9 +994,6 @@ transform = Transform3D(-0.98385066, 0, 0.17899111, 0, 1, 0, -0.17899111, 0, -0.
 transform = Transform3D(0.0042936234, 0, -0.99999076, 0, 1, 0, 0.99999076, 0, 0.0042936234, -3.1955957, 1.8812215, -6.2245474)
 start_closed = false
 
-[node name="PortalScreenFade" parent="Portals/Portal3" index="0" unique_id=1495579399]
-material_override = SubResource("ShaderMaterial_7wmbq")
-
 [node name="PortalHole" parent="Portals/Portal3" index="1" unique_id=762694627]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
 
@@ -1016,7 +1003,7 @@ material_override = SubResource("ShaderMaterial_0gmhp")
 [node name="VortexPlane" parent="Portals/Portal3/PortalHole" index="1" unique_id=1112480645]
 material_override = SubResource("ShaderMaterial_3td7c")
 
-[node name="TraversalDetectors" parent="Portals/Portal3" index="2" unique_id=1495642184]
+[node name="TraversalDetectors" parent="Portals/Portal3" index="3" unique_id=1495642184]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
 
 [node name="Cabin" parent="." unique_id=915997769 instance=ExtResource("18_cbib2")]
