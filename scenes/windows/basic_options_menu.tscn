@@ -1,0 +1,149 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/windows/basic_options_menu.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.09, 0.11, 0.15, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.38, 0.46, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[node name="BasicOptionsMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 100
+script = ExtResource("1_script")
+
+[node name="Options" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Shade" type="ColorRect" parent="Options"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Center" type="CenterContainer" parent="Options"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Options/Center"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Controls" type="VBoxContainer" parent="Options/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Options/Center/Panel/Controls"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Options"
+
+[node name="VolumeRow" type="HBoxContainer" parent="Options/Center/Panel/Controls"]
+layout_mode = 2
+
+[node name="VolumeLabel" type="Label" parent="Options/Center/Panel/Controls/VolumeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Volume"
+
+[node name="VolumeValue" type="Label" parent="Options/Center/Panel/Controls/VolumeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "100%"
+
+[node name="VolumeSlider" type="HSlider" parent="Options/Center/Panel/Controls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+tooltip_text = "Master volume for music and sound effects. Set to 0% to mute."
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SensitivityRow" type="HBoxContainer" parent="Options/Center/Panel/Controls"]
+layout_mode = 2
+
+[node name="SensitivityLabel" type="Label" parent="Options/Center/Panel/Controls/SensitivityRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mouse sensitivity"
+
+[node name="SensitivityValue" type="Label" parent="Options/Center/Panel/Controls/SensitivityRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0.60x"
+
+[node name="SensitivitySlider" type="HSlider" parent="Options/Center/Panel/Controls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+tooltip_text = "Camera turn speed when moving the mouse."
+min_value = 0.1
+max_value = 2.0
+step = 0.05
+value = 0.6
+
+[node name="WebHint" type="Label" parent="Options/Center/Panel/Controls"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Click Resume to capture the mouse."
+
+[node name="ResumeButton" type="Button" parent="Options/Center/Panel/Controls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+action_mode = 0
+text = "Resume"
+
+[node name="MainMenuButton" type="Button" parent="Options/Center/Panel/Controls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Main Menu"
+
+[node name="CaptureHint" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+text = "Click to capture mouse  |  Esc: options"
+horizontal_alignment = 1

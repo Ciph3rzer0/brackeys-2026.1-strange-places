@@ -59,7 +59,9 @@ var _is_gliding := false
 
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	# Web builds must wait for a user click before requesting pointer lock.
+	if not OS.has_feature("web"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_setup_shared_viewport()
 
 	GameWorld.set_player(self)
@@ -87,10 +89,6 @@ func _setup_shared_viewport() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	# if event.is_action_pressed("ui_cancel"):
-	# 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if event.is_action_pressed("left_click"):
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event.is_action_pressed("pc_look"):
 		_set_look_mode(!_look_mode)
 		GameWorld.set_look_mode(_look_mode)
@@ -99,6 +97,11 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Only clicks left unhandled by UI may capture the cursor.
+	if event.is_action_pressed("left_click") and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		get_viewport().set_input_as_handled()
+		return
 	var player_is_using_mouse := (
 		event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED
 	)
