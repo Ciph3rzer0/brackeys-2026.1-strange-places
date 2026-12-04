@@ -300,6 +300,14 @@ root_node = NodePath("../..")
 callback_mode_process = 0
 libraries/ = SubResource("AnimationLibrary_bi5mn")
 
+[node name="PortalScreenFade2" type="MeshInstance3D" parent="." unique_id=1054069778]
+unique_name_in_owner = true
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+layers = 16384
+material_override = ExtResource("3_ohfhw")
+mesh = SubResource("CylinderMesh_13t6x")
+script = ExtResource("3_bi5mn")
+
 [node name="PortalHole" type="StaticBody3D" parent="." unique_id=762694627]
 unique_name_in_owner = true
 collision_layer = 0

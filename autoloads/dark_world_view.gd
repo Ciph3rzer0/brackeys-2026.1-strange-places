@@ -35,7 +35,52 @@ func _ready() -> void:
 	GameWorld.portal_traversal_started.connect(_on_portal_traversal_started)
 	GameWorld.portal_traversal_finished.connect(_on_portal_traversal_finished)
 
+#region Debug: identity test
+# Press T (debug builds only) to make the mirror camera render exactly what the
+# primary camera renders: same layers (minus the portal layer) and same Environment.
+# The portal then shows the world you're standing in instead of the other world, so
+# with a correct pipeline it becomes invisible; any visible edge is the error the
+# portal path adds. Press T again to restore. Traversal turns it off.
+const _IDENTITY_TEST_KEY := KEY_T
+var _identity_test_active := false
+var _identity_saved_cull_mask: int = 0
+var _identity_saved_environment: Environment
+var _identity_key_was_down := false
+
+# Polled rather than using _input: this node is itself a SubViewport, so input
+# callbacks on it only fire for events pushed into that viewport, which nothing does.
+func _poll_identity_test_key() -> void:
+	if not OS.is_debug_build():
+		return
+	var down := Input.is_physical_key_pressed(_IDENTITY_TEST_KEY)
+	if down and not _identity_key_was_down:
+		print("[DarkWorldView] Identity test key pressed")
+		_set_identity_test(not _identity_test_active)
+	_identity_key_was_down = down
+
+func _set_identity_test(enabled: bool) -> void:
+	if enabled == _identity_test_active:
+		return
+	if not (primary_camera and mirror_camera):
+		print("[DarkWorldView] Identity test unavailable: primary=", primary_camera, " mirror=", mirror_camera)
+		return
+	_identity_test_active = enabled
+	if enabled:
+		_identity_saved_cull_mask = mirror_camera.cull_mask
+		_identity_saved_environment = mirror_camera.environment
+		var portal_layer := 1 << 14  # Layer 15: portal surfaces
+		mirror_camera.cull_mask = primary_camera.cull_mask & ~portal_layer
+		mirror_camera.environment = primary_camera.environment
+	else:
+		mirror_camera.cull_mask = _identity_saved_cull_mask
+		mirror_camera.environment = _identity_saved_environment
+		_identity_saved_environment = null
+	print("[DarkWorldView] Identity test ", "ON" if enabled else "OFF")
+#endregion
+
 func _on_portal_traversal_started(mirror_world: bool) -> void:
+	# The camera swap expects the real mirror settings.
+	_set_identity_test(false)
 	_portal_animating = true
 	print("Portal traversal started. Mirror world: ", mirror_world)
 
@@ -57,6 +102,7 @@ func set_primary_camera(camera: Camera3D) -> void:
 		mirror_camera.far = primary_camera.far
 
 func _process(_delta: float) -> void:
+	_poll_identity_test_key()
 	if primary_camera and mirror_camera:
 		mirror_camera.global_transform = primary_camera.global_transform
 	
