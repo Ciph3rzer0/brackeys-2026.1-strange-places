@@ -9,7 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://chfo3t2m2w8gu" path="res://assets/kenney_particle/flare_01.png" id="7_k7fq7"]
 [ext_resource type="Material" uid="uid://23qngmsg7fh1" path="res://levels/vortex_material.tres" id="8_vortx"]
 [ext_resource type="AudioStream" uid="uid://bh7qewn8j48wd" path="res://assets/audio/sfx/portal-opened.mp3" id="9_j3fq7"]
-[ext_resource type="AudioStream" uid="uid://dcj2m4ah2k6ch" path="res://assets/audio/sfx/portal-closed.mp3" id="10_r0r1a"]
+[ext_resource type="AudioStream" uid="uid://b46ivri4el6vw" path="res://assets/audio/sfx/entered-strange-place.mp3" id="10_j3fq7"]
+[ext_resource type="AudioStream" uid="uid://ckomy4d8bwvii" path="res://assets/audio/sfx/exited-strange-place.mp3" id="11_r0r1a"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_13t6x"]
 height = 0.01
@@ -413,8 +414,13 @@ debug_color = Color(0.8956008, 0.26725385, 0.44592017, 0.8392157)
 stream = ExtResource("9_j3fq7")
 volume_db = -10.0
 
-[node name="PortalCloseSound" type="AudioStreamPlayer3D" parent="." unique_id=486088584]
-stream = ExtResource("10_r0r1a")
+[node name="PortalTraversalSound" type="AudioStreamPlayer3D" parent="." unique_id=486088584]
+stream = ExtResource("10_j3fq7")
+volume_db = -14.0
+
+[node name="PortalTraversalSoundMirror" type="AudioStreamPlayer3D" parent="." unique_id=98862597]
+stream = ExtResource("11_r0r1a")
+volume_db = -14.0
 
 [connection signal="body_exited" from="RearmZone" to="." method="_on_rearm_zone_body_exited"]
 [connection signal="body_entered" from="TraversalDetectors/PlayerDetectF" to="." method="_on_player_detect_f_body_entered"]
