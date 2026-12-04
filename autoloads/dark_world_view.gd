@@ -20,8 +20,9 @@ var _has_initial_primary_state: bool = false
 var _has_initial_mirror_state: bool = false
 
 func _ready() -> void:
-	# Disable tonemapping in SubViewport to prevent double tonemapping
-	# The SubViewport should output linear HDR, then the main viewport applies tonemapping
+	# Keep the SubViewport's tonemapper linear to prevent double tonemapping.
+	# Its 8-bit output is sRGB-encoded in Forward+/Mobile and linear in Compatibility;
+	# the portal shaders handle both before the main viewport's tonemap and sRGB encode.
 	if mirror_camera and mirror_camera.environment:
 		var viewport_env = mirror_camera.environment.duplicate()
 		viewport_env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
