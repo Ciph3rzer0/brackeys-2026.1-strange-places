@@ -95,6 +95,9 @@ func _ready() -> void:
 
 func _build_all() -> void:
 	for child in get_children():
+		# Detach now: queue_free() only frees at end of frame, so the old child would
+		# still hold its name and the rebuilt one would get an auto-generated name.
+		remove_child(child)
 		child.queue_free()
 
 	var rng := RandomNumberGenerator.new()
