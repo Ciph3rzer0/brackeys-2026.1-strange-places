@@ -23,6 +23,7 @@ var _awaiting_rearm := false
 var _rearming := false
 
 func open() -> void:
+	$PortalOpenSound.play()
 	open_continuously = true
 
 func set_portal_open_progress(val: float):
