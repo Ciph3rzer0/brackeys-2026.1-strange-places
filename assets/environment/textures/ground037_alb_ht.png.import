@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddprscrpsofah"
-path.bptc="res://.godot/imported/ground037_alb_ht.png-d854c3c88beba9927351b95063edffa2.bptc.ctex"
-path.astc="res://.godot/imported/ground037_alb_ht.png-d854c3c88beba9927351b95063edffa2.astc.ctex"
+path.bptc="res://.godot/imported/ground037_alb_ht.png-fce7aea72f6ecfc0507296043fa0f03b.bptc.ctex"
+path.astc="res://.godot/imported/ground037_alb_ht.png-fce7aea72f6ecfc0507296043fa0f03b.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://assets/environment/textures/ground037_alb_ht.png"
-dest_files=["res://.godot/imported/ground037_alb_ht.png-d854c3c88beba9927351b95063edffa2.bptc.ctex", "res://.godot/imported/ground037_alb_ht.png-d854c3c88beba9927351b95063edffa2.astc.ctex"]
+dest_files=["res://.godot/imported/ground037_alb_ht.png-fce7aea72f6ecfc0507296043fa0f03b.bptc.ctex", "res://.godot/imported/ground037_alb_ht.png-fce7aea72f6ecfc0507296043fa0f03b.astc.ctex"]
 
 [params]
 

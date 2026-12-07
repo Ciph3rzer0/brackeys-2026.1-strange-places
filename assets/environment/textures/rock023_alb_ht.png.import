@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c88j3oj0lf6om"
-path.bptc="res://.godot/imported/rock023_alb_ht.png-9c06b8a5f11d940d1c46d8928f6d6a5c.bptc.ctex"
-path.astc="res://.godot/imported/rock023_alb_ht.png-9c06b8a5f11d940d1c46d8928f6d6a5c.astc.ctex"
+path.bptc="res://.godot/imported/rock023_alb_ht.png-83704dbbe617c8970446878e4c4171d7.bptc.ctex"
+path.astc="res://.godot/imported/rock023_alb_ht.png-83704dbbe617c8970446878e4c4171d7.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://assets/environment/textures/rock023_alb_ht.png"
-dest_files=["res://.godot/imported/rock023_alb_ht.png-9c06b8a5f11d940d1c46d8928f6d6a5c.bptc.ctex", "res://.godot/imported/rock023_alb_ht.png-9c06b8a5f11d940d1c46d8928f6d6a5c.astc.ctex"]
+dest_files=["res://.godot/imported/rock023_alb_ht.png-83704dbbe617c8970446878e4c4171d7.bptc.ctex", "res://.godot/imported/rock023_alb_ht.png-83704dbbe617c8970446878e4c4171d7.astc.ctex"]
 
 [params]
 
