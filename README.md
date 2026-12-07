@@ -20,12 +20,13 @@ Up arrow gets you unstuck if bad geometry traps you.
 
 | Path | What it holds |
 | --- | --- |
-| `open-world/` | The game level and its scripts |
-| `levels/` | Portals, shaders and level widgets (switches, pressure plates, movers) |
-| `player/` | The player character and skin |
+| `open-world/` | The game level and its scripts; `terrain/` holds the ground, walls and scatter tools |
+| `levels/` | Portals, their shaders and materials, environments, and level widgets (switches, movers) |
+| `props/` | Placeable scenes: cabin, chandelier, TV, bonfire, NPCs, strange things |
+| `player/` | The player character, skin and sounds |
 | `autoloads/` | `GameWorld` (portal and world state) and `DarkWorldView` (the mirror-world viewport) |
 | `scenes/` | Menus, game UI, loading screens, opening and credits, copied from Maaack's Game Template and customized |
-| `scripts/` | Save state (`GameState`, `LevelState`), the level manager that records it, and small prop scripts |
+| `scripts/` | Save state (`GameState`, `LevelState`) and the level manager that records it |
 | `addons/maaacks_game_template/` | The template plugin itself: autoloads, base menus, scene loader |
 
 ### Maaack's Game Template
