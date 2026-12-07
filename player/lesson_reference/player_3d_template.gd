@@ -125,7 +125,6 @@ func _physics_process(delta: float) -> void:
 	if %StrangeThingRay.is_colliding():
 		var collider = %StrangeThingRay.get_collider()
 		collider.get_parent().find_child('Pulsar').get_stranger(delta)
-		print("Ray hit: ", collider.name if collider else "null")
 
 	if _camera_input_direction != Vector2.ZERO:
 		_camera_pivot.rotation.x += _camera_input_direction.y * delta
