@@ -23,6 +23,7 @@ var _awaiting_rearm := false
 var _rearming := false
 
 func open() -> void:
+	$PortalOpenSound.play()
 	open_continuously = true
 
 func set_portal_open_progress(val: float):
@@ -128,6 +129,12 @@ func _teleport_player() -> void:
 	_awaiting_rearm = true
 	
 	GameWorld.start_portal_traversal()
+	
+	if GameWorld._in_mirror_world:
+		$PortalTraversalSoundMirror.play()
+	else:
+		$PortalTraversalSound.play()
+	
 	# Store original PortalScreenFade transform
 	if _portal_screen_fade:
 		_original_fade_position = _portal_screen_fade.position

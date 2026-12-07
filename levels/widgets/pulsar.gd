@@ -29,23 +29,28 @@ func _setup_material() -> void:
 				mesh.set_surface_override_material(i, duplicated)
 
 func get_stranger(delta: float) -> void:
-	if _strangeness >= PORTAL_MAX_STRANGENESS:
-		emit_signal("fully_strange")
-	else:
-		_strangeness = min(PORTAL_MAX_STRANGENESS, _strangeness + delta)
+	_set_strangeness(min(PORTAL_MAX_STRANGENESS, _strangeness + delta))
 
 
 func _process(delta: float) -> void:
-	if _strangeness < PORTAL_MAX_STRANGENESS:
-		_set_strangeness(max(0, _strangeness - delta * 0.5))
-	else:
-		for material in _materials:
-			material.stencil_color = fully_strange_color
+	_set_strangeness(max(0, _strangeness - delta * 0.5))
+
+func _set_final_stencil_color():
+	for material in _materials:
+		material.stencil_color = fully_strange_color
 
 
 func _set_strangeness(value: float) -> void:
+	if not is_processing(): return
+	
 	_strangeness = value
-
+	if _strangeness >= PORTAL_MAX_STRANGENESS:
+		fully_strange.emit()
+		set_process(false)
+		set_physics_process(false)
+		_set_final_stencil_color()
+		return
+	
 	if _materials.size() > 0:
 		var a = sin(Time.get_ticks_msec() * 0.004) * 0.9
 		var b = sin(Time.get_ticks_msec() * 0.01) * 0.15 
@@ -54,7 +59,7 @@ func _set_strangeness(value: float) -> void:
 		var z = sin(_strangeness * 0.01) * 0.15
 		var y = sin(_strangeness * 0.0021) * 0.75
 		var x = (cos(z) - cos(y) + sin(z + y)) / 20
-
+		
 		var stencil_thickness = _strangeness * 0.02 + (c + x) / 4 - 0.034
 		var grow_amount = 0 + cos(Time.get_ticks_msec() * 0.0031) * _strangeness / 140
 		
@@ -66,7 +71,7 @@ func _set_strangeness(value: float) -> void:
 			
 			material.stencil_outline_thickness = max(0, stencil_thickness)
 			material.stencil_color = outline_color
-
+			
 			material.grow_amount = grow_amount
 
 	# # Update the mesh outline based on the new strangeness value.
