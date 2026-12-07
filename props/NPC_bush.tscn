@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://do2wxuxl4hon1"]
 
-[ext_resource type="Script" uid="uid://b1fusx7ij70hu" path="res://scripts/NPC_bush.gd" id="1_hmgwx"]
+[ext_resource type="Script" uid="uid://b1fusx7ij70hu" path="res://props/NPC_bush.gd" id="1_hmgwx"]
 [ext_resource type="PackedScene" uid="uid://f54vgqi7juwk" path="res://assets/NPCs/NPC_bush.glb" id="2_xgesp"]
 [ext_resource type="AudioStream" uid="uid://dyxqymh5npni7" path="res://assets/audio/sfx/rhinosounds.mp3" id="3_xxr4h"]
 

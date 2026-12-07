@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cy4r2hqn2kvhp"]
 
-[ext_resource type="Material" uid="uid://ckdh6snolftbk" path="res://ground_detile_material.tres" id="1_tv015"]
-[ext_resource type="Script" uid="uid://btxxtms8b6v6d" path="res://grass_scatter.gd" id="3_grass_script"]
-[ext_resource type="Material" path="res://grass_blade_material.tres" id="4_grass_mat"]
+[ext_resource type="Material" uid="uid://ckdh6snolftbk" path="res://open-world/terrain/ground_detile_material.tres" id="1_tv015"]
+[ext_resource type="Script" uid="uid://btxxtms8b6v6d" path="res://open-world/terrain/grass_scatter.gd" id="3_grass_script"]
+[ext_resource type="Material" path="res://open-world/terrain/grass_blade_material.tres" id="4_grass_mat"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_tv015"]
 size = Vector2(0.04, 0.2)

@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3]
 
-[ext_resource type="Shader" path="res://grass_blade.gdshader" id="1_grass"]
+[ext_resource type="Shader" path="res://open-world/terrain/grass_blade.gdshader" id="1_grass"]
 
 [resource]
 render_priority = 0

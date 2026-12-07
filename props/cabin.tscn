@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://dobkrdl5c5dk0" path="res://assets/cabin/cabin.glb" id="1_4gw7v"]
 [ext_resource type="PackedScene" uid="uid://1tthqufroxdf" path="res://open-world/end_the_game_button.tscn" id="2_ax1jf"]
-[ext_resource type="PackedScene" uid="uid://cpf40g30nrwma" path="res://scenes/custom assets/chimneysmoke.tscn" id="2_botwl"]
-[ext_resource type="PackedScene" uid="uid://csw1bbxqu2m0s" path="res://scenes/custom assets/strange_thing.tscn" id="3_gh8eb"]
+[ext_resource type="PackedScene" uid="uid://cpf40g30nrwma" path="res://props/chimneysmoke.tscn" id="2_botwl"]
+[ext_resource type="PackedScene" uid="uid://csw1bbxqu2m0s" path="res://props/strange_thing.tscn" id="3_gh8eb"]
 [ext_resource type="PackedScene" uid="uid://b4fj705pifm1s" path="res://assets/book.glb" id="3_tf4qc"]
 [ext_resource type="PackedScene" uid="uid://cu1hypoa4fiqw" path="res://levels/portal.tscn" id="5_m22p6"]
 [ext_resource type="Texture2D" uid="uid://cpywvfyly6mw6" path="res://assets/crate/crate_whnfbg3_1K_Albedo.jpg" id="6_rsij4"]
@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dgk7yk6vnq2o7" path="res://assets/crate/crate_sj0gcizc_1K_Albedo.jpg" id="9_tf4qc"]
 [ext_resource type="Texture2D" uid="uid://cjjrfiroggycm" path="res://assets/crate/crate_sj0gcizc_1K_Roughness.png" id="10_3gvpd"]
 [ext_resource type="Texture2D" uid="uid://6e7kcygrnfxp" path="res://assets/crate/crate_sj0gcizc_1K_Normal.jpg" id="11_otbxh"]
-[ext_resource type="PackedScene" uid="uid://8pn3cerffbw2" path="res://flickering_tv.tscn" id="11_rsij4"]
+[ext_resource type="PackedScene" uid="uid://8pn3cerffbw2" path="res://props/flickering_tv.tscn" id="11_rsij4"]
 [ext_resource type="PackedScene" uid="uid://bqyy6pvvnaago" path="res://levels/widgets/act_switch.tscn" id="14_3gvpd"]
 [ext_resource type="PackedScene" uid="uid://bkqdelq0ggow3" path="res://levels/widgets/thing_mover.tscn" id="15_otbxh"]
 

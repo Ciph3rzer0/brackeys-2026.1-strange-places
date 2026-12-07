@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bk2qflu7wb2x8"]
 
 [ext_resource type="PackedScene" uid="uid://cuyu27255ari5" path="res://assets/chandalier/chandalier.glb" id="1_urr71"]
-[ext_resource type="PackedScene" uid="uid://do02er7me81ue" path="res://scenes/custom assets/bonfire.tscn" id="2_3q8xq"]
+[ext_resource type="PackedScene" uid="uid://do02er7me81ue" path="res://props/bonfire.tscn" id="2_3q8xq"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_3q8xq"]
 height = 0.335

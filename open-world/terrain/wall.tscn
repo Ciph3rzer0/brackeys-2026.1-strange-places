@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bakjadi6reff5"]
 
-[ext_resource type="Shader" uid="uid://dfl05rdlbqdpj" path="res://ground_detile.gdshader" id="1_iuee5"]
+[ext_resource type="Shader" uid="uid://dfl05rdlbqdpj" path="res://open-world/terrain/ground_detile.gdshader" id="1_iuee5"]
 [ext_resource type="Texture2D" uid="uid://c88j3oj0lf6om" path="res://assets/environment/textures/rock023_alb_ht.png" id="2_xduj2"]
 [ext_resource type="Texture2D" uid="uid://c307hdmos4gtm" path="res://assets/environment/textures/rock023_nrm_rgh.png" id="3_bbgl8"]
 

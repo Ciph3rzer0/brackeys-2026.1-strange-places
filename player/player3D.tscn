@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://dvf3o7cawtyq0"]
 
-[ext_resource type="Script" uid="uid://b5ecua1qxlsek" path="res://player/lesson_reference/player_3d_template.gd" id="1_eiqoa"]
+[ext_resource type="Script" uid="uid://b5ecua1qxlsek" path="res://player/player_3d_template.gd" id="1_eiqoa"]
 [ext_resource type="PackedScene" uid="uid://prh35jb6tjtd" path="res://player/sophia_skin/sophia_skin.tscn" id="2_4en1s"]
 [ext_resource type="Texture2D" uid="uid://b4yv7f6rd10jy" path="res://assets/kenney_particle/star_02.png" id="3_4i7us"]
 [ext_resource type="AudioStream" uid="uid://bhoyegbjust84" path="res://player/sounds/robot_land.wav" id="3_6m184"]
 [ext_resource type="AudioStream" uid="uid://b4x0f4pgfifoo" path="res://player/sounds/robot_jump.wav" id="4_4i7us"]
 [ext_resource type="AudioStream" uid="uid://cbkmnl8qlr3aw" path="res://assets/audio/sfx/magic_glide.mp3" id="5_4en1s"]
-[ext_resource type="Environment" uid="uid://cnavn10ijgbut" path="res://main_world_environment.tres" id="5_wg710"]
+[ext_resource type="Environment" uid="uid://cnavn10ijgbut" path="res://levels/main_world_environment.tres" id="5_wg710"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e8pdu"]
 radius = 0.4
