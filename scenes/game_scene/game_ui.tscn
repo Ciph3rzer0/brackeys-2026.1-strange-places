@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://bkcsjsk2ciff" path="res://addons/maaacks_game_template/base/nodes/music_players/background_music_player.tscn" id="3_3re04"]
 [ext_resource type="Script" uid="uid://bbymrin0cm704" path="res://addons/maaacks_game_template/extras/scripts/level_loader.gd" id="4_ascoc"]
 [ext_resource type="Script" uid="uid://83jesd4p8faw" path="res://scripts/level_and_state_manager.gd" id="5_wr4n6"]
-[ext_resource type="PackedScene" uid="uid://ba11po12cvait" path="res://scenes/windows/game_won_window.tscn" id="6_ukb12"]
 [ext_resource type="PackedScene" uid="uid://bx7s80d8smic4" path="res://scenes/windows/level_lost_window.tscn" id="7_i7m4m"]
 [ext_resource type="PackedScene" uid="uid://cc0d45hr46e5m" path="res://scenes/windows/level_won_window.tscn" id="8_rkfhe"]
 [ext_resource type="Script" uid="uid://wjq7li836lwj" path="res://addons/maaacks_game_template/extras/scripts/scene_lister.gd" id="9_g2ndc"]
@@ -38,7 +37,6 @@ script = ExtResource("5_wr4n6")
 level_loader = NodePath("../LevelLoader")
 starting_level_path = "uid://cnovwqlh5c8x"
 scene_lister = NodePath("SceneLister")
-game_won_scene = ExtResource("6_ukb12")
 level_lost_scene = ExtResource("7_i7m4m")
 level_won_scene = ExtResource("8_rkfhe")
 

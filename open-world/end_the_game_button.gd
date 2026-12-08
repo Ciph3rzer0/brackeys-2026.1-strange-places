@@ -2,7 +2,6 @@ extends Node3D
 ## Tracks how many EndTheGameButton instances are activated.
 ## When only one is active, shows a hint. When both are active, transitions to credits.
 
-const END_CREDITS_PATH := "res://scenes/end_credits/end_credits.tscn"
 const HINT_TEXT := "find the last book to pass on"
 const ACCENT := Color("#c8a2e6")
 const FADE_DURATION := 1.2
@@ -107,9 +106,15 @@ func _transition_to_credits() -> void:
 	_hide_hint()
 	var tw := create_tween()
 	tw.tween_property(_fade_overlay, "modulate:a", 1.0, FADE_DURATION)
-	tw.tween_callback(_load_credits)
+	tw.tween_callback(_win_level)
 
-func _load_credits() -> void:
+## Hands the ending to the level, so LevelManager loads AppConfig's ending scene
+## and records the finished game in GameState.
+func _win_level() -> void:
 	# Reset for potential future replays
 	_active_count = 0
-	SceneLoader.load_scene(END_CREDITS_PATH)
+	var level := get_parent()
+	while level and not level.has_method("win"):
+		level = level.get_parent()
+	assert(level, "EndTheGameButton must be inside a level with a win() method.")
+	level.win()

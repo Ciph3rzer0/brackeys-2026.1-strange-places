@@ -16,19 +16,9 @@ func lose() -> void:
 func win() -> void:
 	level_won.emit(next_level_path)
 
-#func open_tutorials() -> void:
-	#%TutorialManager.open_tutorials()
-	#level_state.tutorial_read = true
-	#GlobalState.save()
-
 func _ready() -> void:
 	level_state = GameState.get_level_state(scene_file_path)
-	#if not level_state.tutorial_read:
-		#open_tutorials()
 
 func _process(_delta: float) -> void:
 	if (Input.is_key_pressed(Key.KEY_C) and Input.is_key_pressed(Key.KEY_G)):
 		win()
-
-#func _on_tutorial_button_pressed() -> void:
-	#open_tutorials()
