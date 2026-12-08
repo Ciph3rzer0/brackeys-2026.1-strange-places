@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://hw3vdvlpyo4h"]
 
-[ext_resource type="Script" path="res://scenes/opening/opening_narrative.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://cua1b1svsvi67" path="res://scenes/opening/opening_narrative.gd" id="1_script"]
 
-[node name="OpeningNarrative" type="Control"]
+[node name="OpeningNarrative" type="Control" unique_id=978103940]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=442657901]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,7 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=41041028]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -32,14 +32,32 @@ theme_override_constants/margin_top = 100
 theme_override_constants/margin_right = 120
 theme_override_constants/margin_bottom = 100
 
-[node name="TextContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="TextContainer" type="VBoxContainer" parent="MarginContainer" unique_id=190405128]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 1
 theme_override_constants/separation = 20
 
-[node name="FadeOverlay" type="ColorRect" parent="."]
+[node name="SkipCutsceenHint" type="RichTextLabel" parent="." unique_id=335483181]
 unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -318.0
+offset_top = -63.0
+offset_right = 318.0
+grow_horizontal = 2
+grow_vertical = 0
+bbcode_enabled = true
+text = "press [i][color=#c8a2e6]e[/color][/i] to skip"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FadeOverlay" type="ColorRect" parent="." unique_id=2146841313]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -48,4 +66,3 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
-modulate = Color(1, 1, 1, 0)

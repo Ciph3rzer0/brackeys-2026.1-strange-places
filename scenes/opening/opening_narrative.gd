@@ -6,6 +6,8 @@ const GAME_SCENE_PATH := "res://scenes/game_scene/game_ui.tscn"
 
 ## Time in seconds between each line appearing.
 @export var line_delay: float = 2.5
+## Time in seconds between each line appearing when skipped.
+@export var skip_line_delay: float = 0.1
 ## Duration of each line's fade-in tween.
 @export var fade_in_duration: float = 0.8
 ## Duration of the final fade-out to black.
@@ -13,6 +15,7 @@ const GAME_SCENE_PATH := "res://scenes/game_scene/game_ui.tscn"
 
 @onready var text_container: VBoxContainer = %TextContainer
 @onready var fade_overlay: ColorRect = %FadeOverlay
+@onready var skip_cutsceen_hint: RichTextLabel = %SkipCutsceenHint
 
 var _narrative_lines: Array[String] = [
 	"have you ever noticed something strange in a dream...",
@@ -55,6 +58,11 @@ func _ready() -> void:
 	_continue_label.add_theme_font_size_override("italics_font_size", 20)
 	_continue_label.add_theme_color_override("default_color", Color(0.6, 0.6, 0.6, 1.0))
 	text_container.add_child(_continue_label)
+	
+	# match style with continue button
+	skip_cutsceen_hint.add_theme_font_size_override("normal_font_size", 20)
+	skip_cutsceen_hint.add_theme_font_size_override("italics_font_size", 20)
+	skip_cutsceen_hint.add_theme_color_override("default_color", Color(0.6, 0.6, 0.6, 1.0))
 
 	# Ensure the fade overlay starts fully transparent.
 	fade_overlay.modulate = Color(1, 1, 1, 0)
@@ -74,8 +82,14 @@ func _process(delta: float) -> void:
 			_show_next_line()
 
 func _input(event: InputEvent) -> void:
-	if _waiting_for_input and not _transitioning:
-		if event.is_action_released("interact"):
+	if event.is_action_released("interact") and not _transitioning:
+		if not _waiting_for_input:
+			# Fast forward through the text
+			var tween := create_tween()
+			tween.tween_property(skip_cutsceen_hint, "modulate:a", 0.0, fade_in_duration)
+			
+			line_delay = skip_line_delay
+		else:
 			_start_transition()
 
 func _show_next_line() -> void:
