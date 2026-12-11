@@ -2,8 +2,6 @@ extends Control
 ## Opening narrative scene that displays story text line by line,
 ## then transitions to the game level.
 
-const GAME_SCENE_PATH := "res://scenes/game_scene/game_ui.tscn"
-
 ## Time in seconds between each line appearing.
 @export var line_delay: float = 2.5
 ## Time in seconds between each line appearing when skipped.
@@ -123,4 +121,4 @@ func _start_transition() -> void:
 	tween.tween_callback(_load_game_scene)
 
 func _load_game_scene() -> void:
-	SceneLoader.load_scene(GAME_SCENE_PATH)
+	SceneLoader.load_scene(AppConfig.game_scene_path)
