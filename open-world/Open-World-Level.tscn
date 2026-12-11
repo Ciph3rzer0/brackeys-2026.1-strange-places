@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://fv0bvgfbafgf" path="res://scenes/background_music.gd" id="1_scb53"]
 [ext_resource type="Script" uid="uid://bvp8cgcb755va" path="res://open-world/open_world_level.gd" id="1_to11x"]
 [ext_resource type="AudioStream" uid="uid://dw84ihy4n6oiu" path="res://assets/audio/music/mirror.mp3" id="2_4fnnd"]
+[ext_resource type="Environment" uid="uid://cnavn10ijgbut" path="res://levels/main_world_environment.tres" id="5_7wmbq"]
 [ext_resource type="PackedScene" uid="uid://do02er7me81ue" path="res://props/bonfire.tscn" id="5_s05ou"]
 [ext_resource type="AudioStream" uid="uid://4vpjsuc3vtj3" path="res://assets/audio/music/micahs-grove.mp3" id="11_78gt3"]
 [ext_resource type="PackedScene" uid="uid://cd3qcttcnr3yd" path="res://open-world/strange_tv.tscn" id="12_kifxf"]
@@ -19,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://byb2mqjor2di8" path="res://assets/cathedral/cathedral_vjxmchvo_1K_Normal.jpg" id="15_scb53"]
 [ext_resource type="PackedScene" uid="uid://bakjadi6reff5" path="res://open-world/terrain/wall.tscn" id="16_1csix"]
 [ext_resource type="PackedScene" uid="uid://ft3r0pn8pdcw" path="res://props/cabin.tscn" id="18_cbib2"]
+[ext_resource type="Shader" uid="uid://40obawwwvxcu" path="res://levels/portal_canvas_shader_no_depth.gdshader" id="20_b8xkx"]
 [ext_resource type="Shader" uid="uid://cscpy5rh3x7x4" path="res://levels/portal_canvas_shader.gdshader" id="21_7wmbq"]
 [ext_resource type="PackedScene" uid="uid://cntgyoidl5p00" path="res://assets/cathedral/cathedral.glb" id="22_g3cd4"]
 [ext_resource type="Shader" uid="uid://scd375l1dffi" path="res://levels/vortex_shader.gdshader" id="22_myi7u"]
@@ -31,29 +33,6 @@
 [sub_resource type="Curve" id="Curve_scb53"]
 _data = [Vector2(0.001941748, 0.014925361), 0.0, 3.6280606, 0, 0, Vector2(0.21941748, 0.6029851), 1.5812371, 1.5812371, 0, 0, Vector2(0.99819493, 1), 0.0, 0.0, 0, 0]
 point_count = 3
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2ui33"]
-sky_top_color = Color(0.35221815, 0.45715666, 0.58110255, 1)
-sky_horizon_color = Color(0.20444065, 0.21058941, 0.21465209, 1)
-sky_curve = 0.13058291
-sky_energy_multiplier = 3.7
-ground_bottom_color = Color(0.11833314, 0.41265365, 0.47700155, 1)
-
-[sub_resource type="Sky" id="Sky_2gwnt"]
-sky_material = SubResource("ProceduralSkyMaterial_2ui33")
-
-[sub_resource type="Environment" id="Environment_lny1m"]
-background_mode = 2
-background_energy_multiplier = 0.1
-sky = SubResource("Sky_2gwnt")
-tonemap_mode = 4
-glow_intensity = 1.03
-glow_bloom = 0.54
-fog_mode = 1
-fog_light_color = Color(0.4957649, 0.5599525, 0.6116898, 1)
-fog_density = 1.0
-fog_height_density = 0.02
-fog_depth_curve = 0.5358867
 
 [sub_resource type="LabelSettings" id="LabelSettings_3c8je"]
 font_size = 32
@@ -143,16 +122,36 @@ shadow_mesh = SubResource("ArrayMesh_kqq3a")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ys7cj"]
 data = PackedVector3Array(-26.881903, -1, 4.226983, -26.881903, 1, -7.0932097, -26.881903, 1, 4.226983, -26.881903, -1, 4.226983, -26.881903, -1, -7.0932097, -26.881903, 1, -7.0932097, -26.881903, -1, -7.0932097, 190.97495, 1, -7.0932097, -26.881903, 1, -7.0932097, -26.881903, -1, -7.0932097, 190.97495, -1, -7.0932097, 190.97495, 1, -7.0932097, 190.97495, -1, -7.0932097, 190.97495, 1, 4.226983, 190.97495, 1, -7.0932097, 190.97495, -1, -7.0932097, 190.97495, -1, 4.226983, 190.97495, 1, 4.226983, 190.97495, -1, 4.226983, -26.881903, 1, 4.226983, 190.97495, 1, 4.226983, 190.97495, -1, 4.226983, -26.881903, -1, 4.226983, -26.881903, 1, 4.226983, -26.881903, -1, -7.0932097, 190.97495, -1, 4.226983, 190.97495, -1, -7.0932097, -26.881903, -1, -7.0932097, -26.881903, -1, 4.226983, 190.97495, -1, 4.226983, 190.97495, 1, -7.0932097, -26.881903, 1, 4.226983, -26.881903, 1, -7.0932097, 190.97495, 1, -7.0932097, 190.97495, 1, 4.226983, -26.881903, 1, 4.226983)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_myi7u"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_7wmbq"]
 viewport_path = NodePath("/root/DarkWorldView")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0gmhp"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_myi7u"]
+resource_local_to_scene = true
+render_priority = 127
+shader = ExtResource("20_b8xkx")
+shader_parameter/mirror_texture = SubResource("ViewportTexture_7wmbq")
+shader_parameter/distortion = 0.0
+shader_parameter/ripple_strength = 0.05000000074506
+shader_parameter/ripple_frequency = 1.0000000475
+shader_parameter/ripple_speed = 0.3000023892499968
+shader_parameter/shimmer_strength = 0.58999998681232
+shader_parameter/shimmer_sharpness = 16.0
+shader_parameter/shimmer_color = Color(0.49588722, 0.43571422, 0.31630883, 1)
+shader_parameter/shimmer_scale = 12.0000005225
+shader_parameter/shimmer_speed = 12.0
+shader_parameter/swirl_strength = 0.0
+shader_parameter/swirl_radius = 0.9
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_0gmhp"]
+viewport_path = NodePath("/root/DarkWorldView")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3td7c"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("21_7wmbq")
-shader_parameter/mirror_texture = SubResource("ViewportTexture_myi7u")
+shader_parameter/mirror_texture = SubResource("ViewportTexture_0gmhp")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_3td7c"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ynhmv"]
 resource_local_to_scene = true
 render_priority = 1
 shader = ExtResource("22_myi7u")
@@ -240,7 +239,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_wsoie")
 
-[sub_resource type="MultiMesh" id="MultiMesh_ynhmv"]
+[sub_resource type="MultiMesh" id="MultiMesh_tb6lf"]
 transform_format = 1
 instance_count = 160
 mesh = SubResource("ArrayMesh_dtrxu")
@@ -316,7 +315,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_th37s")
 
-[sub_resource type="MultiMesh" id="MultiMesh_tb6lf"]
+[sub_resource type="MultiMesh" id="MultiMesh_ro38j"]
 transform_format = 1
 instance_count = 96
 mesh = SubResource("ArrayMesh_hp8cn")
@@ -392,7 +391,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_jwlvp")
 
-[sub_resource type="MultiMesh" id="MultiMesh_ro38j"]
+[sub_resource type="MultiMesh" id="MultiMesh_aqku3"]
 transform_format = 1
 instance_count = 96
 mesh = SubResource("ArrayMesh_lihn7")
@@ -466,7 +465,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_7uful")
 
-[sub_resource type="MultiMesh" id="MultiMesh_aqku3"]
+[sub_resource type="MultiMesh" id="MultiMesh_3tgtp"]
 transform_format = 1
 instance_count = 80
 mesh = SubResource("ArrayMesh_7psg4")
@@ -512,7 +511,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_l4k75")
 
-[sub_resource type="MultiMesh" id="MultiMesh_3tgtp"]
+[sub_resource type="MultiMesh" id="MultiMesh_0byb5"]
 transform_format = 1
 instance_count = 13
 mesh = SubResource("ArrayMesh_i4wsq")
@@ -556,7 +555,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_sxjw2")
 
-[sub_resource type="MultiMesh" id="MultiMesh_0byb5"]
+[sub_resource type="MultiMesh" id="MultiMesh_673ad"]
 transform_format = 1
 instance_count = 32
 mesh = SubResource("ArrayMesh_f5yxh")
@@ -602,7 +601,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_4oln3")
 
-[sub_resource type="MultiMesh" id="MultiMesh_673ad"]
+[sub_resource type="MultiMesh" id="MultiMesh_gr5f1"]
 transform_format = 1
 instance_count = 32
 mesh = SubResource("ArrayMesh_2ph4y")
@@ -648,7 +647,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_qu1vx")
 
-[sub_resource type="MultiMesh" id="MultiMesh_gr5f1"]
+[sub_resource type="MultiMesh" id="MultiMesh_gblt1"]
 transform_format = 1
 instance_count = 64
 mesh = SubResource("ArrayMesh_scirn")
@@ -677,7 +676,7 @@ bus = &"_DarkMusic"
 parameters/looping = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1222359090]
-environment = SubResource("Environment_lny1m")
+environment = ExtResource("5_7wmbq")
 
 [node name="Debug" type="CanvasLayer" parent="." unique_id=1538049836]
 
@@ -994,14 +993,17 @@ transform = Transform3D(-0.98385066, 0, 0.17899111, 0, 1, 0, -0.17899111, 0, -0.
 transform = Transform3D(0.0042936234, 0, -0.99999076, 0, 1, 0, 0.99999076, 0, 0.0042936234, -3.1955957, 1.8812215, -6.2245474)
 start_closed = false
 
+[node name="PortalScreenFade" parent="Portals/Portal3" index="0" unique_id=1495579399]
+material_override = SubResource("ShaderMaterial_myi7u")
+
 [node name="PortalHole" parent="Portals/Portal3" index="1" unique_id=762694627]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
 
 [node name="PortalMesh" parent="Portals/Portal3/PortalHole" index="0" unique_id=625196468]
-material_override = SubResource("ShaderMaterial_0gmhp")
+material_override = SubResource("ShaderMaterial_3td7c")
 
 [node name="VortexPlane" parent="Portals/Portal3/PortalHole" index="1" unique_id=1112480645]
-material_override = SubResource("ShaderMaterial_3td7c")
+material_override = SubResource("ShaderMaterial_ynhmv")
 
 [node name="TraversalDetectors" parent="Portals/Portal3" index="3" unique_id=1495642184]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
@@ -1052,29 +1054,29 @@ scale_rock_medium2 = 2.0
 scale_rock_small = 2.0
 ground_y = -0.5
 
-[node name="ConicalTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=900654806]
-multimesh = SubResource("MultiMesh_ynhmv")
-
-[node name="RoundTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=446726050]
+[node name="ConicalTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=69572777]
 multimesh = SubResource("MultiMesh_tb6lf")
 
-[node name="SpreadingTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=100549705]
+[node name="RoundTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=347759888]
 multimesh = SubResource("MultiMesh_ro38j")
 
-[node name="Bush" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=319215819]
+[node name="SpreadingTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=986582084]
 multimesh = SubResource("MultiMesh_aqku3")
 
-[node name="RockLarge" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=821935011]
+[node name="Bush" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1128117165]
 multimesh = SubResource("MultiMesh_3tgtp")
 
-[node name="RockMedium1" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1731832537]
+[node name="RockLarge" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1620110557]
 multimesh = SubResource("MultiMesh_0byb5")
 
-[node name="RockMedium2" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1088933568]
+[node name="RockMedium1" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=686878541]
 multimesh = SubResource("MultiMesh_673ad")
 
-[node name="RockSmall" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1538409057]
+[node name="RockMedium2" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1582893903]
 multimesh = SubResource("MultiMesh_gr5f1")
+
+[node name="RockSmall" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=253638077]
+multimesh = SubResource("MultiMesh_gblt1")
 
 [connection signal="fully_strange" from="shack/StrangeTV/Pulsar" to="Portals/Portal2" method="open"]
 
