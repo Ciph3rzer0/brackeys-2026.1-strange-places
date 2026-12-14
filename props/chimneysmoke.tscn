@@ -63,9 +63,6 @@ vertex_color_use_as_albedo = true
 albedo_color = Color(0.42822343, 0.43590322, 0.41564754, 1)
 albedo_texture = ExtResource("1_c6fcj")
 billboard_mode = 3
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_24la2"]
 material = SubResource("StandardMaterial3D_4c185")

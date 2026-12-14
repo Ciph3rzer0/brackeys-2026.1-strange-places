@@ -28,7 +28,7 @@ material = SubResource("ShaderMaterial_crt")
 [node name="tv2" parent="." unique_id=247881811 instance=ExtResource("1_d4pnd")]
 transform = Transform3D(-0.5827851, 0, 0.2763404, 0, 0.6449826, 0, -0.2763404, 0, -0.5827851, -0.24193296, -0.7766001, 0.092003465)
 
-[node name="tv" parent="tv2" index="0" unique_id=995479129]
+[node name="tv" parent="tv2" index="0" unique_id=1318990199]
 layers = 33
 
 [node name="StaticBody3D" type="StaticBody3D" parent="tv2/tv" index="4" unique_id=1957885560]

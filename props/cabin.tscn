@@ -195,11 +195,11 @@ size = Vector3(4, 0.25, 2)
 [node name="cabin" parent="." unique_id=779131844 instance=ExtResource("1_4gw7v")]
 transform = Transform3D(-3.5475573e-08, 0, -0.81158656, 0, 0.81158656, 0, 0.81158656, 0, -3.5475573e-08, -0.83774567, 4.2814703, 0.23254871)
 
-[node name="house_main" parent="cabin" index="0" unique_id=1810465959]
+[node name="house_main" parent="cabin" index="0" unique_id=922810719]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0.4860357, 2.0512385, 8.44438)
 layers = 33
 
-[node name="StaticBody3D" type="StaticBody3D" parent="cabin/house_main/Cube_011" parent_id_path=PackedInt32Array(779131844, 223039105) index="0" unique_id=16880328]
+[node name="StaticBody3D" type="StaticBody3D" parent="cabin/house_main/Cube_011" parent_id_path=PackedInt32Array(779131844, 297900371) index="0" unique_id=16880328]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/house_main/Cube_011/StaticBody3D" unique_id=584431106]
 shape = SubResource("ConvexPolygonShape3D_ykfyd")
@@ -212,7 +212,7 @@ shape = SubResource("ConvexPolygonShape3D_xaxno")
 transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -28.9948, -0.92618465, 14.320908)
 shape = SubResource("ConvexPolygonShape3D_ingmx")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="cabin/house_main/Cube_014" parent_id_path=PackedInt32Array(779131844, 446837762) index="0" unique_id=201553297]
+[node name="StaticBody3D" type="StaticBody3D" parent="cabin/house_main/Cube_014" parent_id_path=PackedInt32Array(779131844, 2108743002) index="0" unique_id=201553297]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/house_main/Cube_014/StaticBody3D" unique_id=943817967]
 shape = SubResource("ConvexPolygonShape3D_k7kvk")
@@ -225,12 +225,12 @@ shape = SubResource("ConvexPolygonShape3D_2h2q2")
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 29.310463, -0.93042934, 9.666595)
 shape = SubResource("ConvexPolygonShape3D_w68i4")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="cabin/house_main/Cube_023" parent_id_path=PackedInt32Array(779131844, 808993395) index="0" unique_id=127899424]
+[node name="StaticBody3D" type="StaticBody3D" parent="cabin/house_main/Cube_023" parent_id_path=PackedInt32Array(779131844, 1109384190) index="0" unique_id=127899424]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/house_main/Cube_023/StaticBody3D" unique_id=589785240]
 shape = SubResource("ConvexPolygonShape3D_fwdvo")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="cabin/house_main/Cube_024" parent_id_path=PackedInt32Array(779131844, 113222746) index="0" unique_id=772128606]
+[node name="StaticBody3D" type="StaticBody3D" parent="cabin/house_main/Cube_024" parent_id_path=PackedInt32Array(779131844, 232546486) index="0" unique_id=772128606]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/house_main/Cube_024/StaticBody3D" unique_id=1032389477]
 shape = SubResource("ConvexPolygonShape3D_4rdmm")
@@ -243,40 +243,40 @@ shape = SubResource("ConvexPolygonShape3D_vxsrf")
 transform = Transform3D(1, 0, 0, 0, 0.42253137, 0.90634835, 0, -0.90634835, 0.42253137, 6.749988, -3.6923947, 20.613297)
 shape = SubResource("ConvexPolygonShape3D_m287d")
 
-[node name="Cube_027" parent="cabin/house_main" index="27" unique_id=151819868]
+[node name="Cube_027" parent="cabin/house_main" index="27" unique_id=235249306]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13415384, -14.073026, -3.9633026)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="cabin/house_main/Cube_030" parent_id_path=PackedInt32Array(779131844, 546083933) index="0" unique_id=77119848]
+[node name="StaticBody3D" type="StaticBody3D" parent="cabin/house_main/Cube_030" parent_id_path=PackedInt32Array(779131844, 895873072) index="0" unique_id=77119848]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/house_main/Cube_030/StaticBody3D" unique_id=245981258]
 shape = SubResource("ConvexPolygonShape3D_hvfct")
 
-[node name="Cube_052" parent="cabin/house_main" index="30" unique_id=837928436]
+[node name="Cube_052" parent="cabin/house_main" index="30" unique_id=110328365]
 transform = Transform3D(28.631588, 0, 0, 0, 8.649858, 0, 0, 0, 14.946701, 0.06039375, -0.3824792, -1.6842465)
 layers = 33
 
-[node name="fireplaceright" parent="cabin/house_main" index="78" unique_id=1758402512]
+[node name="fireplaceright" parent="cabin/house_main" index="78" unique_id=2135663468]
 transform = Transform3D(3.8482323, 0, 0, 0, -4.5874503e-07, -3.8482323, 0, 3.8482323, -4.5874503e-07, -24.411943, -0.8166589, -20.520735)
 visible = false
 
-[node name="CollisionShape3D" parent="cabin/house_main/fireplaceright" index="0" unique_id=597900914]
+[node name="CollisionShape3D" parent="cabin/house_main/fireplaceright" index="0" unique_id=498850071]
 visible = false
 
-[node name="leftwall_001" parent="cabin/house_main" index="79" unique_id=782188803]
+[node name="leftwall_001" parent="cabin/house_main" index="79" unique_id=497251138]
 visible = false
 
-[node name="CollisionShape3D" parent="cabin/house_main/leftwall_001" index="0" unique_id=978862588]
+[node name="CollisionShape3D" parent="cabin/house_main/leftwall_001" index="0" unique_id=2126408215]
 visible = false
 
-[node name="posts" parent="cabin/house_main" index="80" unique_id=1814342923]
+[node name="posts" parent="cabin/house_main" index="80" unique_id=1937733743]
 layers = 33
 
-[node name="StaticBody3D" type="StaticBody3D" parent="cabin/house_main/stairs" parent_id_path=PackedInt32Array(779131844, 840709816) index="0" unique_id=431487289]
+[node name="StaticBody3D" type="StaticBody3D" parent="cabin/house_main/stairs" parent_id_path=PackedInt32Array(779131844, 448626937) index="0" unique_id=431487289]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/house_main/stairs/StaticBody3D" unique_id=918591284]
 shape = SubResource("ConvexPolygonShape3D_bkwdx")
 
-[node name="Suzanne_001" parent="cabin/house_main" index="82" unique_id=799180426]
+[node name="Suzanne_001" parent="cabin/house_main" index="82" unique_id=1696427196]
 transform = Transform3D(-0.39364997, -0.009962232, -0.014298873, -0.006143495, 0.38187826, -0.096928895, 0.016308319, -0.09661111, -0.38165995, 0.025293827, 11.790293, 4.0022297)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="cabin/house_main" index="83" unique_id=367993978]

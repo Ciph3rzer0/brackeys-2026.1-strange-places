@@ -339,6 +339,17 @@ resource_local_to_scene = true
 render_priority = 127
 shader = ExtResource("8_x5bcm")
 shader_parameter/mirror_texture = SubResource("ViewportTexture_j8onx")
+shader_parameter/distortion = 0.0
+shader_parameter/ripple_strength = 0.006
+shader_parameter/ripple_frequency = 40.0
+shader_parameter/ripple_speed = 10.0
+shader_parameter/shimmer_strength = 0.08
+shader_parameter/shimmer_sharpness = 4.0
+shader_parameter/shimmer_color = Color(1, 1, 1, 1)
+shader_parameter/shimmer_scale = 120.0
+shader_parameter/shimmer_speed = 12.0
+shader_parameter/swirl_strength = 0.0
+shader_parameter/swirl_radius = 0.9
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_r8ef7"]
 viewport_path = NodePath("/root/DarkWorldView")

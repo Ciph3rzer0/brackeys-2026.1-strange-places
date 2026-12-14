@@ -15,5 +15,3 @@ script = ExtResource("1_jnbjt")
 [node name="CreditsLabel" parent="." unique_id=899392894 instance=ExtResource("2_35kdw")]
 unique_name_in_owner = true
 layout_mode = 1
-fit_content = false
-scroll_active = true

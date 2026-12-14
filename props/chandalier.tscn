@@ -12,7 +12,7 @@ radius = 2.25
 [node name="chandalier2" parent="." unique_id=1167234320 instance=ExtResource("1_urr71")]
 transform = Transform3D(0.26180843, 0, 0, 0, 0.26180843, 0, 0, 0, 0.26180843, 0.79737365, -1.9549861, -0.1030163)
 
-[node name="chandalier" parent="chandalier2" index="0" unique_id=777644593]
+[node name="chandalier" parent="chandalier2" index="0" unique_id=1037057357]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.114921, 6.952624, -0.08674312)
 layers = 32
 

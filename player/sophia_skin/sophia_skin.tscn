@@ -121,7 +121,7 @@ script = ExtResource("1_obcib")
 
 [node name="capy" parent="." unique_id=1115800970 instance=ExtResource("2_i6i6m")]
 
-[node name="Skeleton3D" parent="capy/rig_001" parent_id_path=PackedInt32Array(1115800970, 1001558210) index="0" unique_id=1796817486]
+[node name="Skeleton3D" parent="capy/rig_001" parent_id_path=PackedInt32Array(1115800970, 1013079837) index="0" unique_id=343390162]
 bones/10/position = Vector3(-0.011288131, -0.004875864, 0.9362624)
 bones/10/rotation = Quaternion(0.8077537, -0.023308916, -0.01699117, 0.5888142)
 bones/11/rotation = Quaternion(-0.06431292, 2.7962367e-05, 0.00043274535, 0.9979297)
@@ -330,61 +330,61 @@ bones/237/rotation = Quaternion(7.491582e-08, -3.0558991e-10, 1, 3.7289305e-09)
 bones/238/position = Vector3(-0.16905528, 0.39777476, 1.0377152)
 bones/238/rotation = Quaternion(-0.6857662, -0.020985853, -0.019788861, 0.7272501)
 
-[node name="Cube_001" parent="capy/rig_001/Skeleton3D" index="0" unique_id=689778345]
+[node name="Cube_001" parent="capy/rig_001/Skeleton3D" index="0" unique_id=923112435]
 layers = 33
 
-[node name="Cube_002" parent="capy/rig_001/Skeleton3D" index="1" unique_id=1548989586]
+[node name="Cube_002" parent="capy/rig_001/Skeleton3D" index="1" unique_id=1589319889]
 layers = 33
 
-[node name="Cube_003" parent="capy/rig_001/Skeleton3D" index="2" unique_id=1110402979]
+[node name="Cube_003" parent="capy/rig_001/Skeleton3D" index="2" unique_id=721122957]
 layers = 33
 
-[node name="Cube_004" parent="capy/rig_001/Skeleton3D" index="3" unique_id=830605117]
+[node name="Cube_004" parent="capy/rig_001/Skeleton3D" index="3" unique_id=2108154090]
 layers = 33
 
-[node name="Cube_005" parent="capy/rig_001/Skeleton3D" index="4" unique_id=784090706]
+[node name="Cube_005" parent="capy/rig_001/Skeleton3D" index="4" unique_id=1162165460]
 layers = 33
 
-[node name="Cube_006" parent="capy/rig_001/Skeleton3D" index="5" unique_id=689424037]
+[node name="Cube_006" parent="capy/rig_001/Skeleton3D" index="5" unique_id=1864975056]
 layers = 33
 
-[node name="Cube_007" parent="capy/rig_001/Skeleton3D" index="6" unique_id=658108536]
+[node name="Cube_007" parent="capy/rig_001/Skeleton3D" index="6" unique_id=1414078780]
 layers = 33
 
-[node name="Cube_008" parent="capy/rig_001/Skeleton3D" index="7" unique_id=2011801671]
+[node name="Cube_008" parent="capy/rig_001/Skeleton3D" index="7" unique_id=1380923384]
 layers = 33
 
-[node name="Cube_009" parent="capy/rig_001/Skeleton3D" index="8" unique_id=1523284750]
+[node name="Cube_009" parent="capy/rig_001/Skeleton3D" index="8" unique_id=1285580694]
 layers = 33
 
-[node name="Cube_010" parent="capy/rig_001/Skeleton3D" index="9" unique_id=2090609780]
+[node name="Cube_010" parent="capy/rig_001/Skeleton3D" index="9" unique_id=2041442216]
 layers = 33
 
-[node name="Cube_011" parent="capy/rig_001/Skeleton3D" index="10" unique_id=677129833]
+[node name="Cube_011" parent="capy/rig_001/Skeleton3D" index="10" unique_id=636977327]
 layers = 33
 
-[node name="Cube_012" parent="capy/rig_001/Skeleton3D" index="11" unique_id=1356062333]
+[node name="Cube_012" parent="capy/rig_001/Skeleton3D" index="11" unique_id=1648873493]
 layers = 33
 
-[node name="Cube_014" parent="capy/rig_001/Skeleton3D" index="12" unique_id=228107589]
+[node name="Cube_014" parent="capy/rig_001/Skeleton3D" index="12" unique_id=1482767308]
 layers = 33
 
-[node name="Cube_015" parent="capy/rig_001/Skeleton3D" index="13" unique_id=766792203]
+[node name="Cube_015" parent="capy/rig_001/Skeleton3D" index="13" unique_id=2054662118]
 layers = 33
 
-[node name="Cylinder_004" parent="capy/rig_001/Skeleton3D" index="14" unique_id=875281686]
+[node name="Cylinder_004" parent="capy/rig_001/Skeleton3D" index="14" unique_id=1445837859]
 layers = 33
 
-[node name="Cylinder_005" parent="capy/rig_001/Skeleton3D" index="15" unique_id=136190986]
+[node name="Cylinder_005" parent="capy/rig_001/Skeleton3D" index="15" unique_id=1529439902]
 layers = 33
 
-[node name="Cylinder_006" parent="capy/rig_001/Skeleton3D" index="16" unique_id=727027183]
+[node name="Cylinder_006" parent="capy/rig_001/Skeleton3D" index="16" unique_id=801772139]
 layers = 33
 
-[node name="Cylinder_007" parent="capy/rig_001/Skeleton3D" index="17" unique_id=1444045531]
+[node name="Cylinder_007" parent="capy/rig_001/Skeleton3D" index="17" unique_id=1796530626]
 layers = 33
 
-[node name="Cylinder_009" parent="capy/rig_001/Skeleton3D" index="18" unique_id=1802604166]
+[node name="Cylinder_009" parent="capy/rig_001/Skeleton3D" index="18" unique_id=440870176]
 layers = 33
 
 [node name="SpringBoneSimulator3D" type="SpringBoneSimulator3D" parent="capy/rig_001/Skeleton3D" index="19" unique_id=476720841]

@@ -9,7 +9,7 @@ script = ExtResource("1_hmgwx")
 
 [node name="NPC_bush" parent="." unique_id=1233690644 instance=ExtResource("2_xgesp")]
 
-[node name="Skeleton3D" parent="NPC_bush/Armature" parent_id_path=PackedInt32Array(1233690644, 820302357) index="0" unique_id=972016743]
+[node name="Skeleton3D" parent="NPC_bush/Armature" parent_id_path=PackedInt32Array(1233690644, 593578720) index="0" unique_id=848927163]
 bones/0/rotation = Quaternion(0.7038952, 0.0070134527, -0.0018206602, 0.71026695)
 bones/0/scale = Vector3(0.99999994, 0.9999993, 0.99999994)
 bones/1/rotation = Quaternion(0.0071703587, 0.0003553406, -0.017411554, 0.9998227)
@@ -44,7 +44,7 @@ bones/20/rotation = Quaternion(0.7071068, -5.3385087e-08, -5.3385087e-08, 0.7071
 bones/21/position = Vector3(0.071919404, 0.93379205, 1.1955823)
 bones/21/rotation = Quaternion(0.7071068, -5.3385087e-08, -5.3385087e-08, 0.7071068)
 
-[node name="Cube" parent="NPC_bush/Armature/Skeleton3D" index="0" unique_id=1330866140]
+[node name="Cube" parent="NPC_bush/Armature/Skeleton3D" index="0" unique_id=693668778]
 layers = 32
 
 [node name="Rhinosounds" type="AudioStreamPlayer3D" parent="." unique_id=472808614]

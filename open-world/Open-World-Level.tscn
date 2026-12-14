@@ -753,58 +753,58 @@ speed = -0.2
 [node name="shack" parent="." unique_id=986757192 instance=ExtResource("22_v38h5")]
 transform = Transform3D(-1.1563079e-08, 0, -0.26453242, 0, 0.26453242, 0, 0.26453242, 0, -1.1563079e-08, -6.140105, -0.11217451, -12.884933)
 
-[node name="cabin_main" parent="shack" index="0" unique_id=102768333]
+[node name="cabin_main" parent="shack" index="0" unique_id=1297005234]
 layers = 33
 
-[node name="cabin_porch" parent="shack" index="1" unique_id=777937190]
+[node name="cabin_porch" parent="shack" index="1" unique_id=736313836]
 layers = 33
 
-[node name="cabin_table" parent="shack" index="2" unique_id=989497178]
+[node name="cabin_table" parent="shack" index="2" unique_id=319795141]
 layers = 33
 
-[node name="Cube_028" parent="shack" index="3" unique_id=1536469522]
+[node name="Cube_028" parent="shack" index="3" unique_id=181819554]
 layers = 33
 
-[node name="Cube_029" parent="shack" index="4" unique_id=319530894]
+[node name="Cube_029" parent="shack" index="4" unique_id=1236012821]
 layers = 33
 
-[node name="Cube_031" parent="shack" index="5" unique_id=1410853088]
+[node name="Cube_031" parent="shack" index="5" unique_id=1086992638]
 layers = 33
 
-[node name="Cube_034" parent="shack" index="6" unique_id=276984025]
+[node name="Cube_034" parent="shack" index="6" unique_id=159047640]
 layers = 33
 
-[node name="Cube_035" parent="shack" index="7" unique_id=1362889766]
+[node name="Cube_035" parent="shack" index="7" unique_id=711520793]
 layers = 33
 
-[node name="Cube_036" parent="shack" index="8" unique_id=963723295]
+[node name="Cube_036" parent="shack" index="8" unique_id=1961269189]
 layers = 33
 
-[node name="Cube_037" parent="shack" index="9" unique_id=492743565]
+[node name="Cube_037" parent="shack" index="9" unique_id=409653154]
 layers = 33
 
-[node name="Cube_038" parent="shack" index="10" unique_id=1393608699]
+[node name="Cube_038" parent="shack" index="10" unique_id=153953361]
 layers = 33
 
-[node name="Cube_039" parent="shack" index="11" unique_id=597809995]
+[node name="Cube_039" parent="shack" index="11" unique_id=346894942]
 layers = 33
 
-[node name="Cube_040" parent="shack" index="12" unique_id=270030384]
+[node name="Cube_040" parent="shack" index="12" unique_id=2009517623]
 layers = 33
 
-[node name="Cube_041" parent="shack" index="13" unique_id=1591708700]
+[node name="Cube_041" parent="shack" index="13" unique_id=1701078015]
 layers = 33
 
-[node name="Cube_042" parent="shack" index="14" unique_id=814477828]
+[node name="Cube_042" parent="shack" index="14" unique_id=1305957558]
 layers = 33
 
-[node name="Cube_043" parent="shack" index="15" unique_id=969098521]
+[node name="Cube_043" parent="shack" index="15" unique_id=984493653]
 layers = 33
 
-[node name="Cube_044" parent="shack" index="16" unique_id=128304383]
+[node name="Cube_044" parent="shack" index="16" unique_id=1324262001]
 layers = 33
 
-[node name="Cube_045" parent="shack" index="17" unique_id=1040566396]
+[node name="Cube_045" parent="shack" index="17" unique_id=1676935915]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.480518, 8.485352, 4.770109)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="shack/Cube_045" index="2" unique_id=1504627356]
@@ -813,28 +813,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.480518, 8.485352, 4.770109
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.77319527, 0.042215347)
 shape = SubResource("BoxShape3D_4fnnd")
 
-[node name="Cube_047" parent="shack" index="18" unique_id=11645954]
+[node name="Cube_047" parent="shack" index="18" unique_id=696621901]
 layers = 33
 
-[node name="Cube_048" parent="shack" index="19" unique_id=1651940454]
+[node name="Cube_048" parent="shack" index="19" unique_id=746383884]
 layers = 33
 
-[node name="floorcol" parent="shack" index="20" unique_id=188352039]
+[node name="floorcol" parent="shack" index="20" unique_id=1152280922]
 collision_layer = 17
 
-[node name="shackwalls" parent="shack" index="21" unique_id=1721503358]
+[node name="shackwalls" parent="shack" index="21" unique_id=57299946]
 collision_layer = 17
 
-[node name="Cube_050" parent="shack" index="23" unique_id=94898642]
+[node name="Cube_050" parent="shack" index="23" unique_id=2048445306]
 layers = 33
 
-[node name="tablecol" parent="shack/Cube_050" index="0" unique_id=1819900406]
+[node name="tablecol" parent="shack/Cube_050" index="0" unique_id=1006759463]
 collision_layer = 17
 
-[node name="chaircol" parent="shack/Cube_051" parent_id_path=PackedInt32Array(986757192, 398467334) index="0" unique_id=2136305994]
+[node name="chaircol" parent="shack/Cube_051" parent_id_path=PackedInt32Array(986757192, 705175359) index="0" unique_id=619474781]
 collision_layer = 17
 
-[node name="frontwall" parent="shack" index="25" unique_id=2015429500]
+[node name="frontwall" parent="shack" index="25" unique_id=422050200]
 collision_layer = 17
 
 [node name="StrangeTV" parent="shack" unique_id=1173675129 instance=ExtResource("12_kifxf")]
@@ -937,20 +937,20 @@ shape = SubResource("BoxShape3D_tb6lf")
 [node name="cathedral" parent="." unique_id=1922042881 instance=ExtResource("22_g3cd4")]
 transform = Transform3D(0.2653966, 0, 0, 0, 0.2653966, 0, 0, 0, 0.2653966, -60.02768, 0.48428923, 159.28998)
 
-[node name="outside poles" parent="cathedral" index="1" unique_id=2146901571]
+[node name="outside poles" parent="cathedral" index="1" unique_id=1465670355]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 127.528595, 25.73504, 284.08807)
 
-[node name="cabin#StrangeThing" parent="cathedral/Cube_032" parent_id_path=PackedInt32Array(1922042881, 241896351) index="1" unique_id=1519823853 instance=ExtResource("14_b8xkx")]
+[node name="cabin#StrangeThing" parent="cathedral/Cube_032" parent_id_path=PackedInt32Array(1922042881, 1111205911) index="1" unique_id=1519823853 instance=ExtResource("14_b8xkx")]
 transform = Transform3D(-1.3288265e-07, 0, 3.04, 0, 3.04, 0, -3.04, 0, -1.3288265e-07, 1.019165, 10.365116, 0.40405273)
 visible = false
 
-[node name="walkway" parent="cathedral" index="5" unique_id=1762083443]
+[node name="walkway" parent="cathedral" index="5" unique_id=1234103490]
 layers = 33
 
-[node name="walkwaycol" parent="cathedral/walkway" index="0" unique_id=1976918755]
+[node name="walkwaycol" parent="cathedral/walkway" index="0" unique_id=1470128217]
 collision_layer = 17
 
-[node name="cathedral_main" parent="cathedral" index="7" unique_id=297092408]
+[node name="cathedral_main" parent="cathedral" index="7" unique_id=1919337514]
 transform = Transform3D(0.99969584, 0, 0, 0, 0.99969584, 0, 0, 0, 0.99969584, 0, 18.426588, 223.93243)
 
 [node name="tmp_move" type="Node3D" parent="cathedral" unique_id=1589394926]

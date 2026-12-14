@@ -36,7 +36,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="ScrollContainer" parent="." index="2" unique_id=392334416]
-scroll_vertical = 1274
+scroll_vertical = 100
 
 [node name="TitleLabel" type="Label" parent="ScrollContainer/VBoxContainer/HeaderSpace" parent_id_path=PackedInt32Array(1563170036) index="0" unique_id=2099437417]
 z_index = 1
