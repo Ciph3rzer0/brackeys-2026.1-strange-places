@@ -22,7 +22,7 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not event.is_action("ui_cancel"):
+	if not event.is_action("ui_cancel") or (get_tree().paused and not options.visible):
 		return
 	get_viewport().set_input_as_handled()
 	if not event.is_action_pressed("ui_cancel") or event.is_echo():

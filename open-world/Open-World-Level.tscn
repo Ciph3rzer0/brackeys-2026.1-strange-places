@@ -8,7 +8,6 @@
 [ext_resource type="AudioStream" uid="uid://dw84ihy4n6oiu" path="res://assets/audio/music/mirror.mp3" id="2_4fnnd"]
 [ext_resource type="PackedScene" uid="uid://do02er7me81ue" path="res://scenes/custom assets/bonfire.tscn" id="5_s05ou"]
 [ext_resource type="AudioStream" uid="uid://4vpjsuc3vtj3" path="res://assets/audio/music/micahs-grove.mp3" id="11_78gt3"]
-[ext_resource type="PackedScene" uid="uid://cd3qcttcnr3yd" path="res://open-world/strange_tv.tscn" id="12_kifxf"]
 [ext_resource type="PackedScene" uid="uid://do2wxuxl4hon1" path="res://scenes/custom assets/NPC_bush.tscn" id="13_fsif2"]
 [ext_resource type="Texture2D" uid="uid://dx11lov20rahc" path="res://assets/cathedral/cathedral_vjxmchvo_1K_Albedo.jpg" id="13_g3cd4"]
 [ext_resource type="Texture2D" uid="uid://djsvhj25c2pt" path="res://assets/cathedral/cathedral_vjxmchvo_1K_Roughness.png" id="14_4fnnd"]
@@ -19,14 +18,15 @@
 [ext_resource type="Texture2D" uid="uid://byb2mqjor2di8" path="res://assets/cathedral/cathedral_vjxmchvo_1K_Normal.jpg" id="15_scb53"]
 [ext_resource type="PackedScene" uid="uid://bakjadi6reff5" path="res://wall.tscn" id="16_1csix"]
 [ext_resource type="PackedScene" uid="uid://ft3r0pn8pdcw" path="res://cabin.tscn" id="18_cbib2"]
+[ext_resource type="Shader" uid="uid://40obawwwvxcu" path="res://levels/portal_canvas_shader_no_depth.gdshader" id="20_b8xkx"]
 [ext_resource type="Shader" uid="uid://cscpy5rh3x7x4" path="res://levels/portal_canvas_shader.gdshader" id="21_7wmbq"]
 [ext_resource type="PackedScene" uid="uid://cntgyoidl5p00" path="res://assets/cathedral/cathedral.glb" id="22_g3cd4"]
 [ext_resource type="Shader" uid="uid://scd375l1dffi" path="res://levels/vortex_shader.gdshader" id="22_myi7u"]
-[ext_resource type="PackedScene" uid="uid://d0e71emmc740b" path="res://assets/shack/shack.glb" id="22_v38h5"]
 [ext_resource type="PackedScene" uid="uid://1tthqufroxdf" path="res://open-world/end_the_game_button.tscn" id="23_e2h53"]
 [ext_resource type="PackedScene" uid="uid://bk2qflu7wb2x8" path="res://chandalier.tscn" id="23_g3cd4"]
 [ext_resource type="Script" uid="uid://0sq0eqjp57cn" path="res://mesh_scatter.gd" id="24_scatter"]
 [ext_resource type="PackedScene" uid="uid://b4fj705pifm1s" path="res://assets/book.glb" id="25_e213u"]
+[ext_resource type="PackedScene" uid="uid://dswr5p8h7gqxf" path="res://scenes/custom assets/shack.tscn" id="27_e213u"]
 
 [sub_resource type="Curve" id="Curve_scb53"]
 _data = [Vector2(0.001941748, 0.014925361), 0.0, 3.6280606, 0, 0, Vector2(0.21941748, 0.6029851), 1.5812371, 1.5812371, 0, 0, Vector2(0.99819493, 1), 0.0, 0.0, 0, 0]
@@ -57,43 +57,6 @@ fog_depth_curve = 0.5358867
 
 [sub_resource type="LabelSettings" id="LabelSettings_3c8je"]
 font_size = 32
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_4fnnd"]
-size = Vector3(1, 15.05127, 8.464447)
-
-[sub_resource type="BoxMesh" id="BoxMesh_4fnnd"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_g3cd4"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uccme"]
-transparency = 1
-cull_mode = 2
-albedo_color = Color(0.5686275, 0.5686275, 0.5686275, 0.85882354)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_b8xkx"]
-material = SubResource("StandardMaterial3D_uccme")
-size = Vector2(1.965, 1.885)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_7wmbq"]
-size = Vector3(7.6830006, 4.699445, 29.307838)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_myi7u"]
-size = Vector3(0.5987017, 23.597021, 18.353077)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_0gmhp"]
-size = Vector3(0.5987017, 23.597021, 9.545338)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_3td7c"]
-size = Vector3(0.5987017, 23.597021, 45.912308)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_b8xkx"]
-size = Vector3(0.5987017, 23.597021, 38.23301)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_ynhmv"]
-size = Vector3(0.5987017, 45.092674, 45.912308)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_tb6lf"]
-size = Vector3(0.5987017, 16.59663, 45.912308)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_07qg7"]
 resource_name = "PBR_wood_2"
@@ -143,16 +106,36 @@ shadow_mesh = SubResource("ArrayMesh_kqq3a")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ys7cj"]
 data = PackedVector3Array(-26.881903, -1, 4.226983, -26.881903, 1, -7.0932097, -26.881903, 1, 4.226983, -26.881903, -1, 4.226983, -26.881903, -1, -7.0932097, -26.881903, 1, -7.0932097, -26.881903, -1, -7.0932097, 190.97495, 1, -7.0932097, -26.881903, 1, -7.0932097, -26.881903, -1, -7.0932097, 190.97495, -1, -7.0932097, 190.97495, 1, -7.0932097, 190.97495, -1, -7.0932097, 190.97495, 1, 4.226983, 190.97495, 1, -7.0932097, 190.97495, -1, -7.0932097, 190.97495, -1, 4.226983, 190.97495, 1, 4.226983, 190.97495, -1, 4.226983, -26.881903, 1, 4.226983, 190.97495, 1, 4.226983, 190.97495, -1, 4.226983, -26.881903, -1, 4.226983, -26.881903, 1, 4.226983, -26.881903, -1, -7.0932097, 190.97495, -1, 4.226983, 190.97495, -1, -7.0932097, -26.881903, -1, -7.0932097, -26.881903, -1, 4.226983, 190.97495, -1, 4.226983, 190.97495, 1, -7.0932097, -26.881903, 1, 4.226983, -26.881903, 1, -7.0932097, 190.97495, 1, -7.0932097, 190.97495, 1, 4.226983, -26.881903, 1, 4.226983)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_myi7u"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_e213u"]
 viewport_path = NodePath("/root/DarkWorldView")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0gmhp"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b8xkx"]
+resource_local_to_scene = true
+render_priority = 127
+shader = ExtResource("20_b8xkx")
+shader_parameter/mirror_texture = SubResource("ViewportTexture_e213u")
+shader_parameter/distortion = 0.0
+shader_parameter/ripple_strength = 0.006
+shader_parameter/ripple_frequency = 40.0
+shader_parameter/ripple_speed = 10.0
+shader_parameter/shimmer_strength = 0.08
+shader_parameter/shimmer_sharpness = 4.0
+shader_parameter/shimmer_color = Color(1, 1, 1, 1)
+shader_parameter/shimmer_scale = 120.0
+shader_parameter/shimmer_speed = 12.0
+shader_parameter/swirl_strength = 0.0
+shader_parameter/swirl_radius = 0.9
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_7wmbq"]
+viewport_path = NodePath("/root/DarkWorldView")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_myi7u"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("21_7wmbq")
-shader_parameter/mirror_texture = SubResource("ViewportTexture_myi7u")
+shader_parameter/mirror_texture = SubResource("ViewportTexture_7wmbq")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_3td7c"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0gmhp"]
 resource_local_to_scene = true
 render_priority = 1
 shader = ExtResource("22_myi7u")
@@ -240,7 +223,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_wsoie")
 
-[sub_resource type="MultiMesh" id="MultiMesh_ynhmv"]
+[sub_resource type="MultiMesh" id="MultiMesh_3td7c"]
 transform_format = 1
 instance_count = 160
 mesh = SubResource("ArrayMesh_dtrxu")
@@ -316,7 +299,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_th37s")
 
-[sub_resource type="MultiMesh" id="MultiMesh_tb6lf"]
+[sub_resource type="MultiMesh" id="MultiMesh_ynhmv"]
 transform_format = 1
 instance_count = 96
 mesh = SubResource("ArrayMesh_hp8cn")
@@ -392,7 +375,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_jwlvp")
 
-[sub_resource type="MultiMesh" id="MultiMesh_ro38j"]
+[sub_resource type="MultiMesh" id="MultiMesh_tb6lf"]
 transform_format = 1
 instance_count = 96
 mesh = SubResource("ArrayMesh_lihn7")
@@ -466,7 +449,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_7uful")
 
-[sub_resource type="MultiMesh" id="MultiMesh_aqku3"]
+[sub_resource type="MultiMesh" id="MultiMesh_ro38j"]
 transform_format = 1
 instance_count = 80
 mesh = SubResource("ArrayMesh_7psg4")
@@ -512,7 +495,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_l4k75")
 
-[sub_resource type="MultiMesh" id="MultiMesh_3tgtp"]
+[sub_resource type="MultiMesh" id="MultiMesh_aqku3"]
 transform_format = 1
 instance_count = 13
 mesh = SubResource("ArrayMesh_i4wsq")
@@ -556,7 +539,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_sxjw2")
 
-[sub_resource type="MultiMesh" id="MultiMesh_0byb5"]
+[sub_resource type="MultiMesh" id="MultiMesh_3tgtp"]
 transform_format = 1
 instance_count = 32
 mesh = SubResource("ArrayMesh_f5yxh")
@@ -602,7 +585,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_4oln3")
 
-[sub_resource type="MultiMesh" id="MultiMesh_673ad"]
+[sub_resource type="MultiMesh" id="MultiMesh_0byb5"]
 transform_format = 1
 instance_count = 32
 mesh = SubResource("ArrayMesh_2ph4y")
@@ -648,7 +631,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_qu1vx")
 
-[sub_resource type="MultiMesh" id="MultiMesh_gr5f1"]
+[sub_resource type="MultiMesh" id="MultiMesh_673ad"]
 transform_format = 1
 instance_count = 64
 mesh = SubResource("ArrayMesh_scirn")
@@ -751,190 +734,6 @@ transform = Transform3D(0.4933957, 0, 0.8698055, 0, 1.0000006, 0, -0.8698055, 0,
 radius = 2.0
 speed = -0.2
 
-[node name="shack" parent="." unique_id=986757192 instance=ExtResource("22_v38h5")]
-transform = Transform3D(-1.1563079e-08, 0, -0.26453242, 0, 0.26453242, 0, 0.26453242, 0, -1.1563079e-08, -6.140105, -0.11217451, -12.884933)
-
-[node name="cabin_main" parent="shack" index="0" unique_id=1515789163]
-layers = 33
-
-[node name="cabin_porch" parent="shack" index="1" unique_id=1413434746]
-layers = 33
-
-[node name="cabin_table" parent="shack" index="2" unique_id=2083156855]
-layers = 33
-
-[node name="Cube_028" parent="shack" index="3" unique_id=1007735516]
-layers = 33
-
-[node name="Cube_029" parent="shack" index="4" unique_id=1872134428]
-layers = 33
-
-[node name="Cube_031" parent="shack" index="5" unique_id=2025439183]
-layers = 33
-
-[node name="Cube_034" parent="shack" index="6" unique_id=449020154]
-layers = 33
-
-[node name="Cube_035" parent="shack" index="7" unique_id=1981206121]
-layers = 33
-
-[node name="Cube_036" parent="shack" index="8" unique_id=273690409]
-layers = 33
-
-[node name="Cube_037" parent="shack" index="9" unique_id=637960385]
-layers = 33
-
-[node name="Cube_038" parent="shack" index="10" unique_id=1601251359]
-layers = 33
-
-[node name="Cube_039" parent="shack" index="11" unique_id=1780291747]
-layers = 33
-
-[node name="Cube_040" parent="shack" index="12" unique_id=535171079]
-layers = 33
-
-[node name="Cube_041" parent="shack" index="13" unique_id=810557207]
-layers = 33
-
-[node name="Cube_042" parent="shack" index="14" unique_id=709954438]
-layers = 33
-
-[node name="Cube_043" parent="shack" index="15" unique_id=1314928810]
-layers = 33
-
-[node name="Cube_044" parent="shack" index="16" unique_id=1927239133]
-layers = 33
-
-[node name="Cube_045" parent="shack" index="17" unique_id=1193795095]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.480518, 8.485352, 4.770109)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="shack/Cube_045" index="2" unique_id=1504627356]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="shack/Cube_045/StaticBody3D" unique_id=301722607]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.77319527, 0.042215347)
-shape = SubResource("BoxShape3D_4fnnd")
-
-[node name="Cube_047" parent="shack" index="18" unique_id=344044489]
-layers = 33
-
-[node name="Cube_048" parent="shack" index="19" unique_id=1123565850]
-layers = 33
-
-[node name="floorcol" parent="shack" index="20" unique_id=84004158]
-collision_layer = 17
-
-[node name="shackwalls" parent="shack" index="21" unique_id=844741644]
-collision_layer = 17
-
-[node name="Cube_050" parent="shack" index="23" unique_id=13925005]
-layers = 33
-
-[node name="tablecol" parent="shack/Cube_050" index="0" unique_id=1923148083]
-collision_layer = 17
-
-[node name="chaircol" parent="shack/Cube_051" parent_id_path=PackedInt32Array(986757192, 2046599047) index="0" unique_id=1349390257]
-collision_layer = 17
-
-[node name="frontwall" parent="shack" index="25" unique_id=2106968179]
-collision_layer = 17
-
-[node name="StrangeTV" parent="shack" unique_id=1173675129 instance=ExtResource("12_kifxf")]
-transform = Transform3D(0.9204877, 0, -0.090708755, 0, 0.92494637, 0, 0.090708755, 0, 0.9204877, 13.431332, 6.1677423, -13.626336)
-
-[node name="tv" parent="shack/StrangeTV" index="0" unique_id=669523926]
-transform = Transform3D(-1.878061, 0, -1.2303526, 0, 1.9931029, 0, 0.85426337, 0, -2.7048774, -2.1344833, 0.73663235, 1.1041002)
-
-[node name="DarkPorchBlocker" type="MeshInstance3D" parent="shack" unique_id=518210069]
-transform = Transform3D(3.0130174, 0, 0, 0, 8.911187, 0, 8.66426e-15, 0, 10.187842, 31.203396, 6.076813, -0.080318674)
-layers = 32
-mesh = SubResource("BoxMesh_4fnnd")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="shack/DarkPorchBlocker" unique_id=533549519]
-collision_layer = 16
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="shack/DarkPorchBlocker/StaticBody3D" unique_id=855093459]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.9073486e-06)
-shape = SubResource("BoxShape3D_g3cd4")
-
-[node name="Window" type="MeshInstance3D" parent="shack" unique_id=1571787104]
-transform = Transform3D(3.8419552, -4.371138e-08, -1.8345712e-07, 1.6793719e-07, -4.37114e-08, 4.1970053, -1.6793717e-07, -1, -1.8345688e-07, -11.961834, 12.420162, -17.950205)
-layers = 33
-mesh = SubResource("PlaneMesh_b8xkx")
-
-[node name="Walls" type="Node3D" parent="shack" unique_id=1225574541]
-
-[node name="Table" type="StaticBody3D" parent="shack/Walls" unique_id=2092152388]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.961834, 12.420163, -17.950205)
-collision_layer = 17
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="shack/Walls/Table" unique_id=966933862]
-transform = Transform3D(1, -1.5046328e-36, 0, 1.6940659e-20, 1, -2.2744391e-21, 0, -6.9936905e-23, 1, 23.878918, -9.992408, -2.0647955)
-shape = SubResource("BoxShape3D_7wmbq")
-
-[node name="LeftOfDoor" type="StaticBody3D" parent="shack/Walls" unique_id=198833694]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.961834, 12.420163, -17.950205)
-collision_layer = 17
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="shack/Walls/LeftOfDoor" unique_id=1688176138]
-transform = Transform3D(1, -1.5046328e-36, 0, 1.6940659e-20, 1, -2.2744391e-21, 0, -6.9936905e-23, 1, 27.415268, -0.54715633, 8.683868)
-shape = SubResource("BoxShape3D_myi7u")
-
-[node name="RightOfDoor" type="StaticBody3D" parent="shack/Walls" unique_id=141495378]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.961834, 12.420163, -17.950205)
-collision_layer = 17
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="shack/Walls/RightOfDoor" unique_id=1369306887]
-transform = Transform3D(1, -1.5046328e-36, 0, 1.6940659e-20, 1, -2.2744391e-21, 0, -6.9936905e-23, 1, 27.303425, -0.6943016, 32.282707)
-shape = SubResource("BoxShape3D_0gmhp")
-
-[node name="WindowWall" type="StaticBody3D" parent="shack/Walls" unique_id=1641110788]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.961834, 12.420163, -17.950205)
-collision_layer = 17
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="shack/Walls/WindowWall" unique_id=1529199206]
-transform = Transform3D(-4.371139e-08, 6.9936905e-23, -1, 1.6940659e-20, 1, -2.2744391e-21, 1, 3.057039e-30, -4.371139e-08, 6.0367584, -0.0067100525, -0.07455921)
-shape = SubResource("BoxShape3D_3td7c")
-
-[node name="Back" type="StaticBody3D" parent="shack/Walls" unique_id=659073080]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.961834, 12.420163, -17.950205)
-collision_layer = 17
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="shack/Walls/Back" unique_id=1279729092]
-transform = Transform3D(-1, 1.5067075e-28, -4.371139e-08, 1.6940657e-20, 1, -2.2744395e-21, 4.371139e-08, 6.9936785e-23, -1, -16.527859, -0.0067100525, 17.902279)
-shape = SubResource("BoxShape3D_b8xkx")
-
-[node name="Porch Front" type="StaticBody3D" parent="shack/Walls" unique_id=544892918]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.961834, 12.420163, -17.950205)
-collision_layer = 16
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="shack/Walls/Porch Front" unique_id=653502245]
-transform = Transform3D(-1, 1.5067075e-28, -4.371139e-08, 1.6940657e-20, 1, -2.2744395e-21, 4.371139e-08, 6.9936785e-23, -1, 43.10441, -0.0067100525, 17.902275)
-shape = SubResource("BoxShape3D_b8xkx")
-
-[node name="WindowWallOpposite" type="StaticBody3D" parent="shack/Walls" unique_id=1709389927]
-transform = Transform3D(-1, 1.509958e-07, 6.600236e-15, 0, -4.371139e-08, 1, 1.509958e-07, 1, 4.371139e-08, -11.961834, 12.420165, 19.213896)
-collision_layer = 17
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="shack/Walls/WindowWallOpposite" unique_id=2052224411]
-transform = Transform3D(-4.3711296e-08, -0.9999996, -4.3711395e-08, 0.99999976, -4.3711367e-08, -4.3711392e-08, 4.371138e-08, -4.3711385e-08, 1, -5.3178177, -0.8195114, -0.36024475)
-shape = SubResource("BoxShape3D_ynhmv")
-
-[node name="WindowWallOppositePorch" type="StaticBody3D" parent="shack/Walls" unique_id=434401364]
-transform = Transform3D(-1, 1.509958e-07, 6.600236e-15, 0, -4.371139e-08, 1, 1.509958e-07, 1, 4.371139e-08, -11.961834, 12.420165, 19.213896)
-collision_layer = 16
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="shack/Walls/WindowWallOppositePorch" unique_id=668515218]
-transform = Transform3D(-4.3711296e-08, -0.9999996, -4.3711395e-08, 0.99999976, -4.3711367e-08, -4.3711392e-08, 4.371138e-08, -4.3711385e-08, 1, -35.856407, -0.8195076, -0.3602438)
-shape = SubResource("BoxShape3D_tb6lf")
-
-[node name="PorchPortal" type="StaticBody3D" parent="shack/Walls" unique_id=685602214]
-transform = Transform3D(-1, 1.509958e-07, 6.600236e-15, 0, -4.371139e-08, 1, 1.509958e-07, 1, 4.371139e-08, -11.961834, 12.420165, 19.213896)
-collision_layer = 16
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="shack/Walls/PorchPortal" unique_id=607457389]
-transform = Transform3D(-4.3711296e-08, -0.9999996, -4.3711395e-08, 0.99999976, -4.3711367e-08, -4.3711392e-08, 4.371138e-08, -4.3711385e-08, 1, -35.856407, -37.120476, -0.36024666)
-shape = SubResource("BoxShape3D_tb6lf")
-
 [node name="cathedral" parent="." unique_id=1922042881 instance=ExtResource("22_g3cd4")]
 transform = Transform3D(0.2653966, 0, 0, 0, 0.2653966, 0, 0, 0, 0.2653966, -60.02768, 0.48428923, 159.28998)
 
@@ -994,14 +793,17 @@ transform = Transform3D(-0.98385066, 0, 0.17899111, 0, 1, 0, -0.17899111, 0, -0.
 transform = Transform3D(0.0042936234, 0, -0.99999076, 0, 1, 0, 0.99999076, 0, 0.0042936234, -3.1955957, 1.8812215, -6.2245474)
 start_closed = false
 
+[node name="PortalScreenFade" parent="Portals/Portal3" index="0" unique_id=1495579399]
+material_override = SubResource("ShaderMaterial_b8xkx")
+
 [node name="PortalHole" parent="Portals/Portal3" index="1" unique_id=762694627]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
 
 [node name="PortalMesh" parent="Portals/Portal3/PortalHole" index="0" unique_id=625196468]
-material_override = SubResource("ShaderMaterial_0gmhp")
+material_override = SubResource("ShaderMaterial_myi7u")
 
 [node name="VortexPlane" parent="Portals/Portal3/PortalHole" index="1" unique_id=1112480645]
-material_override = SubResource("ShaderMaterial_3td7c")
+material_override = SubResource("ShaderMaterial_0gmhp")
 
 [node name="TraversalDetectors" parent="Portals/Portal3" index="3" unique_id=1495642184]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
@@ -1022,7 +824,7 @@ transform = Transform3D(0.2416824, 1.9713204e-08, -2.6410682e-08, -1.301573e-08,
 transform = Transform3D(-3.5843217e-07, -8.199972, 0, 8.199972, -3.5843217e-07, 0, 0, 0, 36.13922, 172.84732, 42.27925, 166.59622)
 
 [node name="wall1" parent="WorldBoundaries" unique_id=1391670647 instance=ExtResource("16_1csix")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.842171e-14, 11.540702, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.540702, 0.0007658005)
 
 [node name="wall2" parent="WorldBoundaries" unique_id=2123180911 instance=ExtResource("16_1csix")]
 transform = Transform3D(1, -1.9106859e-15, 2.842171e-14, -3.5527137e-15, -4.3711395e-08, -4.407237, 0, 0.22689953, -4.3711395e-08, 0.03208065, 16.871798, -5.4928994)
@@ -1052,34 +854,33 @@ scale_rock_medium2 = 2.0
 scale_rock_small = 2.0
 ground_y = -0.5
 
-[node name="@MultiMeshInstance3D@20120" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=96959018]
+[node name="ConicalTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=2061033726]
+multimesh = SubResource("MultiMesh_3td7c")
+
+[node name="RoundTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1995281892]
 multimesh = SubResource("MultiMesh_ynhmv")
 
-[node name="@MultiMeshInstance3D@20121" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=730991847]
+[node name="SpreadingTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=808069709]
 multimesh = SubResource("MultiMesh_tb6lf")
 
-[node name="@MultiMeshInstance3D@20122" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1126609023]
+[node name="Bush" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=915318020]
 multimesh = SubResource("MultiMesh_ro38j")
 
-[node name="@MultiMeshInstance3D@20123" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1902789791]
+[node name="RockLarge" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1192063440]
 multimesh = SubResource("MultiMesh_aqku3")
 
-[node name="@MultiMeshInstance3D@20124" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1490274551]
+[node name="RockMedium1" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=2110805267]
 multimesh = SubResource("MultiMesh_3tgtp")
 
-[node name="@MultiMeshInstance3D@20125" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1608416311]
+[node name="RockMedium2" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1342335842]
 multimesh = SubResource("MultiMesh_0byb5")
 
-[node name="@MultiMeshInstance3D@20126" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=2024927653]
+[node name="RockSmall" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=979140531]
 multimesh = SubResource("MultiMesh_673ad")
 
-[node name="@MultiMeshInstance3D@20127" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=2069771865]
-multimesh = SubResource("MultiMesh_gr5f1")
+[node name="Node3D" parent="." unique_id=714175886 instance=ExtResource("27_e213u")]
+transform = Transform3D(-1.1994199e-08, 0, -0.2743953, 0, 0.2743953, 0, 0.2743953, 0, -1.1994199e-08, -8.26381, -0.20985103, -12.799909)
 
-[connection signal="fully_strange" from="shack/StrangeTV/Pulsar" to="Portals/Portal2" method="open"]
-
-[editable path="shack"]
-[editable path="shack/StrangeTV"]
 [editable path="cathedral"]
 [editable path="cathedral/Cube_032/cabin#StrangeThing"]
 [editable path="cathedral/Cube_032/cabin#StrangeThing/trophy"]
