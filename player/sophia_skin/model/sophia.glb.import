@@ -16,6 +16,9 @@ dest_files=["res://.godot/imported/sophia.glb-a7dbe02439ee23b7f2587c03dcf89f7c.s
 nodes/root_type="Node3D"
 nodes/root_name="Scene Root"
 nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
@@ -12379,23 +12382,23 @@ _subresources={
 "materials": {
 "eye_mat_L": {
 "use_external/enabled": true,
-"use_external/fallback_path": "",
-"use_external/path": "res://models/sophia/model/materials/eye_mat_L.tres"
+"use_external/fallback_path": "res://player/sophia_skin/model/materials/eye_mat_L.tres",
+"use_external/path": "uid://cal2s6wv6y3j"
 },
 "eye_mat_R": {
 "use_external/enabled": true,
-"use_external/fallback_path": "",
-"use_external/path": "res://models/sophia/model/materials/eye_mat_R.tres"
+"use_external/fallback_path": "res://player/sophia_skin/model/materials/eye_mat_R.tres",
+"use_external/path": "uid://cdp5t51v8o1rs"
 },
 "mouth_mat": {
 "use_external/enabled": true,
-"use_external/fallback_path": "",
-"use_external/path": "res://models/sophia/model/materials/mouth_mat.tres"
+"use_external/fallback_path": "res://player/sophia_skin/model/materials/mouth_mat.tres",
+"use_external/path": "uid://ejs88styylln"
 },
 "sophia_material": {
 "use_external/enabled": true,
-"use_external/fallback_path": "",
-"use_external/path": "res://models/sophia/model/materials/sophia_material.tres"
+"use_external/fallback_path": "res://player/sophia_skin/model/materials/sophia_material.tres",
+"use_external/path": "uid://bv3j2e7k6f5xf"
 }
 },
 "meshes": {
@@ -12413,3 +12416,4 @@ _subresources={
 }
 gltf/naming_version=0
 gltf/embedded_image_handling=1
+gltf/texture_map_mode=0
