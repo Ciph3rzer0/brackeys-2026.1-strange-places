@@ -27,6 +27,7 @@
 [ext_resource type="Script" uid="uid://bjkqf4q4squd5" path="res://mesh_scatter.gd" id="24_scatter"]
 [ext_resource type="PackedScene" uid="uid://b4fj705pifm1s" path="res://assets/book.glb" id="25_e213u"]
 [ext_resource type="PackedScene" uid="uid://dswr5p8h7gqxf" path="res://scenes/custom assets/shack.tscn" id="27_e213u"]
+[ext_resource type="PackedScene" uid="uid://cd3qcttcnr3yd" path="res://open-world/strange_tv.tscn" id="28_b8xkx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2ui33"]
 sky_top_color = Color(0.35221815, 0.45715666, 0.58110255, 1)
@@ -699,7 +700,7 @@ light_energy = 0.3
 shadow_enabled = true
 
 [node name="Player" parent="." unique_id=1826751568 instance=ExtResource("14_b81o8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7147975, 0.053168416, -13.923359)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7147975, 0.86336446, -13.923359)
 
 [node name="Bonfire" parent="." unique_id=1837487766 instance=ExtResource("5_s05ou")]
 transform = Transform3D(0.8469882, 0, 0.010747624, 0, 0.84705645, 0, -0.010747624, 0, 0.8469882, -3.962234, -0.36236104, 4.32555)
@@ -862,28 +863,28 @@ scale_rock_medium2 = 2.0
 scale_rock_small = 2.0
 ground_y = -0.5
 
-[node name="ConicalTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=488050793]
+[node name="ConicalTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1921558458]
 multimesh = SubResource("MultiMesh_e213u")
 
-[node name="RoundTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1953520970]
+[node name="RoundTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=529046242]
 multimesh = SubResource("MultiMesh_b8xkx")
 
-[node name="SpreadingTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=2123403522]
+[node name="SpreadingTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1528447933]
 multimesh = SubResource("MultiMesh_7wmbq")
 
-[node name="Bush" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1289109886]
+[node name="Bush" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1748075864]
 multimesh = SubResource("MultiMesh_myi7u")
 
-[node name="RockLarge" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=179433278]
+[node name="RockLarge" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1560414151]
 multimesh = SubResource("MultiMesh_0gmhp")
 
-[node name="RockMedium1" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1645963108]
+[node name="RockMedium1" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1685626455]
 multimesh = SubResource("MultiMesh_3td7c")
 
-[node name="RockMedium2" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1033120151]
+[node name="RockMedium2" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=887386167]
 multimesh = SubResource("MultiMesh_ynhmv")
 
-[node name="RockSmall" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1362043955]
+[node name="RockSmall" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=807708987]
 multimesh = SubResource("MultiMesh_tb6lf")
 
 [node name="Shack" parent="." unique_id=714175886 instance=ExtResource("27_e213u")]
@@ -894,7 +895,8 @@ transform = Transform3D(3.6443777, -1.593008e-07, -1.5930078e-07, 1.5930078e-07,
 light_color = Color(0.8561832, 0.906077, 0.91872394, 1)
 light_specular = 0.264
 light_bake_mode = 1
-area_range = 8.261
+shadow_enabled = true
+area_range = 10.153
 area_attenuation = 0.01
 area_size = Vector2(6.316538, 4.409683)
 
@@ -907,6 +909,9 @@ light_bake_mode = 1
 area_range = 10.875
 area_attenuation = -0.405
 area_size = Vector2(6.316538, 4.409683)
+
+[node name="StrangeTV" parent="Shack" unique_id=1173675129 instance=ExtResource("28_b8xkx")]
+transform = Transform3D(1.0776811, 0, -0.038659874, 0, 1.0783747, 0, 0.038659874, 0, 1.0776811, 9.160507, 8.961276, -18.341972)
 
 [editable path="cathedral"]
 [editable path="cathedral/Cube_032/cabin#StrangeThing"]
