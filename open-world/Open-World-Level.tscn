@@ -16,7 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://cy4r2hqn2kvhp" path="res://ground.tscn" id="15_1csix"]
 [ext_resource type="PackedScene" uid="uid://cu1hypoa4fiqw" path="res://levels/portal.tscn" id="15_cg6i3"]
 [ext_resource type="Texture2D" uid="uid://byb2mqjor2di8" path="res://assets/cathedral/cathedral_vjxmchvo_1K_Normal.jpg" id="15_scb53"]
-[ext_resource type="PackedScene" uid="uid://bakjadi6reff5" path="res://wall.tscn" id="16_1csix"]
+[ext_resource type="PackedScene" uid="uid://bakjadi6reff5" path="res://scenes/wall.tscn" id="16_1csix"]
 [ext_resource type="PackedScene" uid="uid://ft3r0pn8pdcw" path="res://cabin.tscn" id="18_cbib2"]
 [ext_resource type="Shader" uid="uid://40obawwwvxcu" path="res://levels/portal_canvas_shader_no_depth.gdshader" id="20_b8xkx"]
 [ext_resource type="Shader" uid="uid://cscpy5rh3x7x4" path="res://levels/portal_canvas_shader.gdshader" id="21_7wmbq"]
@@ -828,21 +828,26 @@ transform = Transform3D(-3.5843217e-07, -8.199972, 0, 8.199972, -3.5843217e-07, 
 
 [node name="wall1" parent="WorldBoundaries" unique_id=1391670647 instance=ExtResource("16_1csix")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.540702, 0.0007658005)
+visible = false
 
 [node name="wall2" parent="WorldBoundaries" unique_id=2123180911 instance=ExtResource("16_1csix")]
 transform = Transform3D(1, -1.9106859e-15, 2.842171e-14, -3.5527137e-15, -4.3711395e-08, -4.407237, 0, 0.22689953, -4.3711395e-08, 0.03208065, 16.871798, -5.4928994)
+visible = false
 
 [node name="wall3" parent="WorldBoundaries" unique_id=263752837 instance=ExtResource("16_1csix")]
 transform = Transform3D(1, -1.9106857e-15, 0, -3.5527137e-15, -4.3711392e-08, 3.7616098, 0, -0.22689953, -3.7308e-08, -2.861023e-06, 21.308836, 2.0817957)
+visible = false
 
 [node name="wall4" parent="WorldBoundaries" unique_id=1964435203 instance=ExtResource("16_1csix")]
 transform = Transform3D(1, 0, 0, 0, -1, 3.8757773e-07, 0, -1.9836188e-08, -1.0059302, -5.684342e-14, 31.97806, -0.0071159983)
+visible = false
 
 [node name="ground" parent="WorldBoundaries" unique_id=1535883914 instance=ExtResource("15_1csix")]
 transform = Transform3D(-2.2255725e-07, 3.5974796, 0, -5.0915174, -1.5725082e-07, 0, 0, 0, 1.304663, -5.8011484, 23.997194, -2.08515)
 
 [node name="EnvironmentScatterer" type="Node3D" parent="." unique_id=1452055787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.930249, 0, 0)
+visible = false
 script = ExtResource("24_scatter")
 density_conicaltree = 0.5
 density_roundtree = 0.3
@@ -857,28 +862,28 @@ scale_rock_medium2 = 2.0
 scale_rock_small = 2.0
 ground_y = -0.5
 
-[node name="ConicalTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=952546600]
+[node name="ConicalTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=488050793]
 multimesh = SubResource("MultiMesh_e213u")
 
-[node name="RoundTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=782502465]
+[node name="RoundTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1953520970]
 multimesh = SubResource("MultiMesh_b8xkx")
 
-[node name="SpreadingTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1683008211]
+[node name="SpreadingTree" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=2123403522]
 multimesh = SubResource("MultiMesh_7wmbq")
 
-[node name="Bush" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=2027419021]
+[node name="Bush" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1289109886]
 multimesh = SubResource("MultiMesh_myi7u")
 
-[node name="RockLarge" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1530189541]
+[node name="RockLarge" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=179433278]
 multimesh = SubResource("MultiMesh_0gmhp")
 
-[node name="RockMedium1" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=501034140]
+[node name="RockMedium1" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1645963108]
 multimesh = SubResource("MultiMesh_3td7c")
 
-[node name="RockMedium2" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=854201962]
+[node name="RockMedium2" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1033120151]
 multimesh = SubResource("MultiMesh_ynhmv")
 
-[node name="RockSmall" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=10136129]
+[node name="RockSmall" type="MultiMeshInstance3D" parent="EnvironmentScatterer" unique_id=1362043955]
 multimesh = SubResource("MultiMesh_tb6lf")
 
 [node name="Shack" parent="." unique_id=714175886 instance=ExtResource("27_e213u")]

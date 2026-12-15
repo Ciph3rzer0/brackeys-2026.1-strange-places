@@ -52,7 +52,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Panel" type="PanelContainer" parent="Options/Center"]
-custom_minimum_size = Vector2(420, 0)
+custom_minimum_size = Vector2(480, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
@@ -65,50 +65,114 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "Options"
 
-[node name="VolumeRow" type="HBoxContainer" parent="Options/Center/Panel/Controls"]
+[node name="MasterRow" type="HBoxContainer" parent="Options/Center/Panel/Controls"]
 layout_mode = 2
+theme_override_constants/separation = 12
 
-[node name="VolumeLabel" type="Label" parent="Options/Center/Panel/Controls/VolumeRow"]
+[node name="MasterLabel" type="Label" parent="Options/Center/Panel/Controls/MasterRow"]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-size_flags_horizontal = 3
-text = "Volume"
+text = "Master volume"
 
-[node name="VolumeValue" type="Label" parent="Options/Center/Panel/Controls/VolumeRow"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "100%"
-
-[node name="VolumeSlider" type="HSlider" parent="Options/Center/Panel/Controls"]
+[node name="MasterSlider" type="HSlider" parent="Options/Center/Panel/Controls/MasterRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
-tooltip_text = "Master volume for music and sound effects. Set to 0% to mute."
+size_flags_horizontal = 3
+size_flags_vertical = 4
+tooltip_text = "Overall volume for music and sound effects. Set to 0% to mute."
 max_value = 1.0
 step = 0.05
 value = 1.0
 
-[node name="SensitivityRow" type="HBoxContainer" parent="Options/Center/Panel/Controls"]
-layout_mode = 2
-
-[node name="SensitivityLabel" type="Label" parent="Options/Center/Panel/Controls/SensitivityRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Mouse sensitivity"
-
-[node name="SensitivityValue" type="Label" parent="Options/Center/Panel/Controls/SensitivityRow"]
+[node name="MasterValue" type="Label" parent="Options/Center/Panel/Controls/MasterRow"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
 layout_mode = 2
-text = "0.60x"
+text = "100%"
+horizontal_alignment = 2
 
-[node name="SensitivitySlider" type="HSlider" parent="Options/Center/Panel/Controls"]
+[node name="MusicRow" type="HBoxContainer" parent="Options/Center/Panel/Controls"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MusicLabel" type="Label" parent="Options/Center/Panel/Controls/MusicRow"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Music volume"
+
+[node name="MusicSlider" type="HSlider" parent="Options/Center/Panel/Controls/MusicRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+tooltip_text = "Background music volume."
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MusicValue" type="Label" parent="Options/Center/Panel/Controls/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="SfxRow" type="HBoxContainer" parent="Options/Center/Panel/Controls"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SfxLabel" type="Label" parent="Options/Center/Panel/Controls/SfxRow"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "SFX volume"
+
+[node name="SfxSlider" type="HSlider" parent="Options/Center/Panel/Controls/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+tooltip_text = "Sound effects volume."
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SfxValue" type="Label" parent="Options/Center/Panel/Controls/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="SensitivityRow" type="HBoxContainer" parent="Options/Center/Panel/Controls"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SensitivityLabel" type="Label" parent="Options/Center/Panel/Controls/SensitivityRow"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Mouse sensitivity"
+
+[node name="SensitivitySlider" type="HSlider" parent="Options/Center/Panel/Controls/SensitivityRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
 tooltip_text = "Camera turn speed when moving the mouse."
 min_value = 0.1
 max_value = 2.0
 step = 0.05
 value = 0.6
+
+[node name="SensitivityValue" type="Label" parent="Options/Center/Panel/Controls/SensitivityRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "0.60x"
+horizontal_alignment = 2
 
 [node name="WebHint" type="Label" parent="Options/Center/Panel/Controls"]
 unique_name_in_owner = true
@@ -117,12 +181,31 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "Click Resume to capture the mouse."
 
+[node name="Separator" type="HSeparator" parent="Options/Center/Panel/Controls"]
+layout_mode = 2
+
 [node name="ResumeButton" type="Button" parent="Options/Center/Panel/Controls"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 action_mode = 0
 text = "Resume"
+
+[node name="RestartButton" type="Button" parent="Options/Center/Panel/Controls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+tooltip_text = "Start the level over from the beginning."
+action_mode = 0
+text = "Restart"
+
+[node name="DevModeButton" type="Button" parent="Options/Center/Panel/Controls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+tooltip_text = "Fly through walls and floors. Jump rises, Shift descends."
+toggle_mode = true
+text = "Dev Mode: Off"
 
 [node name="MainMenuButton" type="Button" parent="Options/Center/Panel/Controls"]
 unique_name_in_owner = true

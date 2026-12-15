@@ -322,4 +322,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.119234085, 0.70378745, 0.32
 stream = ExtResource("3_5i7wn")
 volume_db = -8.0
 autoplay = true
+bus = &"SFX"
 attenuation_filter_cutoff_hz = 14000.0

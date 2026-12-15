@@ -19,6 +19,16 @@ func set_look_mode(look: bool) -> void:
 
 signal portal_traversal_started(mirror_world: bool)
 signal portal_traversal_finished(mirror_world: bool)
+signal dev_mode_changed(enabled: bool)
+
+## Collisionless flight for the player. Kept here so it survives a restart.
+var dev_mode: bool = false
+
+func set_dev_mode(enabled: bool) -> void:
+	if dev_mode == enabled:
+		return
+	dev_mode = enabled
+	dev_mode_changed.emit(enabled)
 
 var bus_index: int
 var reverb_effect: AudioEffectReverb
@@ -59,6 +69,8 @@ func set_active_portal(node: Node3D, should_enable: bool):
 
 func set_player(player: Player):
 	_in_mirror_world = false
+	# A restart can free a portal mid-traversal, which would leave this stuck on.
+	_portal_traversal_in_progress = false
 	_player = player
 
 func set_background_music_player(music: Node):

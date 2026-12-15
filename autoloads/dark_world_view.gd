@@ -58,7 +58,8 @@ func set_primary_camera(camera: Camera3D) -> void:
 		mirror_camera.far = primary_camera.far
 
 func _process(_delta: float) -> void:
-	if primary_camera and mirror_camera:
+	# A scene change (restart, main menu) takes the camera out of the tree a frame before freeing it.
+	if primary_camera and primary_camera.is_inside_tree() and mirror_camera:
 		mirror_camera.global_transform = primary_camera.global_transform
 	
 	_update_viewport_size()

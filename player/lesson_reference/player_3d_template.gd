@@ -22,6 +22,11 @@ class_name Player
 ## Horizontal velocity multiplier each frame while gliding, for a floaty feel.
 @export var glide_horizontal_drag := 0.98
 
+@export_group("Dev Mode")
+## Flight speed in meters per second while dev mode is on.
+## Jump rises, Shift descends.
+@export var dev_fly_speed := 20.0
+
 @export_group("Camera")
 @export_range(0.0, 2.0) var main_mouse_sensitivity := 0.2
 @export_range(0.0, 20.0) var main_joy_sensitivity := 10.0
@@ -66,6 +71,7 @@ func _ready() -> void:
 
 	GameWorld.set_player(self)
 	GameWorld.portal_traversal_started.connect(_traverse_worlds)
+	GameWorld.dev_mode_changed.connect(_on_dev_mode_changed)
 	_traverse_worlds(GameWorld._in_mirror_world)
 
 	#Events.kill_plane_touched.connect(func on_kill_plane_touched() -> void:
@@ -86,6 +92,12 @@ func _traverse_worlds(_mirror_world: bool) -> void:
 
 func _setup_shared_viewport() -> void:
 	DarkWorldView.set_primary_camera(_camera)
+
+
+func _on_dev_mode_changed(_enabled: bool) -> void:
+	# Drop any momentum so toggling never launches or drops the player.
+	velocity = Vector3.ZERO
+	_stop_gliding()
 
 
 func _input(event: InputEvent) -> void:
@@ -161,6 +173,10 @@ func _physics_process(delta: float) -> void:
 	var target_angle := Vector3.BACK.signed_angle_to(_last_input_direction, Vector3.UP)
 	_skin.global_rotation.y = lerp_angle(_skin.rotation.y, target_angle, rotation_speed * delta)
 
+	if GameWorld.dev_mode:
+		_fly(move_direction, delta)
+		return
+
 	# We separate out the y velocity to only interpolate the velocity in the
 	# ground plane, and not affect the gravity.
 	var y_velocity := velocity.y
@@ -186,10 +202,7 @@ func _physics_process(delta: float) -> void:
 			_glide_particles.emitting = true
 			_glide_sound.play()
 	else:
-		if _is_gliding:
-			_is_gliding = false
-			_glide_particles.emitting = false
-			_glide_sound.stop()
+		_stop_gliding()
 
 	# Character animations and visual effects.
 	var ground_speed := Vector2(velocity.x, velocity.z).length()
@@ -213,3 +226,25 @@ func _physics_process(delta: float) -> void:
 
 	_was_on_floor_last_frame = is_on_floor()
 	move_and_slide()
+
+
+func _stop_gliding() -> void:
+	if _is_gliding:
+		_is_gliding = false
+		_glide_particles.emitting = false
+		_glide_sound.stop()
+
+
+## Dev mode flight. Moves the body directly instead of calling move_and_slide(),
+## so nothing blocks it. The collision layer is untouched, so portals and other
+## areas still detect the player.
+func _fly(move_direction: Vector3, delta: float) -> void:
+	var rise := float(Input.is_action_pressed("jump")) - float(Input.is_physical_key_pressed(KEY_SHIFT))
+	velocity = (move_direction + Vector3.UP * rise) * dev_fly_speed
+	global_position += velocity * delta
+
+	_dust_particles.emitting = false
+	if move_direction.is_zero_approx():
+		_skin.idle()
+	else:
+		_skin.move()

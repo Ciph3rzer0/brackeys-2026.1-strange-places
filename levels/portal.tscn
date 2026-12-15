@@ -413,14 +413,17 @@ debug_color = Color(0.8956008, 0.26725385, 0.44592017, 0.8392157)
 [node name="PortalOpenSound" type="AudioStreamPlayer3D" parent="." unique_id=538569089]
 stream = ExtResource("9_j3fq7")
 volume_db = -10.0
+bus = &"SFX"
 
 [node name="PortalTraversalSound" type="AudioStreamPlayer3D" parent="." unique_id=486088584]
 stream = ExtResource("10_j3fq7")
 volume_db = -14.0
+bus = &"SFX"
 
 [node name="PortalTraversalSoundMirror" type="AudioStreamPlayer3D" parent="." unique_id=98862597]
 stream = ExtResource("11_r0r1a")
 volume_db = -14.0
+bus = &"SFX"
 
 [connection signal="body_exited" from="RearmZone" to="." method="_on_rearm_zone_body_exited"]
 [connection signal="body_entered" from="TraversalDetectors/PlayerDetectF" to="." method="_on_player_detect_f_body_entered"]
