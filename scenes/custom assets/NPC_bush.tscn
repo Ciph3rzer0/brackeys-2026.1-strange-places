@@ -4,8 +4,18 @@
 [ext_resource type="PackedScene" uid="uid://f54vgqi7juwk" path="res://assets/NPCs/NPC_bush.glb" id="2_xgesp"]
 [ext_resource type="AudioStream" uid="uid://dyxqymh5npni7" path="res://assets/audio/sfx/rhinosounds.mp3" id="3_xxr4h"]
 
-[node name="Node3D" type="Node3D" unique_id=1956852423]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bush1"]
+radius = 0.68
+height = 2.68
+
+[node name="Node3D" type="CharacterBody3D" unique_id=1956852423]
+collision_layer = 0
+collision_mask = 48
 script = ExtResource("1_hmgwx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1203948571]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.68, 0.1)
+shape = SubResource("CapsuleShape3D_bush1")
 
 [node name="NPC_bush" parent="." unique_id=1233690644 instance=ExtResource("2_xgesp")]
 
