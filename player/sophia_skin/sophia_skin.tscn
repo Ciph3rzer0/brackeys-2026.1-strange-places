@@ -116,6 +116,14 @@ nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_xxcga")
 nodes/StateMachine/position = Vector2(-192, 16)
 node_connections = [&"output", 0, &"StateMachine"]
 
+[sub_resource type="Curve" id="Curve_c4p3w"]
+_data = [Vector2(0, 0.35), 0.0, 5.4, 0, 0, Vector2(0.12, 1), 0.0, 0.0, 0, 0, Vector2(0.5, 0.3), -1.2, -1.2, 0, 0, Vector2(1, 0), -0.2, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_c4p3t"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(0.85, 0.93, 1, 0.9, 0.66, 0.6, 0.95, 0.55, 0.5694906, 0.4805748, 0.9032035, 0)
+
 [node name="SophiaSkin" type="Node3D" unique_id=1047926299]
 script = ExtResource("1_obcib")
 
@@ -470,6 +478,40 @@ settings/2/joints/2/bone_name = "cape.003.r"
 settings/2/joints/2/bone = 130
 settings/2/enable_all_child_collisions = true
 settings/2/exclude_collision_count = 0
+
+[node name="CapeTipL" type="BoneAttachment3D" parent="capy/rig_001/Skeleton3D" index="20" unique_id=1384920571]
+bone_name = "cape.003.l"
+bone_idx = 127
+
+[node name="CapeTrailL" type="Trail3D" parent="capy/rig_001/Skeleton3D/CapeTipL" unique_id=902384756]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.34, 0)
+layers = 33
+cast_shadow = 0
+gi_mode = 0
+emitting = false
+lifetime = 0.45
+min_section_length = 0.05
+width = 0.2
+width_curve = SubResource("Curve_c4p3w")
+color_gradient = SubResource("Gradient_c4p3t")
+
+[node name="CapeTipR" type="BoneAttachment3D" parent="capy/rig_001/Skeleton3D" index="21" unique_id=1748203946]
+bone_name = "cape.003.r"
+bone_idx = 130
+
+[node name="CapeTrailR" type="Trail3D" parent="capy/rig_001/Skeleton3D/CapeTipR" unique_id=563920184]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.34, 0)
+layers = 33
+cast_shadow = 0
+gi_mode = 0
+emitting = false
+lifetime = 0.45
+min_section_length = 0.05
+width = 0.2
+width_curve = SubResource("Curve_c4p3w")
+color_gradient = SubResource("Gradient_c4p3t")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=799672870]
 unique_name_in_owner = true

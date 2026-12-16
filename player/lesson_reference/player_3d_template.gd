@@ -200,6 +200,7 @@ func _physics_process(delta: float) -> void:
 		if not _is_gliding:
 			_is_gliding = true
 			_glide_particles.emitting = true
+			_skin.set_glide_trails(true)
 			_glide_sound.play()
 	else:
 		_stop_gliding()
@@ -232,6 +233,7 @@ func _stop_gliding() -> void:
 	if _is_gliding:
 		_is_gliding = false
 		_glide_particles.emitting = false
+		_skin.set_glide_trails(false)
 		_glide_sound.stop()
 
 
