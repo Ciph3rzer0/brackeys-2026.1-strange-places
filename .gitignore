@@ -19,6 +19,10 @@ Exports/
 addons/script-ide/*
 
 *.dll
+# Terrain3D's Windows libraries are needed to open the project on Windows.
+!addons/terrain_3d/bin/*.dll
+# Temporary copies Godot makes so it can reload the library.
+addons/terrain_3d/bin/~*
 web/
 
 /WebBuild
