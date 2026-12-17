@@ -39,6 +39,8 @@ var _seen := {}  # Signatures of objects already drawn once.
 var _pause := 0.0
 var _boot_scene: Node
 var _revealed := 0
+var _dark_view: SubViewport
+var _dark_view_mode := SubViewport.UPDATE_ALWAYS
 var _settle_frames := 0
 var _started_at := 0
 
@@ -94,6 +96,7 @@ func _process(delta: float) -> void:
 	if _queue.is_empty():
 		# A few more frames so particles run their first process step.
 		_settle_frames -= 1
+		_draw_once()
 		if _settle_frames <= 0:
 			_finish()
 		return
@@ -152,6 +155,12 @@ func _setup(packed: PackedScene) -> void:
 		mirror_size = dark_view.size
 	_mirror_viewport = _make_viewport(mirror_size)
 	_mirror_camera = _make_camera(_mirror_viewport, mirror_env, mirror_mask)
+	# The game's own dark-world view redraws every frame, and during the menu the copy
+	# is all there is in its world: pause it until the warm-up is done.
+	if dark_view is SubViewport:
+		_dark_view_mode = dark_view.render_target_update_mode
+		dark_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		_dark_view = dark_view
 	_aim_at(spawn, 6.0)
 	_settle_frames = 10
 	get_tree().node_added.connect(_on_node_added)
@@ -237,9 +246,10 @@ func _reveal_some() -> void:
 		_revealed += 1
 		var key := _signature(node)
 		if not _seen.has(key):
-			# New shaders to compile: show it to both cameras and stop for this frame.
+			# New shaders to compile: draw it once to both cameras and stop for this frame.
 			_seen[key] = true
 			_aim_at_node(node)
+			_draw_once()
 			break
 		if Time.get_ticks_msec() - start > frame_budget_ms:
 			break
@@ -281,10 +291,18 @@ func _aim_at(target: Vector3, distance: float) -> void:
 		camera.look_at(target)
 
 
+## Draw the hidden viewports on the next frame only. Between compiles they stay idle,
+## so the menu keeps its full frame rate.
+func _draw_once() -> void:
+	for viewport in [_viewport, _mirror_viewport]:
+		if is_instance_valid(viewport):
+			viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
 func _make_viewport(size: Vector2i) -> SubViewport:
 	var viewport := SubViewport.new()
 	viewport.size = size
-	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	viewport.audio_listener_enable_3d = false
 	add_child(viewport)
 	return viewport
@@ -309,6 +327,9 @@ func _finish() -> void:
 	for viewport in [_viewport, _mirror_viewport]:
 		if is_instance_valid(viewport):
 			viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	if is_instance_valid(_dark_view):
+		_dark_view.render_target_update_mode = _dark_view_mode
+		_dark_view = null
 	finished.emit()
 
 

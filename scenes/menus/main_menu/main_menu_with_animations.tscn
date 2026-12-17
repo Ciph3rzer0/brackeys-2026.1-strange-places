@@ -396,6 +396,7 @@ parameters/conditions/intro_done = false
 stream = ExtResource("5_ixa71")
 volume_db = -14.15
 mix_target = 2
+playback_type = 2
 
 [node name="BackgroundTextureRect" parent="." index="4" unique_id=1940176448]
 process_mode = 3
