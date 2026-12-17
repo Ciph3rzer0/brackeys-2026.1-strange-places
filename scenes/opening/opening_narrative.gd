@@ -28,6 +28,7 @@ var _elapsed: float = 0.0
 var _all_shown: bool = false
 var _waiting_for_input: bool = false
 var _transitioning: bool = false
+var _warming_up: bool = false
 var _continue_label: RichTextLabel
 
 func _ready() -> void:
@@ -63,6 +64,8 @@ func _ready() -> void:
 	_show_next_line()
 
 func _process(delta: float) -> void:
+	if _warming_up:
+		_set_warmup_text()
 	if _transitioning or _waiting_for_input:
 		return
 
@@ -98,12 +101,42 @@ func _show_next_line() -> void:
 		tween.tween_callback(_show_continue_prompt)
 
 func _show_continue_prompt() -> void:
+	if _waiting_for_input or _warming_up:
+		return
+	if not ShaderWarmup.is_finished:
+		# Shaders are still compiling in the background: let the text cover it, so the
+		# level doesn't freeze when it appears.
+		_warming_up = true
+		var prompt := _continue_label.text
+		_set_warmup_text()
+		create_tween().tween_property(_continue_label, "modulate:a", 1.0, fade_in_duration)
+		await ShaderWarmup.finished
+		_warming_up = false
+		_continue_label.text = prompt
 	_waiting_for_input = true
 	var tween := create_tween()
 	tween.tween_property(_continue_label, "modulate:a", 1.0, fade_in_duration)
 
+
+func _set_warmup_text() -> void:
+	_continue_label.text = "\n[i]the dream is still forming... %d%%[/i]" % roundi(ShaderWarmup.progress * 100.0)
+
 func _start_transition() -> void:
 	_transitioning = true
+	# On the black screen: the first frame of the game can still take a few seconds
+	# in a browser while the last shaders compile.
+	var note := RichTextLabel.new()
+	note.bbcode_enabled = true
+	note.fit_content = true
+	note.scroll_active = false
+	note.text = "[i]the dream takes shape...[/i]"
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	note.set_anchors_preset(Control.PRESET_FULL_RECT)
+	note.add_theme_font_size_override("italics_font_size", 20)
+	note.add_theme_color_override("default_color", Color(0.6, 0.6, 0.6, 1.0))
+	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fade_overlay.add_child(note)
 	var tween := create_tween()
 	tween.tween_property(fade_overlay, "modulate:a", 1.0, fade_out_duration)
 	tween.tween_callback(_load_game_scene)

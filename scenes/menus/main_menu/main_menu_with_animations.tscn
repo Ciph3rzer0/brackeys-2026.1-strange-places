@@ -11,6 +11,7 @@
 [ext_resource type="Shader" uid="uid://40obawwwvxcu" path="res://levels/portal_canvas_shader_no_depth.gdshader" id="8_x5bcm"]
 [ext_resource type="Shader" uid="uid://cscpy5rh3x7x4" path="res://levels/portal_canvas_shader.gdshader" id="9_672y5"]
 [ext_resource type="Shader" uid="uid://scd375l1dffi" path="res://levels/vortex_shader.gdshader" id="10_8dhfv"]
+[ext_resource type="Script" path="res://scenes/menus/main_menu/cursor_motes.gd" id="12_motes"]
 
 [sub_resource type="Animation" id="1"]
 resource_name = "Intro"
@@ -423,6 +424,7 @@ texture = SubResource("ViewportTexture_xkrf4")
 expand_mode = 1
 
 [node name="SubViewport" type="SubViewport" parent="CenterContainer/Portal Texture" index="0" unique_id=2145876849]
+own_world_3d = true
 transparent_bg = true
 size = Vector2i(1080, 1080)
 
@@ -506,6 +508,16 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 metadata/_edit_lock_ = true
+
+[node name="CursorMotes" type="Control" parent="." index="10" unique_id=1874203561]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("12_motes")
 
 [connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/ContinueGameButton" to="." method="_on_continue_game_button_pressed"]
 [connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/LevelSelectButton" to="." method="_on_level_select_button_pressed"]
