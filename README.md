@@ -87,6 +87,7 @@ Up arrow gets you unstuck if bad geometry traps you.
 
 - [x] ask how to connect the shack TV to its corresponding portal
 - [ ] why can I hear the upsidedown music (at all, but also so loudly) from the tv corner of the shack before the first portal is opened?
+- [ ] tuning the portal collision (currently feels like you have to enter and then exit to trigger a portal entry)
 - [ ] what are the deliverables, and what is the timeline like on them (puzzle in a sandbox?)
   - 12/18 - got a system for moving the strange object to the location the portal spawns
 
@@ -101,6 +102,8 @@ Up arrow gets you unstuck if bad geometry traps you.
 - [x] dev mode should have speed controls with the mouse cursor or shift = sprint, and ctrl should be the down movement key
 - [ ] since I'm using a lightmap probe anyway, can I get some more interesting light effects to bake than the flat area light I was using for simplicity?
 - [ ] transpose overworld theme to same key as dark world
+- [ ] some kind of visual or audio cue that a 'strange object' is nearby?
+- [ ] easy to forget the look button...add an inconspicuous, permanent UI element
 
 ```mermaid
 flowchart TD
