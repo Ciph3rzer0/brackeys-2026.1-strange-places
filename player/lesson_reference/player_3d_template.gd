@@ -28,6 +28,13 @@ class_name Player
 @export var no_clip_speed := 20.0
 @export var no_clip_boost := 2.0
 
+@export_group("Look Zoom")
+## Magnification at each scroll-wheel step in look mode; the first is no zoom.
+## 8x matches typical binoculars (about 7 degrees of view from the 50 degree default).
+@export var look_zoom_steps: Array[float] = [1.0, 2.0, 4.0, 8.0]
+## How quickly the view eases to a new zoom step.
+@export var look_zoom_speed := 12.0
+
 @export_group("Camera")
 @export_range(0.0, 2.0) var main_mouse_sensitivity := 0.2
 @export_range(0.0, 20.0) var main_joy_sensitivity := 10.0
@@ -45,6 +52,7 @@ var _gravity := -30.0
 var _was_on_floor_last_frame := true
 var _camera_input_direction := Vector2.ZERO
 var _look_mode := false
+var _zoom_step := 0
 var _is_gliding := false
 @onready var _original_spring_arm_length = %SpringArm.spring_length
 
@@ -56,6 +64,7 @@ var _is_gliding := false
 
 @onready var _camera_pivot: Node3D = %CameraPivot
 @onready var _camera: Camera3D = %MainCamera3D
+@onready var _base_fov := _camera.fov
 @onready var _skin: SophiaSkin = %SophiaSkin
 @onready var _landing_sound: AudioStreamPlayer3D = %LandingSound
 @onready var _jump_sound: AudioStreamPlayer3D = %JumpSound
@@ -121,8 +130,18 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	var mouse_sensitivity : float = PlayerConfig.get_config(AppSettings.INPUT_SECTION, "MouseSensitivity", 0.6)
 	if player_is_using_mouse:
-		_camera_input_direction.x = - event.relative.x * main_mouse_sensitivity * mouse_sensitivity
-		_camera_input_direction.y = event.relative.y * main_mouse_sensitivity * mouse_sensitivity
+		var scale := mouse_sensitivity * main_mouse_sensitivity * _zoom_turn_scale()
+		_camera_input_direction.x = - event.relative.x * scale
+		_camera_input_direction.y = event.relative.y * scale
+
+	# Scroll to zoom while in look mode.
+	if _look_mode and event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_set_zoom_step(_zoom_step + 1)
+			get_viewport().set_input_as_handled()
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_set_zoom_step(_zoom_step - 1)
+			get_viewport().set_input_as_handled()
 
 func _set_look_mode(enabled: bool) -> void:
 	_look_mode = enabled
@@ -132,9 +151,34 @@ func _set_look_mode(enabled: bool) -> void:
 		%SpringArm.spring_length = 0.0
 	else:
 		%SpringArm.spring_length = _original_spring_arm_length
+		_set_zoom_step(0)
 
-# func _process(delta: float) -> void:
-# 	var controller_camera_input = Input.get_vector("camera_left", "camera_right", "camera_up", "camera_down", 0.2)
+
+func _set_zoom_step(step: int) -> void:
+	step = clampi(step, 0, look_zoom_steps.size() - 1)
+	if step == _zoom_step:
+		return
+	_zoom_step = step
+	GameWorld.set_look_zoom(step, look_zoom_steps.size() - 1)
+
+
+## Vertical field of view, in degrees, for a magnification of the default view.
+func _fov_for(magnification: float) -> float:
+	return rad_to_deg(2.0 * atan(tan(deg_to_rad(_base_fov) * 0.5) / magnification))
+
+
+## Turning slows with the zoom, so the view moves across the screen at the same rate.
+func _zoom_turn_scale() -> float:
+	return tan(deg_to_rad(_camera.fov) * 0.5) / tan(deg_to_rad(_base_fov) * 0.5)
+
+
+func _process(delta: float) -> void:
+	# Ease the view to the current zoom step.
+	var target := _fov_for(look_zoom_steps[_zoom_step]) if _look_mode else _base_fov
+	if not is_equal_approx(_camera.fov, target):
+		_camera.fov = lerpf(_camera.fov, target, 1.0 - exp(-look_zoom_speed * delta))
+		if absf(_camera.fov - target) < 0.01:
+			_camera.fov = target
 
 
 func _physics_process(delta: float) -> void:
@@ -151,7 +195,7 @@ func _physics_process(delta: float) -> void:
 		_camera_input_direction = Vector2.ZERO
 	
 	var joy_sensitivity : float = PlayerConfig.get_config(AppSettings.INPUT_SECTION, "JoypadSensitivity", 1.0)
-	var controller_camera_input = Input.get_vector("camera_right", "camera_left", "camera_up", "camera_down", 0.2)
+	var controller_camera_input = Input.get_vector("camera_right", "camera_left", "camera_up", "camera_down", 0.2) * _zoom_turn_scale()
 	_camera_pivot.rotation.x += controller_camera_input.y * delta * joy_sensitivity * main_joy_sensitivity
 	_camera_pivot.rotation.x = clamp(_camera_pivot.rotation.x, tilt_lower_limit, tilt_upper_limit)
 	_camera_pivot.rotation.y += controller_camera_input.x * delta * joy_sensitivity * main_joy_sensitivity

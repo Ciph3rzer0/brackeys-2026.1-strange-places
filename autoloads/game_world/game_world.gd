@@ -17,6 +17,12 @@ func set_look_mode(look: bool) -> void:
 	print("Emitting camera_mode_changed signal with look_mode: ", look)
 	emit_signal("camera_mode_changed", look)
 
+## Look-mode zoom: step 0 is no zoom, max_step the strongest.
+signal look_zoom_changed(step: int, max_step: int)
+
+func set_look_zoom(step: int, max_step: int) -> void:
+	look_zoom_changed.emit(step, max_step)
+
 signal portal_traversal_started(mirror_world: bool)
 signal portal_traversal_finished(mirror_world: bool)
 signal no_clip_changed(enabled: bool)

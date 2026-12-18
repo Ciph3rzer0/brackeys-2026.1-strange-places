@@ -53,12 +53,13 @@ Up arrow gets you unstuck if bad geometry traps you.
   - sfx: revisit bush monster sounds (stick cute in the overworld?)
 - game loop
   - puzzle design that expands usage of portals, platforming, and gliding
-  - level design that attracts and rewards exploration and vigiliance
+  - level design that encourages exploration and rewards vigiliance
   - revisit story, premise, and win condition
 - reorganize project files
 
 ## Anthony done
 
+- 12/18 - fixed shack darkworld visibility/collision; added tunnel; fixed some UVs in the blender cabin; updated mixer signal chain to add reverb only in dark world
 - 12/17 - new candidate draft for overworld music
 - terrain
   - 12/15 - added terrain3d back to project
@@ -84,10 +85,11 @@ Up arrow gets you unstuck if bad geometry traps you.
 
 ### notes for Josh
 
-- ask how to connect the shack TV to its corresponding portal
-- what's a timeline like on a deliverable (a puzzle in a sandbox?)
-- why can I hear the upsidedown music (at all, but also so loudly) from the tv corner of the shack before the first portal is opened?
-- think with me where audio might be messed up from switching to sample playback instead of streaming (to let the thread compile shaders during the main menu without crackling while the audio plays from the browser's audio engine)
+- [x] ask how to connect the shack TV to its corresponding portal
+- [ ] why can I hear the upsidedown music (at all, but also so loudly) from the tv corner of the shack before the first portal is opened?
+- [ ] what are the deliverables, and what is the timeline like on them (puzzle in a sandbox?)
+  - 12/18 - got a system for moving the strange object to the location the portal spawns
+
 
 ### misc notes to self
 
