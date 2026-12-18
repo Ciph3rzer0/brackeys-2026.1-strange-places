@@ -199,13 +199,13 @@ tooltip_text = "Start the level over from the beginning."
 action_mode = 0
 text = "Restart"
 
-[node name="DevModeButton" type="Button" parent="Options/Center/Panel/Controls"]
+[node name="NoClipButton" type="Button" parent="Options/Center/Panel/Controls"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-tooltip_text = "Fly through walls and floors. Jump rises, Shift descends."
+tooltip_text = "Fly through walls and floors. Jump rises, Ctrl descends, Shift doubles the speed."
 toggle_mode = true
-text = "Dev Mode: Off"
+text = "No-Clip Mode: Off"
 
 [node name="MainMenuButton" type="Button" parent="Options/Center/Panel/Controls"]
 unique_name_in_owner = true

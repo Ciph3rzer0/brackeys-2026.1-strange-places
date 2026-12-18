@@ -19,16 +19,16 @@ func set_look_mode(look: bool) -> void:
 
 signal portal_traversal_started(mirror_world: bool)
 signal portal_traversal_finished(mirror_world: bool)
-signal dev_mode_changed(enabled: bool)
+signal no_clip_changed(enabled: bool)
 
 ## Collisionless flight for the player. Kept here so it survives a restart.
-var dev_mode: bool = false
+var no_clip: bool = false
 
-func set_dev_mode(enabled: bool) -> void:
-	if dev_mode == enabled:
+func set_no_clip(enabled: bool) -> void:
+	if no_clip == enabled:
 		return
-	dev_mode = enabled
-	dev_mode_changed.emit(enabled)
+	no_clip = enabled
+	no_clip_changed.emit(enabled)
 
 var bus_index: int
 var reverb_effect: AudioEffectReverb

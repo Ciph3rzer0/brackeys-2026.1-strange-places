@@ -3,7 +3,7 @@ extends CanvasLayer
 @onready var options: Control = %Options
 @onready var sensitivity_slider: HSlider = %SensitivitySlider
 @onready var sensitivity_value: Label = %SensitivityValue
-@onready var dev_mode_button: Button = %DevModeButton
+@onready var no_clip_button: Button = %NoClipButton
 @onready var resume_button: Button = %ResumeButton
 @onready var capture_hint: Label = %CaptureHint
 
@@ -24,7 +24,7 @@ func _ready() -> void:
 		var slider: HSlider = _volume_controls[bus_name][0]
 		slider.value_changed.connect(_on_volume_changed.bind(bus_name))
 	sensitivity_slider.value_changed.connect(_on_sensitivity_changed)
-	dev_mode_button.toggled.connect(_on_dev_mode_toggled)
+	no_clip_button.toggled.connect(_on_no_clip_toggled)
 	resume_button.pressed.connect(resume)
 	%RestartButton.pressed.connect(_on_restart_pressed)
 	%MainMenuButton.pressed.connect(_on_main_menu_pressed)
@@ -66,7 +66,7 @@ func pause() -> void:
 	sensitivity_slider.set_value_no_signal(
 		PlayerConfig.get_config(AppSettings.INPUT_SECTION, "MouseSensitivity", 0.6)
 	)
-	dev_mode_button.set_pressed_no_signal(GameWorld.dev_mode)
+	no_clip_button.set_pressed_no_signal(GameWorld.no_clip)
 	_update_values()
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -91,7 +91,7 @@ func _update_values() -> void:
 		var label: Label = _volume_controls[bus_name][1]
 		label.text = "%d%%" % roundi(slider.value * 100.0)
 	sensitivity_value.text = "%.2fx" % sensitivity_slider.value
-	dev_mode_button.text = "Dev Mode: %s" % ("On" if dev_mode_button.button_pressed else "Off")
+	no_clip_button.text = "No-Clip Mode: %s" % ("On" if no_clip_button.button_pressed else "Off")
 
 
 func _on_volume_changed(value: float, bus_name: StringName) -> void:
@@ -107,8 +107,8 @@ func _on_sensitivity_changed(value: float) -> void:
 	_update_values()
 
 
-func _on_dev_mode_toggled(enabled: bool) -> void:
-	GameWorld.set_dev_mode(enabled)
+func _on_no_clip_toggled(enabled: bool) -> void:
+	GameWorld.set_no_clip(enabled)
 	_update_values()
 
 

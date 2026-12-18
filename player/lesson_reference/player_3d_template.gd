@@ -22,10 +22,11 @@ class_name Player
 ## Horizontal velocity multiplier each frame while gliding, for a floaty feel.
 @export var glide_horizontal_drag := 0.98
 
-@export_group("Dev Mode")
-## Flight speed in meters per second while dev mode is on.
-## Jump rises, Shift descends.
-@export var dev_fly_speed := 20.0
+@export_group("No-Clip Mode")
+## Flight speed in meters per second while no-clip mode is on.
+## Jump rises, Ctrl descends, Shift multiplies the speed by no_clip_boost.
+@export var no_clip_speed := 20.0
+@export var no_clip_boost := 2.0
 
 @export_group("Camera")
 @export_range(0.0, 2.0) var main_mouse_sensitivity := 0.2
@@ -71,7 +72,7 @@ func _ready() -> void:
 
 	GameWorld.set_player(self)
 	GameWorld.portal_traversal_started.connect(_traverse_worlds)
-	GameWorld.dev_mode_changed.connect(_on_dev_mode_changed)
+	GameWorld.no_clip_changed.connect(_on_no_clip_changed)
 	_traverse_worlds(GameWorld._in_mirror_world)
 
 	#Events.kill_plane_touched.connect(func on_kill_plane_touched() -> void:
@@ -94,7 +95,7 @@ func _setup_shared_viewport() -> void:
 	DarkWorldView.set_primary_camera(_camera)
 
 
-func _on_dev_mode_changed(_enabled: bool) -> void:
+func _on_no_clip_changed(_enabled: bool) -> void:
 	# Drop any momentum so toggling never launches or drops the player.
 	velocity = Vector3.ZERO
 	_stop_gliding()
@@ -173,7 +174,7 @@ func _physics_process(delta: float) -> void:
 	var target_angle := Vector3.BACK.signed_angle_to(_last_input_direction, Vector3.UP)
 	_skin.global_rotation.y = lerp_angle(_skin.rotation.y, target_angle, rotation_speed * delta)
 
-	if GameWorld.dev_mode:
+	if GameWorld.no_clip:
 		_fly(move_direction, delta)
 		return
 
@@ -237,12 +238,13 @@ func _stop_gliding() -> void:
 		_glide_sound.stop()
 
 
-## Dev mode flight. Moves the body directly instead of calling move_and_slide(),
+## No-clip flight. Moves the body directly instead of calling move_and_slide(),
 ## so nothing blocks it. The collision layer is untouched, so portals and other
 ## areas still detect the player.
 func _fly(move_direction: Vector3, delta: float) -> void:
-	var rise := float(Input.is_action_pressed("jump")) - float(Input.is_physical_key_pressed(KEY_SHIFT))
-	velocity = (move_direction + Vector3.UP * rise) * dev_fly_speed
+	var rise := float(Input.is_action_pressed("jump")) - float(Input.is_physical_key_pressed(KEY_CTRL))
+	var speed := no_clip_speed * (no_clip_boost if Input.is_physical_key_pressed(KEY_SHIFT) else 1.0)
+	velocity = (move_direction + Vector3.UP * rise) * speed
 	global_position += velocity * delta
 
 	_dust_particles.emitting = false
