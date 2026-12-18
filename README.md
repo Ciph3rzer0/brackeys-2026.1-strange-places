@@ -103,7 +103,9 @@ Up arrow gets you unstuck if bad geometry traps you.
 - [ ] since I'm using a lightmap probe anyway, can I get some more interesting light effects to bake than the flat area light I was using for simplicity?
 - [ ] transpose overworld theme to same key as dark world
 - [ ] some kind of visual or audio cue that a 'strange object' is nearby?
-- [ ] easy to forget the look button...add an inconspicuous, permanent UI element
+- [ ] easy to forget the look button...add an inconspicuous, permanent UI element (same for zooming into binoc mode)
+- [ ] record/add 'jiggle doorknob' sound effect
+- [ ] add a warning to the splash screen to expect some momentary stuttering on first load
 
 ```mermaid
 flowchart TD
