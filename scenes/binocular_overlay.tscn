@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/binocular_overlay.gd" id="1_bino"]
+[ext_resource type="Shader" path="res://shaders/binocular.gdshader" id="2_bino"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bino"]
+shader = ExtResource("2_bino")
+shader_parameter/screen_size = Vector2(1280, 720)
+shader_parameter/lens_radius = 0.44
+shader_parameter/lens_offset = 0.3
+shader_parameter/edge_softness = 0.035
+shader_parameter/lens_vignette = 0.6
+shader_parameter/vignette_start = 0.5
+shader_parameter/fringe_color = Color(0.3, 0.42, 0.62, 1)
+shader_parameter/fringe_strength = 0.22
+shader_parameter/outside_color = Color(0, 0, 0, 1)
+
+[node name="BinocularOverlay" type="Node2D"]
+script = ExtResource("1_bino")
+
+[node name="Lenses" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_bino")
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
