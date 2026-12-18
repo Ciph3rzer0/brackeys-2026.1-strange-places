@@ -58,8 +58,8 @@ var _is_gliding := false
 @onready var _skin: SophiaSkin = %SophiaSkin
 @onready var _landing_sound: AudioStreamPlayer3D = %LandingSound
 @onready var _jump_sound: AudioStreamPlayer3D = %JumpSound
-@onready var _dust_particles: GPUParticles3D = %DustParticles
-@onready var _glide_particles: GPUParticles3D = %GlideParticles
+@onready var _dust_particles: CPUParticles3D = %DustParticles
+@onready var _glide_particles: CPUParticles3D = %GlideParticles
 @onready var _glide_sound: AudioStreamPlayer3D = %GlideSound
 
 

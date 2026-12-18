@@ -31,29 +31,8 @@
 [ext_resource type="PackedScene" uid="uid://b4fj705pifm1s" path="res://assets/book.glb" id="25_e213u"]
 [ext_resource type="PackedScene" uid="uid://dswr5p8h7gqxf" path="res://scenes/custom assets/shack.tscn" id="27_e213u"]
 [ext_resource type="PackedScene" uid="uid://cd3qcttcnr3yd" path="res://open-world/strange_tv.tscn" id="28_b8xkx"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2ui33"]
-sky_top_color = Color(0.35221815, 0.45715666, 0.58110255, 1)
-sky_horizon_color = Color(0.20444065, 0.21058941, 0.21465209, 1)
-sky_curve = 0.13058291
-sky_energy_multiplier = 3.7
-ground_bottom_color = Color(0.11833314, 0.41265365, 0.47700155, 1)
-
-[sub_resource type="Sky" id="Sky_2gwnt"]
-sky_material = SubResource("ProceduralSkyMaterial_2ui33")
-
-[sub_resource type="Environment" id="Environment_lny1m"]
-background_mode = 2
-background_energy_multiplier = 0.05
-sky = SubResource("Sky_2gwnt")
-tonemap_mode = 2
-glow_intensity = 1.03
-glow_bloom = 0.54
-fog_mode = 1
-fog_light_color = Color(0.4957649, 0.5599525, 0.6116898, 1)
-fog_density = 1.0
-fog_height_density = 0.02
-fog_depth_curve = 0.5358867
+[ext_resource type="LightmapGIData" uid="uid://dups0jmwehrg" path="res://open-world/Open-World-Level.lmbake" id="33_ynhmv"]
+[ext_resource type="Environment" uid="uid://cnavn10ijgbut" path="res://main_world_environment.tres" id="40_mainenv"]
 
 [sub_resource type="Curve" id="Curve_scb53"]
 _data = [Vector2(0.001941748, 0.014925361), 0.0, 3.6280606, 0, 0, Vector2(0.21941748, 0.6029851), 1.5812371, 1.5812371, 0, 0, Vector2(0.99819493, 1), 0.0, 0.0, 0, 0]
@@ -116,7 +95,6 @@ texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_07qg7"]
 resource_name = "PBR_wood_2"
-cull_mode = 2
 albedo_texture = ExtResource("13_g3cd4")
 metallic_texture = ExtResource("14_4fnnd")
 metallic_texture_channel = 2
@@ -213,7 +191,7 @@ shader_parameter/brightness = 2.202000080845
 script = ExtResource("1_to11x")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1222359090]
-environment = SubResource("Environment_lny1m")
+environment = ExtResource("40_mainenv")
 
 [node name="BackgroundMusic" type="Node" parent="." unique_id=977668485]
 script = ExtResource("1_scb53")
@@ -266,9 +244,9 @@ expand_mode = 1
 data_directory = "res://terrainData"
 material = SubResource("Terrain3DMaterial_b8xkx")
 assets = SubResource("Terrain3DAssets_aqku3")
-displacement_sharpness = 0.5
 collision_layer = 17
 render_layers = 2147483681
+displacement_sharpness = 0.5
 top_level = true
 metadata/_edit_lock_ = true
 
@@ -312,20 +290,20 @@ transform = Transform3D(0.4933957, 0, 0.8698055, 0, 1.0000006, 0, -0.8698055, 0,
 [node name="cathedral" parent="." unique_id=1922042881 instance=ExtResource("22_g3cd4")]
 transform = Transform3D(0.2653966, 0, 0, 0, 0.2653966, 0, 0, 0, 0.2653966, -60.02768, 0.48428923, 159.28998)
 
-[node name="outside poles" parent="cathedral" index="1" unique_id=1660174856]
+[node name="outside poles" parent="cathedral" index="1" unique_id=982891533]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 127.528595, 25.73504, 284.08807)
 
-[node name="cabin#StrangeThing" parent="cathedral/Cube_032" parent_id_path=PackedInt32Array(1922042881, 1136269112) index="1" unique_id=1519823853 instance=ExtResource("14_b8xkx")]
+[node name="cabin#StrangeThing" parent="cathedral/Cube_032" parent_id_path=PackedInt32Array(1922042881, 24738183) index="1" unique_id=1519823853 instance=ExtResource("14_b8xkx")]
 transform = Transform3D(-1.3288265e-07, 0, 3.04, 0, 3.04, 0, -3.04, 0, -1.3288265e-07, 1.019165, 10.365116, 0.40405273)
 visible = false
 
-[node name="walkway" parent="cathedral" index="5" unique_id=2030090937]
+[node name="walkway" parent="cathedral" index="5" unique_id=402771244]
 layers = 33
 
-[node name="walkwaycol" parent="cathedral/walkway" index="0" unique_id=829390890]
+[node name="walkwaycol" parent="cathedral/walkway" index="0" unique_id=1369186045]
 collision_layer = 17
 
-[node name="cathedral_main" parent="cathedral" index="7" unique_id=79034114]
+[node name="cathedral_main" parent="cathedral" index="7" unique_id=481077902]
 transform = Transform3D(0.99969584, 0, 0, 0, 0.99969584, 0, 0, 0, 0.99969584, 0, 18.426588, 223.93243)
 
 [node name="tmp_move" type="Node3D" parent="cathedral" unique_id=1589394926]
@@ -419,6 +397,7 @@ transform = Transform3D(-1.1994199e-08, 0, -0.2743953, 0, 0.2743953, 0, 0.274395
 
 [node name="AreaLight3D" type="AreaLight3D" parent="Shack" unique_id=1718515574]
 transform = Transform3D(3.6443777, -1.593008e-07, -1.5930078e-07, 1.5930078e-07, -1.5930078e-07, 3.6443777, -1.593008e-07, -3.6443777, -1.5930078e-07, -6.47052, 30.415047, -6.998474)
+visible = false
 light_color = Color(0.8561832, 0.906077, 0.91872394, 1)
 light_specular = 0.264
 light_bake_mode = 1
@@ -429,6 +408,7 @@ area_size = Vector2(6.316538, 4.409683)
 
 [node name="AreaLight3D2" type="AreaLight3D" parent="Shack" unique_id=1120040849]
 transform = Transform3D(-3.6443777, -1.5930084e-07, 4.7790235e-07, -4.7790235e-07, 1.5930077e-07, -3.6443777, 1.5930082e-07, -3.6443777, -1.5930078e-07, -6.47052, 17.60198, -6.998474)
+visible = false
 light_color = Color(0.8561832, 0.906077, 0.91872394, 1)
 light_energy = 0.14
 light_specular = 0.0
@@ -439,6 +419,14 @@ area_size = Vector2(6.316538, 4.409683)
 
 [node name="StrangeTV" parent="Shack" unique_id=1173675129 instance=ExtResource("28_b8xkx")]
 transform = Transform3D(1.0776811, 0, -0.038659874, 0, 1.0783747, 0, 0.038659874, 0, 1.0776811, 9.160507, 8.961276, -18.341972)
+
+[node name="LightmapGI" type="LightmapGI" parent="." unique_id=93169162]
+quality = 0
+bounces = 2
+texel_scale = 0.5
+max_texture_size = 4096
+generate_probes_subdiv = 1
+light_data = ExtResource("33_ynhmv")
 
 [editable path="cathedral"]
 [editable path="cathedral/Cube_032/cabin#StrangeThing"]

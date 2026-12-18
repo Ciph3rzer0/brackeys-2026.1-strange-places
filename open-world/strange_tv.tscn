@@ -7,7 +7,6 @@
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u0r7l"]
 resource_name = "PBR_paint"
-cull_mode = 2
 albedo_texture = ExtResource("1_6s64g")
 metallic_texture = ExtResource("2_20btu")
 metallic_texture_channel = 2
@@ -18,7 +17,6 @@ normal_texture = ExtResource("3_rd0wy")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kslpn"]
 resource_name = "tvscreen"
-cull_mode = 2
 albedo_color = Color(0, 0, 0, 1)
 metallic = 1.0
 emission_enabled = true
@@ -85,13 +83,11 @@ shadow_mesh = SubResource("ArrayMesh_tq261")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gbqo6"]
 resource_name = "Material"
-cull_mode = 2
 albedo_color = Color(0.3072814, 0.55496275, 0.34775606, 1)
 roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eybkk"]
 resource_name = "steel"
-cull_mode = 2
 albedo_color = Color(0.6180913, 0.6180913, 0.6180913, 1)
 metallic = 1.0
 roughness = 0.0

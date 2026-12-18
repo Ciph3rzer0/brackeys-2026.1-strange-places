@@ -62,7 +62,6 @@ material = SubResource("StandardMaterial3D_uccme")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_moski"]
 resource_name = "pbr_wood_3"
-cull_mode = 2
 albedo_texture = ExtResource("6_rsij4")
 metallic_texture = ExtResource("7_ap386")
 metallic_texture_channel = 2
@@ -73,7 +72,6 @@ normal_texture = ExtResource("8_ax1jf")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_det3x"]
 resource_name = "PBR_paint"
-cull_mode = 2
 albedo_texture = ExtResource("9_tf4qc")
 metallic_texture = ExtResource("10_3gvpd")
 metallic_texture_channel = 2

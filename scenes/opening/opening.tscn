@@ -3,6 +3,22 @@
 [ext_resource type="PackedScene" uid="uid://sikc02ddepyt" path="res://addons/maaacks_game_template/base/nodes/opening/opening.tscn" id="1_ke3tw"]
 [ext_resource type="Texture2D" uid="uid://daput5j66exgu" path="res://assets/godot_engine_logo/logo_vertical_color_dark.png" id="2_yhkvs"]
 
+[ext_resource type="Script" path="res://scenes/opening/loading_status.gd" id="3_status"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_barbg"]
+bg_color = Color(1, 1, 1, 0.12)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_barfill"]
+bg_color = Color(0.784, 0.635, 0.902, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
 [sub_resource type="Gradient" id="Gradient_ub2bi"]
 offsets = PackedFloat32Array(0.3505618, 1)
 colors = PackedColorArray(0.1443936, 0.16452673, 0.34605908, 1, 0.13333334, 0.12941177, 0.3254902, 1)
@@ -33,21 +49,32 @@ theme_override_constants/margin_top = 64
 theme_override_constants/margin_right = 64
 theme_override_constants/margin_bottom = 64
 
-[node name="LoadingLabel" type="Label" parent="." index="3" unique_id=1739024416]
-modulate = Color(1, 1, 1, 0.55)
+[node name="LoadingStatus" type="VBoxContainer" parent="." index="3" unique_id=1739024416]
+modulate = Color(1, 1, 1, 0.7)
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -200.0
-offset_top = -90.0
-offset_right = 200.0
+offset_left = -220.0
+offset_top = -110.0
+offset_right = 220.0
 offset_bottom = -50.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/separation = 10
+script = ExtResource("3_status")
+
+[node name="Text" type="Label" parent="LoadingStatus" unique_id=1739024417]
+layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "preparing the dream..."
 horizontal_alignment = 1
-vertical_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="LoadingStatus" unique_id=1739024418]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_barbg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_barfill")
+show_percentage = false

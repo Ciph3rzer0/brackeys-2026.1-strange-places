@@ -12,6 +12,8 @@ extends Node
 ## arrives, so its materials, and their compiled shaders, are the ones the game reuses.
 
 signal finished
+## An object with materials not drawn before was just revealed (for profiling).
+signal object_revealed(node: Node3D)
 
 const LEVEL_PATH := "res://open-world/Open-World-Level.tscn"
 
@@ -24,6 +26,9 @@ const LEVEL_PATH := "res://open-world/Open-World-Level.tscn"
 
 ## 0 to 1, for anything that wants to show it.
 var progress := 0.0
+## 0 to 1 for the splash screen's bar: loading the level (to 0.75), then compiling
+## its biggest shader, the terrain's (1.0). The rest happens during the menu.
+var boot_progress := 0.0
 var is_finished := false
 
 var _loading := false
@@ -74,8 +79,10 @@ func _start_if_booting() -> void:
 
 func _process(delta: float) -> void:
 	if _loading:
-		var status := ResourceLoader.load_threaded_get_status(LEVEL_PATH)
+		var load_progress := []
+		var status := ResourceLoader.load_threaded_get_status(LEVEL_PATH, load_progress)
 		if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			boot_progress = 0.7 * float(load_progress[0]) if load_progress else 0.0
 			return
 		_loading = false
 		if status != ResourceLoader.THREAD_LOAD_LOADED:
@@ -89,6 +96,8 @@ func _process(delta: float) -> void:
 	if _pause > 0.0:
 		_pause -= minf(delta, compile_frame_threshold)
 		return
+	if _revealed > 0:
+		boot_progress = 1.0
 	if _revealed > 0 and _is_booting():
 		# Only the terrain during the splash (a still image, so a long frame there just
 		# looks like the logo staying up); the rest waits for the menu, so it appears sooner.
@@ -106,8 +115,7 @@ func _process(delta: float) -> void:
 func _setup(packed: PackedScene) -> void:
 	_packed = packed
 	_level = packed.instantiate()
-	if _compiles_slowly():
-		_simplify_particles(_level)
+	boot_progress = 0.75
 	# The game camera's settings decide which shader versions get compiled.
 	var game_camera := _level.find_child("MainCamera3D", true, false) as Camera3D
 	var main_env: Environment = game_camera.environment if game_camera else null
@@ -170,16 +178,6 @@ func _setup(packed: PackedScene) -> void:
 ## desktop runs with the opengl3_angle driver), which compiles them very slowly.
 func _compiles_slowly() -> bool:
 	return OS.has_feature("web") or RenderingServer.get_current_rendering_driver_name() == "opengl3_angle"
-
-
-## Particle turbulence adds a 3D noise function to the particle shader that takes
-## about 10 s per particle system to compile through ANGLE (the bonfire's fire and
-## sparks). The materials are shared with the real level, so this applies there too.
-func _simplify_particles(root: Node) -> void:
-	for node in root.find_children("*", "GPUParticles3D", true, false):
-		var process := node.process_material as ParticleProcessMaterial
-		if process and process.turbulence_enabled:
-			process.turbulence_enabled = false
 
 
 ## Some level scripts change materials when they start, which needs shaders the
@@ -250,6 +248,7 @@ func _reveal_some() -> void:
 			_seen[key] = true
 			_aim_at_node(node)
 			_draw_once()
+			object_revealed.emit(node)
 			break
 		if Time.get_ticks_msec() - start > frame_budget_ms:
 			break
@@ -270,9 +269,8 @@ func _signature(node: Node3D) -> String:
 			parts.append("o" + str(node.material_override.get_instance_id()))
 		if node.material_overlay:
 			parts.append("v" + str(node.material_overlay.get_instance_id()))
-	# Each of these compiles something of its own (particle process shaders,
-	# generated meshes and the terrain shader).
-	if node is GPUParticles3D or node is CSGShape3D or node is MultiMeshInstance3D or node.get_class() == "Terrain3D":
+	# Each of these compiles something of its own (generated meshes, the terrain shader).
+	if node is CSGShape3D or node is MultiMeshInstance3D or node.get_class() == "Terrain3D":
 		parts.append(str(node.get_instance_id()))
 	return "|".join(parts)
 
@@ -324,6 +322,7 @@ func _finish() -> void:
 	set_process(false)
 	is_finished = true
 	progress = 1.0
+	boot_progress = 1.0
 	for viewport in [_viewport, _mirror_viewport]:
 		if is_instance_valid(viewport):
 			viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
