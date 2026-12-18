@@ -405,7 +405,7 @@ max_texture_size = 4096
 generate_probes_subdiv = 1
 light_data = ExtResource("33_ynhmv")
 
-[node name="tunnel2" parent="." unique_id=185278335 instance=ExtResource("33_tb6lf")]
+[node name="tunnel" parent="." unique_id=185278335 instance=ExtResource("33_tb6lf")]
 transform = Transform3D(1.1429126, 13.273963, 0, -13.268919, 1.1424783, 0.71609074, 0.3659022, -0.03150485, 25.968002, -60.332348, 17.953653, 361.74854)
 
 [editable path="cathedral"]

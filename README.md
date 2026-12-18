@@ -97,6 +97,7 @@ Up arrow gets you unstuck if bad geometry traps you.
 - should consolidate the cathedral and cabin interiors with their exteriors for easier editing
 - seems unnatural to have these buildings really out of nowhere.  add some proximate environment set dressing, like fences, stone/wood piles or beaten/gravel paths from the doors, even if they're short
 - dev mode should have speed controls with the mouse cursor or shift = sprint, and ctrl should be the down movement key
+- since I'm using a lightmap probe anyway, can I get some more interesting light effects to bake than the flat area light I was using for simplicity?
 
 ```mermaid
 flowchart TD
