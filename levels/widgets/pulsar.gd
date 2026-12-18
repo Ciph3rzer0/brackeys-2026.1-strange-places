@@ -2,11 +2,10 @@ extends Node3D
 
 signal fully_strange()
 
-const PORTAL_MAX_STRANGENESS: float = 3.0
-
 @export var mesh: MeshInstance3D
 @export var outline_color: Color = Color(1, 0.5, 0.5)
 @export var fully_strange_color: Color = Color(1, 0.5, 0.5)
+@export var fully_strange_seconds: float = 2.0
 
 var _strangeness: float = 0.0
 var _materials: Array[StandardMaterial3D] = []
@@ -29,7 +28,7 @@ func _setup_material() -> void:
 				mesh.set_surface_override_material(i, duplicated)
 
 func get_stranger(delta: float) -> void:
-	_set_strangeness(min(PORTAL_MAX_STRANGENESS, _strangeness + delta))
+	_set_strangeness(min(fully_strange_seconds, _strangeness + delta))
 
 
 func _process(delta: float) -> void:
@@ -44,7 +43,7 @@ func _set_strangeness(value: float) -> void:
 	if not is_processing(): return
 	
 	_strangeness = value
-	if _strangeness >= PORTAL_MAX_STRANGENESS:
+	if _strangeness >= fully_strange_seconds:
 		fully_strange.emit()
 		set_process(false)
 		set_physics_process(false)

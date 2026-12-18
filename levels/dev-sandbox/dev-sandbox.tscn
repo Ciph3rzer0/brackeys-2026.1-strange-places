@@ -5,6 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://wm2nmhcpk5qp" path="res://scenes/windows/pause_menu_layer.tscn" id="2_y8fhx"]
 [ext_resource type="PackedScene" uid="uid://dvf3o7cawtyq0" path="res://player/player3D.tscn" id="3_dfypu"]
 [ext_resource type="Texture2D" uid="uid://dc67txkdispt3" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_pink_512x512.png" id="4_dfypu"]
+[ext_resource type="PackedScene" uid="uid://cu1hypoa4fiqw" path="res://levels/portal.tscn" id="6_obmbe"]
+[ext_resource type="PackedScene" uid="uid://bkqdelq0ggow3" path="res://levels/widgets/thing_mover.tscn" id="7_p00x0"]
+[ext_resource type="PackedScene" uid="uid://csw1bbxqu2m0s" path="res://props/strange_thing.tscn" id="8_nsbm1"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_obmbe"]
 albedo_texture = ExtResource("4_dfypu")
@@ -26,9 +29,29 @@ shadow_enabled = true
 
 [node name="Ground" type="CSGBox3D" parent="." unique_id=514978503]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+layers = 33
 material_override = SubResource("StandardMaterial3D_obmbe")
 use_collision = true
+collision_layer = 17
 size = Vector3(16, 2, 16)
 
 [node name="Player" parent="." unique_id=1826751568 instance=ExtResource("3_dfypu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -7)
+
+[node name="Portal" parent="." unique_id=1880855438 instance=ExtResource("6_obmbe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2, 0)
+
+[node name="ThingMover" parent="." unique_id=1946744826 instance=ExtResource("7_p00x0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+transition = 10
+start_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+end_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="StrangeThing" parent="ThingMover" unique_id=1519823853 instance=ExtResource("8_nsbm1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[connection signal="arrived_at_end" from="ThingMover" to="Portal" method="open"]
+[connection signal="fully_strange" from="ThingMover/StrangeThing/Pulsar" to="ThingMover" method="run"]
+
+[editable path="ThingMover/StrangeThing"]
+[editable path="ThingMover/StrangeThing/trophy"]
