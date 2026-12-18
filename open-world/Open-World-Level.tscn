@@ -30,6 +30,7 @@
 [ext_resource type="PackedScene" uid="uid://b4fj705pifm1s" path="res://assets/book.glb" id="25_e213u"]
 [ext_resource type="PackedScene" uid="uid://dswr5p8h7gqxf" path="res://scenes/custom assets/shack.tscn" id="27_e213u"]
 [ext_resource type="PackedScene" uid="uid://cd3qcttcnr3yd" path="res://open-world/strange_tv.tscn" id="28_b8xkx"]
+[ext_resource type="PackedScene" uid="uid://crhx1rqkvj3mc" path="res://scenes/custom assets/tunnel.tscn" id="33_tb6lf"]
 [ext_resource type="LightmapGIData" uid="uid://dups0jmwehrg" path="res://open-world/Open-World-Level.lmbake" id="33_ynhmv"]
 [ext_resource type="Environment" uid="uid://cnavn10ijgbut" path="res://main_world_environment.tres" id="40_mainenv"]
 
@@ -249,10 +250,6 @@ displacement_sharpness = 0.5
 top_level = true
 metadata/_edit_lock_ = true
 
-[node name="tunnel" type="CSGCylinder3D" parent="." unique_id=1792846637]
-transform = Transform3D(25.419437, 0, 0, 0, -4.58408e-06, 25.419443, 0, -104.87153, -1.111119e-06, -57.968292, 13.814865, 354.33206)
-height = 1.6278076
-
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=333657164]
 transform = Transform3D(-0.42650345, -0.39504334, 0.8136557, 0.27038303, 0.8027577, 0.53148204, -0.86312675, 0.44667763, -0.23556589, 22.748915, 3.4836974, -10.968554)
 light_color = Color(0.8563655, 0.654806, 0.54206914, 1)
@@ -303,7 +300,7 @@ layers = 33
 collision_layer = 17
 
 [node name="cathedral_main" parent="cathedral" index="7" unique_id=1315223476]
-transform = Transform3D(0.99969584, 0, 0, 0, 0.99969584, 0, 0, 0, 0.99969584, 0, 18.426588, 223.93243)
+transform = Transform3D(0.99969584, 0, 0, 0, 0.99969584, 0, 0, 0, 0.99969584, 0, 20.373096, 223.93243)
 
 [node name="tmp_move" type="Node3D" parent="cathedral" unique_id=1589394926]
 transform = Transform3D(3.7679453, 0, 0, 0, 3.7679453, 0, 0, 0, 3.7679453, 364.06656, -1.8248328, -548.16406)
@@ -407,6 +404,9 @@ texel_scale = 0.5
 max_texture_size = 4096
 generate_probes_subdiv = 1
 light_data = ExtResource("33_ynhmv")
+
+[node name="tunnel2" parent="." unique_id=185278335 instance=ExtResource("33_tb6lf")]
+transform = Transform3D(1.1429126, 13.273963, 0, -13.268919, 1.1424783, 0.71609074, 0.3659022, -0.03150485, 25.968002, -60.332348, 17.953653, 361.74854)
 
 [editable path="cathedral"]
 [editable path="cathedral/Cube_032/cabin#StrangeThing"]
