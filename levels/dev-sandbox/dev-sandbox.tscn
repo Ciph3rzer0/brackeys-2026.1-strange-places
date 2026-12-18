@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://ctno0ovomwki4"]
+
+[ext_resource type="Script" uid="uid://cyh0d64pfygbl" path="res://addons/maaacks_game_template/base/nodes/utilities/pause_menu_controller.gd" id="1_5lvrb"]
+[ext_resource type="Environment" uid="uid://cnavn10ijgbut" path="res://levels/main_world_environment.tres" id="1_y8fhx"]
+[ext_resource type="PackedScene" uid="uid://wm2nmhcpk5qp" path="res://scenes/windows/pause_menu_layer.tscn" id="2_y8fhx"]
+[ext_resource type="PackedScene" uid="uid://dvf3o7cawtyq0" path="res://player/player3D.tscn" id="3_dfypu"]
+[ext_resource type="Texture2D" uid="uid://dc67txkdispt3" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_pink_512x512.png" id="4_dfypu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_obmbe"]
+albedo_texture = ExtResource("4_dfypu")
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[node name="DevSandbox" type="Node3D" unique_id=1484271098]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=768260362]
+environment = ExtResource("1_y8fhx")
+
+[node name="PauseMenuController" type="Node" parent="." unique_id=1506247095]
+script = ExtResource("1_5lvrb")
+pause_menu_packed = ExtResource("2_y8fhx")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=567074781]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Ground" type="CSGBox3D" parent="." unique_id=514978503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+material_override = SubResource("StandardMaterial3D_obmbe")
+use_collision = true
+size = Vector3(16, 2, 16)
+
+[node name="Player" parent="." unique_id=1826751568 instance=ExtResource("3_dfypu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -7)
