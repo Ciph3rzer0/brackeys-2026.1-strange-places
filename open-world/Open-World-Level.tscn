@@ -5,8 +5,8 @@
 [ext_resource type="Script" uid="uid://bnffvc4kw0okx" path="res://scenes/crosshairs.gd" id="1_myc21"]
 [ext_resource type="Script" uid="uid://fv0bvgfbafgf" path="res://scenes/background_music.gd" id="1_scb53"]
 [ext_resource type="Script" uid="uid://bvp8cgcb755va" path="res://open-world/open_world_level.gd" id="1_to11x"]
-[ext_resource type="AudioStream" uid="uid://dw84ihy4n6oiu" path="res://assets/audio/music/mirror.mp3" id="2_4fnnd"]
 [ext_resource type="PackedScene" uid="uid://do02er7me81ue" path="res://scenes/custom assets/bonfire.tscn" id="5_s05ou"]
+[ext_resource type="AudioStream" uid="uid://q283a42vx5b" path="res://assets/audio/music/simulacrum.wav" id="6_ynhmv"]
 [ext_resource type="Texture2D" uid="uid://ddprscrpsofah" path="res://demo/assets/textures/ground037_alb_ht.png" id="8_3td7c"]
 [ext_resource type="PackedScene" uid="uid://be6nrf0b8j4l0" path="res://demo/assets/models/RockA.tscn" id="8_ynhmv"]
 [ext_resource type="Texture2D" uid="uid://c1ots7w6i0i1q" path="res://demo/assets/textures/ground037_nrm_rgh.png" id="9_ynhmv"]
@@ -20,7 +20,6 @@
 [ext_resource type="PackedScene" uid="uid://dvf3o7cawtyq0" path="res://scenes/custom assets/player3D.tscn" id="14_b81o8"]
 [ext_resource type="PackedScene" uid="uid://cu1hypoa4fiqw" path="res://levels/portal.tscn" id="15_cg6i3"]
 [ext_resource type="Texture2D" uid="uid://byb2mqjor2di8" path="res://assets/cathedral/cathedral_vjxmchvo_1K_Normal.jpg" id="15_scb53"]
-[ext_resource type="PackedScene" uid="uid://bakjadi6reff5" path="res://scenes/wall.tscn" id="16_1csix"]
 [ext_resource type="PackedScene" uid="uid://ft3r0pn8pdcw" path="res://cabin.tscn" id="18_cbib2"]
 [ext_resource type="Shader" uid="uid://40obawwwvxcu" path="res://levels/portal_canvas_shader_no_depth.gdshader" id="20_b8xkx"]
 [ext_resource type="Shader" uid="uid://cscpy5rh3x7x4" path="res://levels/portal_canvas_shader.gdshader" id="21_7wmbq"]
@@ -202,15 +201,15 @@ track_fade_curve = SubResource("Curve_scb53")
 stream = ExtResource("11_78gt3")
 volume_db = -16.0
 autoplay = true
-bus = &"Music"
+bus = &"_DarkMusic"
 parameters/looping = true
 
 [node name="BackgroundMusicDarkWorld" type="AudioStreamPlayer" parent="BackgroundMusic" unique_id=1194908260]
-stream = ExtResource("2_4fnnd")
-volume_db = -8.0
+stream = ExtResource("6_ynhmv")
+volume_db = -10.0
+pitch_scale = 0.75
 autoplay = true
-bus = &"_DarkMusic"
-parameters/looping = true
+bus = &"Music"
 
 [node name="Debug" type="CanvasLayer" parent="." unique_id=1538049836]
 
@@ -290,20 +289,20 @@ transform = Transform3D(0.4933957, 0, 0.8698055, 0, 1.0000006, 0, -0.8698055, 0,
 [node name="cathedral" parent="." unique_id=1922042881 instance=ExtResource("22_g3cd4")]
 transform = Transform3D(0.2653966, 0, 0, 0, 0.2653966, 0, 0, 0, 0.2653966, -60.02768, 0.48428923, 159.28998)
 
-[node name="outside poles" parent="cathedral" index="1" unique_id=982891533]
+[node name="outside poles" parent="cathedral" index="1" unique_id=134356049]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 127.528595, 25.73504, 284.08807)
 
-[node name="cabin#StrangeThing" parent="cathedral/Cube_032" parent_id_path=PackedInt32Array(1922042881, 24738183) index="1" unique_id=1519823853 instance=ExtResource("14_b8xkx")]
+[node name="cabin#StrangeThing" parent="cathedral/Cube_032" parent_id_path=PackedInt32Array(1922042881, 380762590) index="1" unique_id=1519823853 instance=ExtResource("14_b8xkx")]
 transform = Transform3D(-1.3288265e-07, 0, 3.04, 0, 3.04, 0, -3.04, 0, -1.3288265e-07, 1.019165, 10.365116, 0.40405273)
 visible = false
 
-[node name="walkway" parent="cathedral" index="5" unique_id=402771244]
+[node name="walkway" parent="cathedral" index="5" unique_id=489670696]
 layers = 33
 
-[node name="walkwaycol" parent="cathedral/walkway" index="0" unique_id=1369186045]
+[node name="walkwaycol" parent="cathedral/walkway" index="0" unique_id=1642712238]
 collision_layer = 17
 
-[node name="cathedral_main" parent="cathedral" index="7" unique_id=481077902]
+[node name="cathedral_main" parent="cathedral" index="7" unique_id=1315223476]
 transform = Transform3D(0.99969584, 0, 0, 0, 0.99969584, 0, 0, 0, 0.99969584, 0, 18.426588, 223.93243)
 
 [node name="tmp_move" type="Node3D" parent="cathedral" unique_id=1589394926]
@@ -372,25 +371,6 @@ transform = Transform3D(1, 1.409824e-08, -2.33597e-09, -1.4098241e-08, 0.9465593
 
 [node name="book" parent="Cabin/Book_cathedral" unique_id=887440834 instance=ExtResource("25_e213u")]
 transform = Transform3D(0.2416824, 1.9713204e-08, -2.6410682e-08, -1.301573e-08, -0.1208412, -0.2093031, -3.0277473e-08, 0.2093031, -0.1208412, -0.12812805, 0.74520874, 0.29701614)
-
-[node name="WorldBoundaries" type="Node3D" parent="." unique_id=2091001157]
-transform = Transform3D(-3.5843217e-07, -8.199972, 0, 8.199972, -3.5843217e-07, 0, 0, 0, 36.13922, 172.84732, 42.27925, 166.59622)
-
-[node name="wall1" parent="WorldBoundaries" unique_id=1391670647 instance=ExtResource("16_1csix")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.540702, 0.0007658005)
-visible = false
-
-[node name="wall2" parent="WorldBoundaries" unique_id=2123180911 instance=ExtResource("16_1csix")]
-transform = Transform3D(1, -1.9106859e-15, 2.842171e-14, -3.5527137e-15, -4.3711395e-08, -4.407237, 0, 0.22689953, -4.3711395e-08, 0.03208065, 16.871798, -5.4928994)
-visible = false
-
-[node name="wall3" parent="WorldBoundaries" unique_id=263752837 instance=ExtResource("16_1csix")]
-transform = Transform3D(1, -1.9106857e-15, 0, -3.5527137e-15, -4.3711392e-08, 3.7616098, 0, -0.22689953, -3.7308e-08, -2.861023e-06, 21.308836, 2.0817957)
-visible = false
-
-[node name="wall4" parent="WorldBoundaries" unique_id=1964435203 instance=ExtResource("16_1csix")]
-transform = Transform3D(1, 0, 0, 0, -1, 3.8757773e-07, 0, -1.9836188e-08, -1.0059302, -5.684342e-14, 31.97806, -0.0071159983)
-visible = false
 
 [node name="Shack" parent="." unique_id=714175886 instance=ExtResource("27_e213u")]
 transform = Transform3D(-1.1994199e-08, 0, -0.2743953, 0, 0.2743953, 0, 0.2743953, 0, -1.1994199e-08, -7.884776, 0.016347885, -12.158454)

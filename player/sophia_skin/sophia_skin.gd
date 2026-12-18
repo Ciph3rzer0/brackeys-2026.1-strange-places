@@ -9,7 +9,7 @@ var run_tilt = 0.0 : set = _set_run_tilt
 @export var blink = true : set = set_blink
 @onready var blink_timer = %BlinkTimer
 @onready var closed_eyes_timer = %ClosedEyesTimer
-@onready var _glide_trails: Array[Trail3D] = [%CapeTrailL, %CapeTrailR]
+@onready var _glide_trails: Array[Trail3D] = [%CapeTrailL]#, %CapeTrailR]
 #@onready var eye_mat = $sophia/rig/Skeleton3D/Sophia.get("surface_material_override/2")
 
 func _ready():

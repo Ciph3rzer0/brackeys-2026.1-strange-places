@@ -1,4 +1,33 @@
-# Strange Places - Squirrel Team
+# Refraction's Edge — *Squirrel Team*
+
+`3D` `web` `portal` `exploration` `platformer` `puzzle`
+
+## Controls
+
+| Action | Keyboard / mouse | Gamepad |
+| --- | --- | --- |
+| Move | W A S D | Left stick / D-pad |
+| Look | Mouse | Right stick |
+| Jump | Space | A |
+| Focus mode | Q | Y |
+| Open portal | Right mouse button | |
+| Interact | E | A / B / X |
+| Pause | Esc | Back / Start |
+
+Up arrow gets you unstuck if bad geometry traps you.
+
+## Project layout
+
+| Path | What it holds |
+| --- | --- |
+| `open-world/` | The game level and its scripts; `terrain/` holds the ground, walls and scatter tools |
+| `levels/` | Portals, their shaders and materials, environments, and level widgets (switches, movers) |
+| `props/` | Placeable scenes: cabin, chandelier, TV, bonfire, NPCs, strange things |
+| `player/` | The player character, skin and sounds |
+| `autoloads/` | `GameWorld` (portal and world state) and `DarkWorldView` (the mirror-world viewport) |
+| `scenes/` | Menus, game UI, loading screens, opening and credits, copied from Maaack's Game Template and customized |
+| `scripts/` | Save state (`GameState`, `LevelState`) and the level manager that records it |
+| `addons/maaacks_game_template/` | The template plugin itself: autoloads, base menus, scene loader |
 
 ## Anthony to-do
 
@@ -59,7 +88,11 @@
 - what's a timeline like on a deliverable (a puzzle in a sandbox?)
 - why can I hear the upsidedown music (at all, but also so loudly) from the tv corner of the shack before the first portal is opened?
 - think with me where audio might be messed up from switching to sample playback instead of streaming (to let the thread compile shaders during the main menu without crackling while the audio plays from the browser's audio engine)
-- 
+
+### misc notes to self
+
+- player may be confused by the portal returning after they look away and look back, thinking it's a new portal...maybe retain some muted visual and/or a text prompt to inform them of the situation
+- reverb should probably be on the main channel, but only enabled while in dark world, rather than having a dedicated dark world channel
 
 ```mermaid
 flowchart TD
