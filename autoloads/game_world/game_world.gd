@@ -30,14 +30,25 @@ func set_no_clip(enabled: bool) -> void:
 	no_clip = enabled
 	no_clip_changed.emit(enabled)
 
-var bus_index: int
-var reverb_effect: AudioEffectReverb
+## The Master bus's reverb, which is on only while the player is in the dark world.
+## Tune its settings in the Audio panel (default_bus_layout.tres).
+const REVERB_BUS := &"Master"
+var _reverb_bus := -1
+var _reverb_slot := -1
 
 func _ready() -> void:
-	# Find the index of the bus named "SFX"
-	bus_index = AudioServer.get_bus_index("SFX")
-	# Get the effect (index 0 if it's the first effect in the list)
-	reverb_effect = AudioServer.get_bus_effect(bus_index, 0)
+	_reverb_bus = AudioServer.get_bus_index(REVERB_BUS)
+	for i in AudioServer.get_bus_effect_count(_reverb_bus):
+		if AudioServer.get_bus_effect(_reverb_bus, i) is AudioEffectReverb:
+			_reverb_slot = i
+			break
+	if _reverb_slot < 0:
+		push_warning("GameWorld: no reverb effect on the %s bus; the dark world will sound dry." % REVERB_BUS)
+	_update_reverb()
+
+func _update_reverb() -> void:
+	if _reverb_slot >= 0:
+		AudioServer.set_bus_effect_enabled(_reverb_bus, _reverb_slot, _in_mirror_world)
 
 func start_portal_traversal():
 	if _portal_traversal_in_progress:
@@ -46,6 +57,7 @@ func start_portal_traversal():
 
 	print("Start Portal Traversal --- Emitting signal.")
 	_in_mirror_world = !_in_mirror_world
+	_update_reverb()
 	_portal_traversal_in_progress = true
 	portal_traversal_started.emit(_in_mirror_world)
 
@@ -69,6 +81,7 @@ func set_active_portal(node: Node3D, should_enable: bool):
 
 func set_player(player: Player):
 	_in_mirror_world = false
+	_update_reverb()
 	# A restart can free a portal mid-traversal, which would leave this stuck on.
 	_portal_traversal_in_progress = false
 	_player = player
@@ -78,8 +91,6 @@ func set_background_music_player(music: Node):
 
 
 func _process(_delta: float) -> void:
-	reverb_effect.wet = 0.4 if _in_mirror_world else 0.1
-
 	if !(_player and _active_portal):
 		# if !_player:
 		# 	print("game_world.gd: No player set.")

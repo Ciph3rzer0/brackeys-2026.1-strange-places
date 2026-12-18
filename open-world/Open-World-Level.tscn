@@ -202,7 +202,7 @@ track_fade_curve = SubResource("Curve_scb53")
 stream = ExtResource("11_78gt3")
 volume_db = -16.0
 autoplay = true
-bus = &"_DarkMusic"
+bus = &"Music"
 parameters/looping = true
 
 [node name="BackgroundMusicDarkWorld" type="AudioStreamPlayer" parent="BackgroundMusic" unique_id=1194908260]

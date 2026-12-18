@@ -20,15 +20,22 @@ const SILENT_DB := -80.0
 
 @export var track_fade_curve: Curve = null
 
+func _enter_tree() -> void:
+	# Runs before the two players enter the tree, so the template's music controller
+	# never sees them on the Music bus. It handles one track at a time: given both, it
+	# would fade out and free the first. game_ui's empty Music player already fades out
+	# the menu music.
+	_assign_parent_volume_bus()
+
+
 func _ready() -> void:
 	GameWorld.set_background_music_player(self)
-	_assign_parent_volume_bus()
 	#print("Main World:", main_world, " | Dark World:", dark_world)
 	_apply_track_fade()
 
 
-# Re-parent audio stream bus so the dark theme can inherit volume changes from the main theme.
-# (Just has to be this way because of the template)
+# Route both tracks through the template's blend bus, which sends to Music, so the
+# music volume slider still controls them.
 func _assign_parent_volume_bus() -> void:
 	if parent_volume_bus == StringName():
 		return
@@ -37,8 +44,8 @@ func _assign_parent_volume_bus() -> void:
 		push_warning("Audio bus '%s' was not found. Keeping existing music buses." % parent_volume_bus)
 		return
 
-	main_world.bus = parent_volume_bus
-	dark_world.bus = parent_volume_bus
+	for player: AudioStreamPlayer in [$BackgroundMusicMainWorld, $BackgroundMusicDarkWorld]:
+		player.bus = parent_volume_bus
 
 
 func _apply_track_fade() -> void:
