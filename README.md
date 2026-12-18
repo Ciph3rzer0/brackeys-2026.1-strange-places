@@ -8,6 +8,7 @@
 - modeling/animating
   - remake bush monsters / animations from glbs
   - remake cathedral and cabin from glbs
+    - set dressing
   - better foliage for the overworld scatter
   - weird shit for the updside down
   - probably lost the bush monsters .blend?  remake that to add animations
@@ -29,6 +30,7 @@
 
 ## Anthony done
 
+- 12/17 - new candidate draft for overworld music
 - terrain
   - 12/15 - added terrain3d back to project
   - 12/15 - mountain boundaries
@@ -54,8 +56,10 @@
 ### notes for Josh
 
 - ask how to connect the shack TV to its corresponding portal
-- why can I hear the upsidedown music (at all, but also so loudly) from the tv corner of the shack?
+- what's a timeline like on a deliverable (a puzzle in a sandbox?)
+- why can I hear the upsidedown music (at all, but also so loudly) from the tv corner of the shack before the first portal is opened?
 - think with me where audio might be messed up from switching to sample playback instead of streaming (to let the thread compile shaders during the main menu without crackling while the audio plays from the browser's audio engine)
+- 
 
 ```mermaid
 flowchart TD
