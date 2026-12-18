@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cu1hypoa4fiqw" path="res://levels/portal.tscn" id="6_obmbe"]
 [ext_resource type="PackedScene" uid="uid://bkqdelq0ggow3" path="res://levels/widgets/thing_mover.tscn" id="7_p00x0"]
 [ext_resource type="PackedScene" uid="uid://csw1bbxqu2m0s" path="res://props/strange_thing.tscn" id="8_nsbm1"]
+[ext_resource type="PackedScene" uid="uid://t2erymnd7mnd" path="res://levels/dev-sandbox/big_yellow_spirally_box.tscn" id="9_nsbm1"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_obmbe"]
 albedo_texture = ExtResource("4_dfypu")
@@ -39,7 +40,7 @@ size = Vector3(16, 2, 16)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -7)
 
 [node name="Portal" parent="." unique_id=1880855438 instance=ExtResource("6_obmbe")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3, 0)
 
 [node name="ThingMover" parent="." unique_id=1946744826 instance=ExtResource("7_p00x0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
@@ -49,6 +50,9 @@ end_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
 
 [node name="StrangeThing" parent="ThingMover" unique_id=1519823853 instance=ExtResource("8_nsbm1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="BigYellowSpirallyBox" parent="." unique_id=2045656565 instance=ExtResource("9_nsbm1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.454714, 6)
 
 [connection signal="arrived_at_end" from="ThingMover" to="Portal" method="open"]
 [connection signal="fully_strange" from="ThingMover/StrangeThing/Pulsar" to="ThingMover" method="run"]

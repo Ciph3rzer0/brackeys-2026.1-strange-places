@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://t2erymnd7mnd"]
+
+[ext_resource type="Shader" uid="uid://scd375l1dffi" path="res://levels/vortex_shader.gdshader" id="1_7h1vf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wttie"]
+render_priority = 0
+shader = ExtResource("1_7h1vf")
+shader_parameter/swirl_speed = 0.10000000149012
+shader_parameter/swirl_arms = 10.0
+shader_parameter/swirl_tightness = 10.0
+shader_parameter/color_inner = Color(0.577271, 0.9389939, 0.8006842, 1)
+shader_parameter/color_outer = Color(0, 0.059190556, 0.12892583, 1)
+shader_parameter/color_highlight = Color(0.730079, 0.5486036, 0, 1)
+shader_parameter/center_radius = 0.0
+shader_parameter/center_fade = 0.03900000115398
+shader_parameter/edge_fade = 0.2550000121125
+shader_parameter/noise_scale = 19.44400087609
+shader_parameter/distortion_strength = 1.0
+shader_parameter/pulse_speed = 3.0
+shader_parameter/brightness = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wttie"]
+next_pass = SubResource("ShaderMaterial_wttie")
+albedo_color = Color(0.216, 0.27, 0.261, 1)
+
+[node name="BigYellowSpiralyBox" type="CSGBox3D" unique_id=2045656565]
+material_override = SubResource("StandardMaterial3D_wttie")
+use_collision = true
+size = Vector3(5, 5, 5)
+material = SubResource("ShaderMaterial_wttie")
