@@ -32,6 +32,7 @@
 [ext_resource type="PackedScene" uid="uid://cd3qcttcnr3yd" path="res://open-world/strange_tv.tscn" id="28_b8xkx"]
 [ext_resource type="PackedScene" uid="uid://crhx1rqkvj3mc" path="res://scenes/custom assets/tunnel.tscn" id="33_tb6lf"]
 [ext_resource type="LightmapGIData" uid="uid://dups0jmwehrg" path="res://open-world/Open-World-Level.lmbake" id="33_ynhmv"]
+[ext_resource type="PackedScene" uid="uid://3nal2hu3onav" path="res://assets/environment/rock-large.glb" id="34_tb6lf"]
 [ext_resource type="Environment" uid="uid://cnavn10ijgbut" path="res://main_world_environment.tres" id="40_mainenv"]
 
 [sub_resource type="Curve" id="Curve_scb53"]
@@ -260,7 +261,7 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7147975, 0.86336446, -13.923359)
 
 [node name="Bonfire" parent="." unique_id=1837487766 instance=ExtResource("5_s05ou")]
-transform = Transform3D(0.8469882, 0, 0.010747624, 0, 0.84705645, 0, -0.010747624, 0, 0.8469882, -3.962234, -0.36236104, 4.32555)
+transform = Transform3D(0.8469882, 0, 0.010747624, 0, 0.84705645, 0, -0.010747624, 0, 0.8469882, -3.962234, 0.13133936, 4.32555)
 
 [node name="NPC_Bushes" type="Node3D" parent="." unique_id=1881117726]
 transform = Transform3D(1.9529052, 0, 0, 0, 1.9529052, 0, 0, 0, 1.9529052, -76.59545, -0.61115175, 238.1904)
@@ -408,8 +409,39 @@ light_data = ExtResource("33_ynhmv")
 [node name="tunnel" parent="." unique_id=185278335 instance=ExtResource("33_tb6lf")]
 transform = Transform3D(1.1429126, 13.273963, 0, -13.268919, 1.1424783, 0.71609074, 0.3659022, -0.03150485, 25.968002, -60.332348, 17.953653, 361.74854)
 
+[node name="rock-large2" parent="." unique_id=354150866 instance=ExtResource("34_tb6lf")]
+transform = Transform3D(5.153729, 0, 8.230902, 0, 9.711265, 0, -8.230902, 0, 5.153729, -39.845875, 5.3612275, 285.02756)
+
+[node name="rock-large9" parent="." unique_id=2029080587 instance=ExtResource("34_tb6lf")]
+transform = Transform3D(9.706236, 0, -0.31246996, 0, 9.711265, 0, 0.31246996, 0, 9.706236, -74.539696, 3.9821773, 286.84894)
+
+[node name="rock-large10" parent="." unique_id=986128516 instance=ExtResource("34_tb6lf")]
+transform = Transform3D(8.850428, -3.9973092, -0.008796252, 0.12048235, 0.24539801, 9.707414, -3.9955022, -8.84703, 0.27323765, -76.92148, 15.407129, 284.15674)
+
+[node name="rock-large4" parent="." unique_id=72795790 instance=ExtResource("34_tb6lf")]
+transform = Transform3D(-13.538114, 0, 2.6579986, 0, 13.796574, 0, -2.6579986, 0, -13.538114, -43.29234, 7.694462, 274.45526)
+
+[node name="rock-large3" parent="." unique_id=1367721214 instance=ExtResource("34_tb6lf")]
+transform = Transform3D(5.5184174, 0, 0, 0, 5.5184174, 0, 0, 0, 5.5184174, -47.97746, 3.2232547, 280.50098)
+
+[node name="rock-large8" parent="." unique_id=162837285 instance=ExtResource("34_tb6lf")]
+transform = Transform3D(7.052437, 0, 0, 0, 7.052437, 0, 0, 0, 7.052437, -72.11683, 1.6070262, 280.50098)
+
+[node name="rock-large5" parent="." unique_id=1403324855 instance=ExtResource("34_tb6lf")]
+transform = Transform3D(5.153729, 0, 8.230902, 0, 9.711265, 0, -8.230902, 0, 5.153729, -39.845875, 5.3612275, 285.02756)
+
+[node name="rock-large6" parent="." unique_id=117554798 instance=ExtResource("34_tb6lf")]
+transform = Transform3D(-13.538114, 0, 2.6579986, 0, 13.796574, 0, -2.6579986, 0, -13.538114, -43.29234, 7.694462, 274.45526)
+
+[node name="rock-large7" parent="." unique_id=2069647379 instance=ExtResource("34_tb6lf")]
+transform = Transform3D(5.5184174, 0, 0, 0, 5.5184174, 0, 0, 0, 5.5184174, -47.97746, 3.2232547, 280.50098)
+
 [editable path="cathedral"]
 [editable path="cathedral/Cube_032/cabin#StrangeThing"]
 [editable path="cathedral/Cube_032/cabin#StrangeThing/trophy"]
 [editable path="Portals/Portal3"]
 [editable path="Cabin/Book_cathedral"]
+[editable path="Shack"]
+[editable path="Shack/chair"]
+[editable path="Shack/coffeeTable"]
+[editable path="Shack/table"]

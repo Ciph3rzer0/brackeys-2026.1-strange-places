@@ -29,8 +29,21 @@ func _ready() -> void:
 	# to provide the Escape menu, so it brings its own.
 	if get_tree().current_scene == self:
 		add_child(OPTIONS_MENU_SCENE.instantiate())
+	_connect_strange_thing("Shack/StrangeTV/Pulsar", "Portals/Portal2")
 	#if not level_state.tutorial_read:
 		#open_tutorials()
+
+## Opens a portal once the player has stared a strange thing's Pulsar full. Done here
+## rather than as a scene connection so that saving the level can't drop it.
+func _connect_strange_thing(pulsar_path: NodePath, portal_path: NodePath) -> void:
+	var pulsar := get_node_or_null(pulsar_path)
+	var portal := get_node_or_null(portal_path)
+	if pulsar == null or portal == null:
+		push_warning("Level: can't link %s to %s; was one renamed or moved?" % [pulsar_path, portal_path])
+		return
+	if not pulsar.fully_strange.is_connected(portal.open):
+		pulsar.fully_strange.connect(portal.open)
+
 
 func _process(_delta: float) -> void:
 	if (Input.is_key_pressed(Key.KEY_C) and Input.is_key_pressed(Key.KEY_G)):

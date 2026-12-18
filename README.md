@@ -91,13 +91,14 @@ Up arrow gets you unstuck if bad geometry traps you.
 
 ### misc notes to self
 
-- player may be confused by the portal returning after they look away and look back, thinking it's a new portal...maybe retain some muted visual and/or a text prompt to inform them of the situation
-- reverb should probably be on the main channel, but only enabled while in dark world, rather than having a dedicated dark world channel
-- 'look mode' would be cool with binocular-view (scroll to zoom, overlay a semi-transparent binocular frame)
-- should consolidate the cathedral and cabin interiors with their exteriors for easier editing
-- seems unnatural to have these buildings really out of nowhere.  add some proximate environment set dressing, like fences, stone/wood piles or beaten/gravel paths from the doors, even if they're short
-- dev mode should have speed controls with the mouse cursor or shift = sprint, and ctrl should be the down movement key
-- since I'm using a lightmap probe anyway, can I get some more interesting light effects to bake than the flat area light I was using for simplicity?
+- [ ] player may be confused by the portal returning after they look away and look back, thinking it's a new portal...maybe retain some muted visual and/or a text prompt to inform them of the situation
+- [x] reverb should probably be on the main channel, but only enabled while in dark world, rather than having a dedicated dark world channel
+- [ ] 'look mode' would be cool with binocular-view (scroll to zoom, overlay a semi-transparent binocular frame)
+- [ ] should consolidate the cathedral and cabin interiors with their exteriors in scenes for easier moving in the overworld
+- [ ] seems unnatural to have these buildings really out of nowhere.  add some proximate environment set dressing, like fences, stone/wood piles or beaten/gravel paths from the doors, even if they're short
+- [x] dev mode should have speed controls with the mouse cursor or shift = sprint, and ctrl should be the down movement key
+- [ ] since I'm using a lightmap probe anyway, can I get some more interesting light effects to bake than the flat area light I was using for simplicity?
+- [ ] transpose overworld theme to same key as dark world
 
 ```mermaid
 flowchart TD

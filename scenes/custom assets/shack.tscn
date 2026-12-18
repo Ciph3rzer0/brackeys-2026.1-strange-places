@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://bwqew14w1ndqp" path="res://assets/shack/coffeeTable.glb" id="5_ex8fg"]
 [ext_resource type="PackedScene" uid="uid://due1re3552j8i" path="res://assets/shack/door.glb" id="6_i28ql"]
 [ext_resource type="PackedScene" uid="uid://dw2jpgcm4dnu3" path="res://assets/shack/table.glb" id="7_ex8fg"]
+[ext_resource type="Script" path="res://levels/widgets/dark_world_visible.gd" id="8_dwvis"]
+[ext_resource type="Script" path="res://levels/widgets/locked_door.gd" id="9_lockd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_80iay"]
 render_priority = 0
@@ -102,7 +104,12 @@ size = Vector3(0.44363403, 15.529236, 8.688202)
 [sub_resource type="BoxShape3D" id="BoxShape3D_i28ql"]
 size = Vector3(12.615948, 6.745614, 12.539339)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_lockd"]
+size = Vector3(12, 15.529236, 10.5)
+
 [node name="shackScene" type="Node3D" unique_id=714175886]
+script = ExtResource("8_dwvis")
+exclude = Array[NodePath]([NodePath("door")])
 
 [node name="shack" parent="." unique_id=484268581 instance=ExtResource("1_rtd1t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8368055, -1.1920929e-07, -7.705927)
@@ -236,6 +243,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.009443, 0.5986154, -3.3387
 [node name="CollisionShape3D" type="CollisionShape3D" parent="door/StaticBody3D" unique_id=1141577560]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28971863, 8.451935, 0.57939124)
 shape = SubResource("BoxShape3D_oqq25")
+
+[node name="LockedDoor" type="Area3D" parent="door" unique_id=1639460127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28971863, 8.451935, 0.57939124)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("9_lockd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="door/LockedDoor" unique_id=903371554]
+shape = SubResource("BoxShape3D_lockd")
+
+[node name="JiggleSound" type="AudioStreamPlayer3D" parent="door/LockedDoor" unique_id=1288471906]
+bus = &"SFX"
 
 [node name="table" parent="." unique_id=8620041 instance=ExtResource("7_ex8fg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.323355, 3.6534634, -6.6477966)

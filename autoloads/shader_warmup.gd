@@ -199,6 +199,10 @@ func _apply_runtime_materials(root: Node) -> void:
 				var mesh := node.get_node_or_null("Mesh") as MeshInstance3D
 				if mesh and mesh.material_override == null:
 					mesh.material_override = StandardMaterial3D.new()
+			"dark_world_visible.gd":
+				# Adds the dark-world render layer, so the dark-world view's shader
+				# versions compile too (levels/widgets/dark_world_visible.gd).
+				node.apply()
 
 
 ## Removes everything but drawing: scripts, sounds, cameras, animations and collision
