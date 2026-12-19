@@ -105,7 +105,11 @@ Up arrow gets you unstuck if bad geometry traps you.
 - [ ] some kind of visual or audio cue that a 'strange object' is nearby?
 - [ ] easy to forget the look button...add an inconspicuous, permanent UI element (same for zooming into binoc mode)
 - [ ] record/add 'jiggle doorknob' sound effect
-- [ ] add a warning to the splash screen to expect some momentary stuttering on first load
+- [ ] add a warning to the splash screen to expect some momentary stuttering on first load (is there an animation that can be decoupled from the game thread?)
+- [ ] crazy audio fuckery on game load in browser, even after the thread load should've settled (thought I heard the original overworld theme for sec? can't replicate, maybe I'm crazy)
+- [ ] can't rotate camera to the left specifically after interacting with TV in shack rofl wtf
+- [ ] don't let the camera leave the shack (can push it out if running face-first towards camera into a wall)
+- [ ] replace the shackBlocker with something more visually evocative of the magical world (throbbing, emissive, purple, thorny vines?)
 
 ```mermaid
 flowchart TD

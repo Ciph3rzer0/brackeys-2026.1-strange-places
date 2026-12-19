@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://prh35jb6tjtd"]
 
 [ext_resource type="Script" uid="uid://3dt3fhdgvw5h" path="res://player/sophia_skin/sophia_skin.gd" id="1_obcib"]
-[ext_resource type="PackedScene" uid="uid://biftahava5esr" path="res://assets/capy.glb" id="2_i6i6m"]
+[ext_resource type="PackedScene" uid="uid://biftahava5esr" path="res://assets/props/capy.glb" id="2_i6i6m"]
 
 [sub_resource type="Curve" id="Curve_c4p3w"]
 _data = [Vector2(0, 0.35), 0.0, 5.4, 0, 0, Vector2(0.12, 1), 0.0, 0.0, 0, 0, Vector2(0.5, 0.3), -1.2, -1.2, 0, 0, Vector2(1, 0), -0.2, 0.0, 0, 0]

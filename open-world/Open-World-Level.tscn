@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://cnovwqlh5c8x"]
 
 [ext_resource type="Texture2D" uid="uid://cun7fm03002md" path="res://assets/kenney_particle/circle_02.png" id="1_0mevk"]
-[ext_resource type="Script" uid="uid://bhy03avndkkfs" path="res://fps-label.gd" id="1_3c8je"]
+[ext_resource type="Script" uid="uid://bhy03avndkkfs" path="res://scripts/fps-label.gd" id="1_3c8je"]
 [ext_resource type="Script" uid="uid://bnffvc4kw0okx" path="res://scenes/crosshairs.gd" id="1_myc21"]
 [ext_resource type="Script" uid="uid://fv0bvgfbafgf" path="res://scenes/background_music.gd" id="1_scb53"]
 [ext_resource type="Script" uid="uid://bvp8cgcb755va" path="res://open-world/open_world_level.gd" id="1_to11x"]
@@ -17,23 +17,23 @@
 [ext_resource type="Texture2D" uid="uid://dx11lov20rahc" path="res://assets/cathedral/cathedral_vjxmchvo_1K_Albedo.jpg" id="13_g3cd4"]
 [ext_resource type="Texture2D" uid="uid://djsvhj25c2pt" path="res://assets/cathedral/cathedral_vjxmchvo_1K_Roughness.png" id="14_4fnnd"]
 [ext_resource type="PackedScene" uid="uid://csw1bbxqu2m0s" path="res://scenes/custom assets/strange_thing.tscn" id="14_b8xkx"]
-[ext_resource type="PackedScene" uid="uid://dvf3o7cawtyq0" path="res://scenes/custom assets/player3D.tscn" id="14_b81o8"]
+[ext_resource type="PackedScene" uid="uid://dvf3o7cawtyq0" path="res://player/player3D.tscn" id="14_b81o8"]
 [ext_resource type="PackedScene" uid="uid://cu1hypoa4fiqw" path="res://levels/portal.tscn" id="15_cg6i3"]
 [ext_resource type="Texture2D" uid="uid://byb2mqjor2di8" path="res://assets/cathedral/cathedral_vjxmchvo_1K_Normal.jpg" id="15_scb53"]
-[ext_resource type="PackedScene" uid="uid://ft3r0pn8pdcw" path="res://cabin.tscn" id="18_cbib2"]
+[ext_resource type="PackedScene" uid="uid://ft3r0pn8pdcw" path="res://scenes/custom assets/cabin.tscn" id="18_cbib2"]
 [ext_resource type="Shader" uid="uid://40obawwwvxcu" path="res://levels/portal_canvas_shader_no_depth.gdshader" id="20_b8xkx"]
 [ext_resource type="Shader" uid="uid://cscpy5rh3x7x4" path="res://levels/portal_canvas_shader.gdshader" id="21_7wmbq"]
 [ext_resource type="PackedScene" uid="uid://cntgyoidl5p00" path="res://assets/cathedral/cathedral.glb" id="22_g3cd4"]
 [ext_resource type="Shader" uid="uid://scd375l1dffi" path="res://levels/vortex_shader.gdshader" id="22_myi7u"]
 [ext_resource type="PackedScene" uid="uid://1tthqufroxdf" path="res://open-world/end_the_game_button.tscn" id="23_e2h53"]
-[ext_resource type="PackedScene" uid="uid://bk2qflu7wb2x8" path="res://chandalier.tscn" id="23_g3cd4"]
-[ext_resource type="PackedScene" uid="uid://b4fj705pifm1s" path="res://assets/book.glb" id="25_e213u"]
+[ext_resource type="PackedScene" uid="uid://bk2qflu7wb2x8" path="res://scenes/custom assets/chandalier.tscn" id="23_g3cd4"]
+[ext_resource type="PackedScene" uid="uid://b4fj705pifm1s" path="res://assets/props/book.glb" id="25_e213u"]
 [ext_resource type="PackedScene" uid="uid://dswr5p8h7gqxf" path="res://scenes/custom assets/shack.tscn" id="27_e213u"]
-[ext_resource type="PackedScene" uid="uid://cd3qcttcnr3yd" path="res://open-world/strange_tv.tscn" id="28_b8xkx"]
+[ext_resource type="PackedScene" uid="uid://cd3qcttcnr3yd" path="res://scenes/custom assets/strange_tv.tscn" id="28_b8xkx"]
 [ext_resource type="PackedScene" uid="uid://crhx1rqkvj3mc" path="res://scenes/custom assets/tunnel.tscn" id="33_tb6lf"]
 [ext_resource type="LightmapGIData" uid="uid://dups0jmwehrg" path="res://open-world/Open-World-Level.lmbake" id="33_ynhmv"]
 [ext_resource type="PackedScene" uid="uid://3nal2hu3onav" path="res://assets/environment/rock-large.glb" id="34_tb6lf"]
-[ext_resource type="Environment" uid="uid://cnavn10ijgbut" path="res://main_world_environment.tres" id="40_mainenv"]
+[ext_resource type="Environment" uid="uid://cnavn10ijgbut" path="res://resources/environments/main_world_environment.tres" id="40_mainenv"]
 
 [sub_resource type="Curve" id="Curve_scb53"]
 _data = [Vector2(0.001941748, 0.014925361), 0.0, 3.6280606, 0, 0, Vector2(0.21941748, 0.6029851), 1.5812371, 1.5812371, 0, 0, Vector2(0.99819493, 1), 0.0, 0.0, 0, 0]
@@ -187,6 +187,12 @@ shader_parameter/noise_scale = 3.0030000951425
 shader_parameter/distortion_strength = 1.0
 shader_parameter/pulse_speed = 3.0
 shader_parameter/brightness = 2.202000080845
+
+[sub_resource type="BoxMesh" id="BoxMesh_tb6lf"]
+size = Vector3(2.9520264, 1.6551514, 0.23022461)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tb6lf"]
+points = PackedVector3Array(-1.4994285, -0.8506984, -0.13852856, 1.4994285, 0.8354984, 0.14261428, 1.4994285, 0.8354984, -0.13852856, -1.4994285, 0.8354984, 0.14261428, 1.4994285, -0.8506984, 0.14261428, 1.4994285, -0.8506984, -0.13852856, -1.4994285, 0.8354984, -0.13852856, -1.4994285, -0.8506984, 0.14261428)
 
 [node name="Node3D" type="Node3D" unique_id=1764087103]
 script = ExtResource("1_to11x")
@@ -397,6 +403,15 @@ area_size = Vector2(6.316538, 4.409683)
 
 [node name="StrangeTV" parent="Shack" unique_id=1173675129 instance=ExtResource("28_b8xkx")]
 transform = Transform3D(1.0776811, 0, -0.038659874, 0, 1.0783747, 0, 0.038659874, 0, 1.0776811, 9.160507, 8.961276, -18.341972)
+
+[node name="shackBlocker" type="MeshInstance3D" parent="." unique_id=1477346125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7740083, 1.2941971, -3.9447834)
+mesh = SubResource("BoxMesh_tb6lf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="shackBlocker" unique_id=591815303]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="shackBlocker/StaticBody3D" unique_id=1340987929]
+shape = SubResource("ConvexPolygonShape3D_tb6lf")
 
 [node name="LightmapGI" type="LightmapGI" parent="." unique_id=93169162]
 quality = 0

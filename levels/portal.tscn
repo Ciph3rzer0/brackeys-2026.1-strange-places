@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cu1hypoa4fiqw"]
 
 [ext_resource type="Script" uid="uid://x462mjrl62de" path="res://levels/portal.gd" id="1_13t6x"]
-[ext_resource type="Material" uid="uid://clvehvoe1cp42" path="res://portal_shader_material.tres" id="2_13t6x"]
+[ext_resource type="Material" uid="uid://clvehvoe1cp42" path="res://levels/portal_shader_material.tres" id="2_13t6x"]
 [ext_resource type="Script" uid="uid://bm8cwkaxuppqx" path="res://levels/portal_ring_collision.gd" id="3_7b6cc"]
 [ext_resource type="Script" uid="uid://cxp6wsndt4rws" path="res://levels/look_at_camera.gd" id="3_bi5mn"]
-[ext_resource type="Material" uid="uid://cibawli6syppf" path="res://portal_shader_material_no_depth.tres" id="3_ohfhw"]
+[ext_resource type="Material" uid="uid://cibawli6syppf" path="res://levels/portal_shader_material_no_depth.tres" id="3_ohfhw"]
 [ext_resource type="Texture2D" uid="uid://k56r6tmtgjyd" path="res://assets/kenney_particle/star_09.png" id="6_jrrdc"]
 [ext_resource type="Texture2D" uid="uid://chfo3t2m2w8gu" path="res://assets/kenney_particle/flare_01.png" id="7_k7fq7"]
 [ext_resource type="Material" uid="uid://23qngmsg7fh1" path="res://levels/vortex_material.tres" id="8_vortx"]
