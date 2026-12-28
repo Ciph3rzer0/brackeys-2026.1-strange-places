@@ -30,6 +30,7 @@
 [ext_resource type="PackedScene" uid="uid://b4fj705pifm1s" path="res://assets/props/book.glb" id="25_e213u"]
 [ext_resource type="PackedScene" uid="uid://dswr5p8h7gqxf" path="res://scenes/custom assets/shack.tscn" id="27_e213u"]
 [ext_resource type="PackedScene" uid="uid://cd3qcttcnr3yd" path="res://scenes/custom assets/strange_tv.tscn" id="28_b8xkx"]
+[ext_resource type="Shader" uid="uid://cyswae21mq3sv" path="res://shaders/sunbeam_simple.gdshader" id="31_ro38j"]
 [ext_resource type="PackedScene" uid="uid://crhx1rqkvj3mc" path="res://scenes/custom assets/tunnel.tscn" id="33_tb6lf"]
 [ext_resource type="LightmapGIData" uid="uid://dups0jmwehrg" path="res://open-world/Open-World-Level.lmbake" id="33_ynhmv"]
 [ext_resource type="PackedScene" uid="uid://3nal2hu3onav" path="res://assets/environment/rock-large.glb" id="34_tb6lf"]
@@ -188,6 +189,14 @@ shader_parameter/distortion_strength = 1.0
 shader_parameter/pulse_speed = 3.0
 shader_parameter/brightness = 2.202000080845
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wttie"]
+render_priority = 0
+shader = ExtResource("31_ro38j")
+
+[sub_resource type="BoxMesh" id="BoxMesh_pp1uy"]
+material = SubResource("ShaderMaterial_wttie")
+size = Vector3(5.9901905, 22.103897, 4.3363304)
+
 [sub_resource type="BoxMesh" id="BoxMesh_tb6lf"]
 size = Vector3(2.9520264, 1.6551514, 0.23022461)
 
@@ -258,7 +267,7 @@ top_level = true
 metadata/_edit_lock_ = true
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=333657164]
-transform = Transform3D(-0.42650345, -0.39504334, 0.8136557, 0.27038303, 0.8027577, 0.53148204, -0.86312675, 0.44667763, -0.23556589, 22.748915, 3.4836974, -10.968554)
+transform = Transform3D(-0.37958986, -0.39504334, 0.83657175, 0.3001405, 0.8027577, 0.5152629, -0.8751156, 0.44667763, -0.18615015, 22.748915, 3.4836974, -10.968554)
 light_color = Color(0.8563655, 0.654806, 0.54206914, 1)
 light_energy = 0.3
 shadow_enabled = true
@@ -379,6 +388,10 @@ transform = Transform3D(0.2416824, 1.9713204e-08, -2.6410682e-08, -1.301573e-08,
 [node name="Shack" parent="." unique_id=714175886 instance=ExtResource("27_e213u")]
 transform = Transform3D(-1.1994199e-08, 0, -0.2743953, 0, 0.2743953, 0, 0.2743953, 0, -1.1994199e-08, -7.884776, 0.016347885, -12.158454)
 
+[node name="sunBeam" parent="Shack/window" parent_id_path=PackedInt32Array(714175886, 992902101) index="0" unique_id=618291580]
+transform = Transform3D(0.9845162, -0.15476735, 0.027014643, 0.039471164, 0.36574796, 1.3065718, -0.15086992, -0.91425896, 0.51811683, 1.5959707, -3.7918384, 9.495354)
+mesh = SubResource("BoxMesh_pp1uy")
+
 [node name="AreaLight3D" type="AreaLight3D" parent="Shack" unique_id=1718515574]
 transform = Transform3D(3.6443777, -1.593008e-07, -1.5930078e-07, 1.5930078e-07, -1.5930078e-07, 3.6443777, -1.593008e-07, -3.6443777, -1.5930078e-07, -6.47052, 30.415047, -6.998474)
 visible = false
@@ -404,13 +417,13 @@ area_size = Vector2(6.316538, 4.409683)
 [node name="StrangeTV" parent="Shack" unique_id=1173675129 instance=ExtResource("28_b8xkx")]
 transform = Transform3D(1.0776811, 0, -0.038659874, 0, 1.0783747, 0, 0.038659874, 0, 1.0776811, 9.160507, 8.961276, -18.341972)
 
-[node name="shackBlocker" type="MeshInstance3D" parent="." unique_id=1477346125]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7740083, 1.2941971, -3.9447834)
+[node name="shackBlocker" type="MeshInstance3D" parent="Shack" unique_id=1477346125]
+transform = Transform3D(-1.5930081e-07, 0, 3.6443777, 0, 3.6443777, 0, -3.6443777, 0, -1.5930081e-07, 29.933718, 4.6569653, -7.692436)
 mesh = SubResource("BoxMesh_tb6lf")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="shackBlocker" unique_id=591815303]
+[node name="StaticBody3D" type="StaticBody3D" parent="Shack/shackBlocker" unique_id=591815303]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="shackBlocker/StaticBody3D" unique_id=1340987929]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shack/shackBlocker/StaticBody3D" unique_id=1340987929]
 shape = SubResource("ConvexPolygonShape3D_tb6lf")
 
 [node name="LightmapGI" type="LightmapGI" parent="." unique_id=93169162]
@@ -424,32 +437,32 @@ light_data = ExtResource("33_ynhmv")
 [node name="tunnel" parent="." unique_id=185278335 instance=ExtResource("33_tb6lf")]
 transform = Transform3D(1.1429126, 13.273963, 0, -13.268919, 1.1424783, 0.71609074, 0.3659022, -0.03150485, 25.968002, -60.332348, 17.953653, 361.74854)
 
-[node name="rock-large2" parent="." unique_id=354150866 instance=ExtResource("34_tb6lf")]
-transform = Transform3D(5.153729, 0, 8.230902, 0, 9.711265, 0, -8.230902, 0, 5.153729, -39.845875, 5.3612275, 285.02756)
+[node name="rock-large2" parent="tunnel" unique_id=354150866 instance=ExtResource("34_tb6lf")]
+transform = Transform3D(0.016216824, -0.7259426, 0.06362076, 0.3868622, 0.062505, 0.6146008, -0.31672236, 0.010304729, 0.19831377, 0.91507465, 1.4645684, -2.965559)
 
-[node name="rock-large9" parent="." unique_id=2029080587 instance=ExtResource("34_tb6lf")]
-transform = Transform3D(9.706236, 0, -0.31246996, 0, 9.711265, 0, 0.31246996, 0, 9.706236, -74.539696, 3.9821773, 286.84894)
+[node name="rock-large9" parent="tunnel" unique_id=2029080587 instance=ExtResource("34_tb6lf")]
+transform = Transform3D(0.0631405, -0.7259426, 0.01799622, 0.72578716, 0.062505, -0.025089573, 0.01202374, 0.010304729, 0.37349272, 0.7985307, -1.139072, -2.8969364)
 
-[node name="rock-large10" parent="." unique_id=986128516 instance=ExtResource("34_tb6lf")]
-transform = Transform3D(8.850428, -3.9973092, -0.008796252, 0.12048235, 0.24539801, 9.707414, -3.9955022, -8.84703, 0.27323765, -76.92148, 15.407129, 284.15674)
+[node name="rock-large10" parent="tunnel" unique_id=986128516 instance=ExtResource("34_tb6lf")]
+transform = Transform3D(0.03974343, -0.062318973, -0.72514814, 0.663329, -0.2957733, 0.061773922, -0.15361774, -0.34017038, 0.020814737, -0.07639998, -1.2431717, -2.988408)
 
-[node name="rock-large4" parent="." unique_id=72795790 instance=ExtResource("34_tb6lf")]
-transform = Transform3D(-13.538114, 0, 2.6579986, 0, 13.796574, 0, -2.6579986, 0, -13.538114, -43.29234, 7.694462, 274.45526)
+[node name="rock-large4" parent="tunnel" unique_id=72795790 instance=ExtResource("34_tb6lf")]
+transform = Transform3D(-0.09264814, -1.0313302, -0.010792781, -1.0119228, 0.08879943, 0.2011708, -0.1022789, 0.014639696, -0.5209421, 0.69667476, 1.2237318, -3.3699017)
 
-[node name="rock-large3" parent="." unique_id=1367721214 instance=ExtResource("34_tb6lf")]
-transform = Transform3D(5.5184174, 0, 0, 0, 5.5184174, 0, 0, 0, 5.5184174, -47.97746, 3.2232547, 280.50098)
+[node name="rock-large3" parent="tunnel" unique_id=1367721214 instance=ExtResource("34_tb6lf")]
+transform = Transform3D(0.035531912, -0.41251624, 0.011375502, 0.4126731, 0.035518408, -0.0009794517, 0, 0.0058556534, 0.21234687, 1.0132053, 0.8435223, -3.1420097)
 
-[node name="rock-large8" parent="." unique_id=162837285 instance=ExtResource("34_tb6lf")]
-transform = Transform3D(7.052437, 0, 0, 0, 7.052437, 0, 0, 0, 7.052437, -72.11683, 1.6070262, 280.50098)
+[node name="rock-large8" parent="tunnel" unique_id=162837285 instance=ExtResource("34_tb6lf")]
+transform = Transform3D(0.045409136, -0.52718824, 0.014537684, 0.5273887, 0.04539188, -0.0012517214, 0, 0.007483418, 0.27137542, 0.9785943, -0.9720478, -3.1437244)
 
-[node name="rock-large5" parent="." unique_id=1403324855 instance=ExtResource("34_tb6lf")]
-transform = Transform3D(5.153729, 0, 8.230902, 0, 9.711265, 0, -8.230902, 0, 5.153729, -39.845875, 5.3612275, 285.02756)
+[node name="rock-large5" parent="tunnel" unique_id=1403324855 instance=ExtResource("34_tb6lf")]
+transform = Transform3D(0.016216824, -0.7259426, 0.06362076, 0.3868622, 0.062505, 0.6146008, -0.31672236, 0.010304729, 0.19831377, 0.91507465, 1.4645684, -2.965559)
 
-[node name="rock-large6" parent="." unique_id=117554798 instance=ExtResource("34_tb6lf")]
-transform = Transform3D(-13.538114, 0, 2.6579986, 0, 13.796574, 0, -2.6579986, 0, -13.538114, -43.29234, 7.694462, 274.45526)
+[node name="rock-large6" parent="tunnel" unique_id=117554798 instance=ExtResource("34_tb6lf")]
+transform = Transform3D(-0.09264814, -1.0313302, -0.010792781, -1.0119228, 0.08879943, 0.2011708, -0.1022789, 0.014639696, -0.5209421, 0.69667476, 1.2237318, -3.3699017)
 
-[node name="rock-large7" parent="." unique_id=2069647379 instance=ExtResource("34_tb6lf")]
-transform = Transform3D(5.5184174, 0, 0, 0, 5.5184174, 0, 0, 0, 5.5184174, -47.97746, 3.2232547, 280.50098)
+[node name="rock-large7" parent="tunnel" unique_id=2069647379 instance=ExtResource("34_tb6lf")]
+transform = Transform3D(0.035531912, -0.41251624, 0.011375502, 0.4126731, 0.035518408, -0.0009794517, 0, 0.0058556534, 0.21234687, 1.0132053, 0.8435223, -3.1420097)
 
 [editable path="cathedral"]
 [editable path="cathedral/Cube_032/cabin#StrangeThing"]

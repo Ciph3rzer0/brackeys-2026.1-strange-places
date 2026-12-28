@@ -12,20 +12,20 @@ radius = 2.25
 [node name="chandalier2" parent="." unique_id=1167234320 instance=ExtResource("1_urr71")]
 transform = Transform3D(0.26180843, 0, 0, 0, 0.26180843, 0, 0, 0, 0.26180843, 0.79737365, -1.9549861, -0.1030163)
 
-[node name="chandalier" parent="chandalier2" index="0" unique_id=777644593]
+[node name="chandalier" parent="chandalier2" index="0" unique_id=2123267000]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.114921, 6.952624, -0.08674312)
 layers = 32
 
 [node name="Node3D" parent="." unique_id=1837487766 instance=ExtResource("2_3q8xq")]
 transform = Transform3D(0.9227945, 0, 0.69638616, 0, 1.1560725, 0, -0.69638616, 0, 0.9227945, 0.3258828, -0.21582603, -0.082060814)
 
-[node name="Smoke_GPUParticle" parent="Node3D" index="0" unique_id=1753552170]
+[node name="Smoke_GPUParticle" parent="Node3D" index="0" unique_id=593203178]
 layers = 32
 
-[node name="Fire_GPUParticle" parent="Node3D" index="1" unique_id=2034063614]
+[node name="Fire_GPUParticle" parent="Node3D" index="1" unique_id=2047544272]
 layers = 32
 
-[node name="Sparks_GPUParticle" parent="Node3D" index="2" unique_id=149051145]
+[node name="Sparks_GPUParticle" parent="Node3D" index="2" unique_id=721184140]
 layers = 32
 
 [node name="OmniLight3D" parent="Node3D" index="3" unique_id=1092845995]
@@ -50,15 +50,16 @@ layers = 32
 visible = false
 
 [node name="KshmrAmbianceScene06Fireplace" parent="Node3D" index="7" unique_id=792892530]
+max_distance = 15.0
 area_mask = 16
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=802647890]
-visible = false
-light_bake_mode = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.711025, 0)
+visible = false
 layers = 32
 light_color = Color(0.7351563, 0.3455972, 0.26780427, 1)
 light_energy = 10.0
+light_bake_mode = 1
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=225514378]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3841858e-07, 1.4901161e-08)
