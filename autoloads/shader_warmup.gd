@@ -10,12 +10,19 @@ extends Node
 ## its objects one new material at a time, pausing between compiles so the splash,
 ## menu and narrative stay responsive. The loaded scene is kept until the real level
 ## arrives, so its materials, and their compiled shaders, are the ones the game reuses.
+##
+## Web exports also compile a recorded list of these shaders in parallel while the page
+## loads (addons/shader_precompile). This then waits for that, and drawing each material
+## only picks up the finished shader; the pauses are left for any not on the list.
 
 signal finished
 ## An object with materials not drawn before was just revealed (for profiling).
 signal object_revealed(node: Node3D)
 
 const LEVEL_PATH := "res://open-world/Open-World-Level.tscn"
+const GAME_SCENE_PATH := "res://scenes/game_scene/game_ui.tscn"
+## The longest to wait for the page's parallel compiling before carrying on without it.
+const PRECOMPILE_TIMEOUT_MS := 120000
 
 ## Pause after each frame that compiled something, so other frames stay smooth.
 @export var pause_after_compile := 0.75
@@ -48,6 +55,8 @@ var _dark_view: SubViewport
 var _dark_view_mode := SubViewport.UPDATE_ALWAYS
 var _settle_frames := 0
 var _started_at := 0
+var _precompile: JavaScriptObject  # The page's window.shaderPrecompile, if it has one.
+var _misses := 0
 
 
 func _ready() -> void:
@@ -72,6 +81,8 @@ func _start_if_booting() -> void:
 	is_finished = false
 	progress = 0.0
 	_started_at = Time.get_ticks_msec()
+	if OS.has_feature("web"):
+		_precompile = JavaScriptBridge.get_interface("shaderPrecompile")
 	ResourceLoader.load_threaded_request(LEVEL_PATH)
 	_loading = true
 	set_process(true)
@@ -91,7 +102,10 @@ func _process(delta: float) -> void:
 			return
 		_setup(ResourceLoader.load_threaded_get(LEVEL_PATH))
 		return
-	if delta > compile_frame_threshold:
+	if _is_precompiling():
+		boot_progress = 0.75 + 0.25 * float(_precompile.ready) / maxf(_precompile.total, 1.0)
+		return
+	if delta > compile_frame_threshold and _just_compiled():
 		_pause = pause_after_compile
 	if _pause > 0.0:
 		_pause -= minf(delta, compile_frame_threshold)
@@ -172,6 +186,24 @@ func _setup(packed: PackedScene) -> void:
 	_aim_at(spawn, 6.0)
 	_settle_frames = 10
 	get_tree().node_added.connect(_on_node_added)
+
+
+## Still compiling the recorded shaders in parallel: drawing one now would have to wait
+## for it, frozen, while this keeps the splash or menu moving.
+func _is_precompiling() -> bool:
+	return (_precompile != null and _precompile.active and not _precompile.done
+			and Time.get_ticks_msec() - _started_at < PRECOMPILE_TIMEOUT_MS)
+
+
+## Whether a slow frame can have been a compile. With a recorded list, only if the game
+## had to compile a shader itself since the last check.
+func _just_compiled() -> bool:
+	if _precompile == null or not _precompile.active:
+		return true
+	var misses := int(_precompile.misses)
+	var compiled := misses > _misses
+	_misses = misses
+	return compiled
 
 
 ## True where shaders go through ANGLE to Direct3D (Chrome and Edge on Windows, and
@@ -338,6 +370,10 @@ func _finish() -> void:
 		_dark_view.render_target_update_mode = _dark_view_mode
 		_dark_view = null
 	finished.emit()
+	if _precompile != null and _precompile.recording:
+		# Recording the list (addons/shader_precompile/record.mjs): go on to the level by
+		# itself, for the shaders that only appear there.
+		get_tree().change_scene_to_file.call_deferred(GAME_SCENE_PATH)
 
 
 ## The real level is arriving: hide the copy at once so it never draws alongside it,
@@ -348,6 +384,8 @@ func _on_node_added(node: Node) -> void:
 	if node.scene_file_path != LEVEL_PATH or (_viewport and _viewport.is_ancestor_of(node)):
 		return
 	get_tree().node_added.disconnect(_on_node_added)
+	if _precompile != null:
+		_precompile.reachLevel()
 	if not is_finished:
 		_finish()
 	if is_instance_valid(_level):

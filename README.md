@@ -27,6 +27,7 @@ Up arrow gets you unstuck if bad geometry traps you.
 | `autoloads/` | `GameWorld` (portal and world state) and `DarkWorldView` (the mirror-world viewport) |
 | `scenes/` | Menus, game UI, loading screens, opening and credits, copied from Maaack's Game Template and customized |
 | `scripts/` | Save state (`GameState`, `LevelState`) and the level manager that records it |
+| `addons/shader_precompile/` | Compiles the web build's shaders in parallel while it loads; each web export updates its shader list |
 | `addons/maaacks_game_template/` | The template plugin itself: autoloads, base menus, scene loader |
 
 ## Anthony to-do
