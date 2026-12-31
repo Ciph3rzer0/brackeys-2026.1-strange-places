@@ -13,7 +13,7 @@ const DarkWorldVisible := preload("res://levels/widgets/dark_world_visible.gd")
 
 ## Nodes that exist only in the dark world: drawn only by the dark-world camera and
 ## solid only to the player there. Everything under each is included.
-const DARK_WORLD_ONLY: Array[NodePath] = [^"shackBlocker"]
+const DARK_WORLD_ONLY: Array[NodePath] = [^"Shack/shackBlocker"]
 
 var level_state : LevelState
 
